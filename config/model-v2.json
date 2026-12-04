@@ -1,0 +1,158 @@
+{
+ "_about": "Model version 2, published on chain by the demo to show a live model update. Trained on the same SYNTHETIC data as version 1 with config model.v2; regenerate with python3 -m model.v2.",
+ "version": 2,
+ "layers": [
+  5,
+  8,
+  3
+ ],
+ "frac_bits": 16,
+ "features": [
+  "price_return",
+  "volatility_ema",
+  "trade_size",
+  "seconds_since_last",
+  "direction_streak"
+ ],
+ "classes": [
+  "calm",
+  "normal",
+  "toxic"
+ ],
+ "train_seed": 5368,
+ "sim_seed": 243,
+ "data": "synthetic",
+ "sha256": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5",
+ "canonical_hex": "0x0305080310ffffe7650003fc04fffee677ffff4c67fffffe0f00027c9cffff423afffc003800005caa000105550000115d0003f348000004a9fffd00d000001f06fffdd956fffceee6fffc02a3ffffab2cffff26ad0000043bfffc03ff0000de1f00003245fffff16e00000d560001b186ffff9936fffefde2fffe88fdffffb9f5ffff81fb0000171bfffff286ffffb926ffff2a780002a4ccfffd6f5600019a55ffffc8fbfffec84000015dce000059d1000290ba000113c3ffff4966ffff17c5fffe878200013eef00019b3ffffed4610001cb0a0000acceffffd017ffff32c500018832fffe77f7ffff3752ffffad46ffff55d3fffd9647ffffa7e7000064e0ffffd5d8ffffa6aafffeff450001a5f2ffff101600020ded00004cf00000292bfffe57dcfffd97600003667cffff0224",
+ "params": [
+  -6299,
+  261124,
+  -72073,
+  -45977,
+  -497,
+  162972,
+  -48582,
+  -262088,
+  23722,
+  66901,
+  4445,
+  258888,
+  1193,
+  -196400,
+  7942,
+  -140970,
+  -200986,
+  -261469,
+  -21716,
+  -55635,
+  1083,
+  -261121,
+  56863,
+  12869,
+  -3730,
+  3414,
+  110982,
+  -26314,
+  -66078,
+  -96003,
+  -17931,
+  -32261,
+  5915,
+  -3450,
+  -18138,
+  -54664,
+  173260,
+  -168106,
+  105045,
+  -14085,
+  -79808,
+  89550,
+  22993,
+  168122,
+  70595,
+  -46746,
+  -59451,
+  -96382,
+  81647,
+  105279,
+  -76703,
+  117514,
+  44238,
+  -12265,
+  -52539,
+  100402,
+  -100361,
+  -51374,
+  -21178,
+  -43565,
+  -158137,
+  -22553,
+  25824,
+  -10792,
+  -22870,
+  -65723,
+  108018,
+  -61418,
+  134637,
+  19696,
+  10539,
+  -108580,
+  -157856,
+  222844,
+  -64988
+ ],
+ "training": {
+  "epochs": 40,
+  "learning_rate": 0.05,
+  "lr_decay": 0.93,
+  "hidden_init_scale": 0.5,
+  "weight_clip": 4.0
+ },
+ "evaluation": {
+  "accuracy_int": 0.8139,
+  "majority_class_baseline": 0.4236,
+  "per_class": {
+   "calm": {
+    "precision": 0.8603,
+    "recall": 0.8922,
+    "support": 1939
+   },
+   "normal": {
+    "precision": 0.8012,
+    "recall": 0.766,
+    "support": 3389
+   },
+   "toxic": {
+    "precision": 0.7948,
+    "recall": 0.8177,
+    "support": 2672
+   }
+  },
+  "confusion": {
+   "rows": "true regime",
+   "cols": "model tier",
+   "labels": [
+    "calm",
+    "normal",
+    "toxic"
+   ],
+   "matrix": [
+    [
+     1730,
+     190,
+     19
+    ],
+    [
+     248,
+     2596,
+     545
+    ],
+    [
+     33,
+     454,
+     2185
+    ]
+   ]
+  }
+ }
+}

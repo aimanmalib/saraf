@@ -2,11 +2,23 @@
   "_about": "Every address, RPC endpoint, fee tier, threshold and seed Saraf reads. Scripts read this file; contracts receive these values as constructor arguments. Testnets only.",
   "_sources": {
     "chains": "Reactive docs (system contract, callback proxy, lREACT faucet), the same values the author's earlier Sekejap and Pelita entries (MIT) confirmed on-chain; Lasna system contract = SYSTEM constant in lib/reactive-lib-omni/src/base/AbstractReactive.sol",
-    "funding": "Sekejap needed about 0.05 ETH on Base Sepolia for one full deployment"
+    "funding": "Sekejap needed about 0.05 ETH on Base Sepolia for one full deployment",
+    "topics": "keccak256 of each signature; test/ConfigTopics.t.sol recomputes every entry in Solidity"
   },
   "deployer": {
     "account": "saraf",
     "address": "0x8aE100FF7a7416A673570207bF871cE46366D0BE"
+  },
+  "topics": {
+    "SwapObserved(uint112,uint112,uint256,bool,uint64)": "0xc22f0dc4852fdf7e59210db288d60b7f12a4192ed98ff5b593e584cafc54d407",
+    "FeeTierChanged(uint8,uint16,uint64)": "0xe43f750ed57c459e3560dddee0a7f74558ff6874cd36bff25274e1a483d7e491",
+    "ModelPublished(uint32,bytes32,bytes)": "0x4a1dcc3e5f178c1f79829ab61c8baeac0f2702b18582274203a6dc3e29773322",
+    "ModelActivated(uint32,bytes32)": "0xd69ffca8753675d80e1d01345eb7830037fb7782ac51cc0c7292a1717ed6cac6",
+    "Decision(uint256,uint64,int256[],int256[],uint8,bytes32)": "0x2397892460de4e12310e38b5160ad60c73045fe80b9c2fecc0887975e70b6776",
+    "FeeChangeRequested(uint256,uint64,uint8)": "0x182bd984b45a1884e1a44952605e953ab78dd3208ea83dcc793e6edf0cc1c5b9",
+    "FeeChangeRefused(uint256,uint64,uint8)": "0x7be5a43231f1e18182c684df85bbb61196e59b2d1d6f23665bc488a3b19defa4",
+    "ModelSwitched(uint32,bytes32,uint256)": "0x7139f4f3d1025d2715e6772e58b656d9f4de8ec41c55072660e76fb98d718d4d",
+    "ModelRejected(uint32,uint8,uint256)": "0x0a7da285dbff28e29cf959c4a3e847fb40bef860a38243a3387e3cd6cf91275b"
   },
   "chains": {
     "lasna": {
@@ -41,7 +53,11 @@
     "min_deployer_wei": "50000000000000000",
     "lreact_swap_trial_eth": "0.01",
     "lreact_swap_eth": "0.03",
-    "reactive_lreact": "2.5"
+    "reactive_lreact": "2.5",
+    "pool_eth": "0.002",
+    "registry_eth": "0.002",
+    "lasna_gas_lreact": "0.5",
+    "lreact_wait_s": 300
   },
   "pool": {
     "token_supply": "1000000000000000000000000",
@@ -99,12 +115,25 @@
       "weight_clip": 4.0
     },
     "parity_vectors": 1200,
-    "parity_streams": 4
+    "parity_streams": 4,
+    "v2": {
+      "_about": "Overrides for model version 2 (python3 -m model.v2): train_seed replaces model.train_seed; other keys override model.training. Same synthetic data and architecture.",
+      "train_seed": 5368,
+      "epochs": 40
+    }
   },
   "measure": {
     "loops": 10,
     "min_distinct_tiers": 2,
-    "callback_timeout_s": 180
+    "callback_timeout_s": 180,
+    "poll_interval_s": 1,
+    "percentiles": [
+      50,
+      95
+    ],
+    "evidence_json": "docs/evidence/live.json",
+    "evidence_md": "docs/evidence/live.md",
+    "model_switch_timeout_s": 240
   },
   "features": {
     "_about": "Fixed-point feature spec shared by model/features.py and the reactive contract (ADR 0003). ONE = 2^frac_bits. Every feature is clamped to [-clamp, clamp] in units of ONE.",
@@ -179,5 +208,48 @@
     "train_episodes": 60,
     "test_episodes": 20,
     "backtest_latency_events": 1
+  },
+  "demo": {
+    "_about": "Live demo schedule (scripts/demo.py, scripts/measure.py). size_ppm = millionths of the input reserve. A tiny two-sided flow reads as calm to model v1; a run of 1 % one-way trades reads as toxic. tests/test_swapplan.py rehearses this schedule through the reference model.",
+    "models": {
+      "initial": "config/model.json",
+      "next": "config/model-v2.json"
+    },
+    "cycles": 6,
+    "phases": [
+      {
+        "name": "calm",
+        "swaps": 8,
+        "size_ppm": 100,
+        "gap_s": 4,
+        "direction": "alternate"
+      },
+      {
+        "name": "toxic",
+        "swaps": 3,
+        "size_ppm": 10000,
+        "gap_s": 3,
+        "direction": "same"
+      }
+    ],
+    "switch_after_cycle": 4
+  },
+  "user_agent": "saraf-scripts/1",
+  "verifiers": {
+    "lasna": {
+      "verifier": "sourcify",
+      "link": "https://repo.sourcify.dev/{chain_id}/{address}"
+    },
+    "base-sepolia": {
+      "verifier": "blockscout",
+      "verifier_url": "https://base-sepolia.blockscout.com/api/",
+      "link": "https://base-sepolia.blockscout.com/address/{address}?tab=contract",
+      "fallback": [
+        {
+          "verifier": "sourcify",
+          "link": "https://repo.sourcify.dev/{chain_id}/{address}"
+        }
+      ]
+    }
   }
 }

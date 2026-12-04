@@ -166,6 +166,25 @@ contract SarafReactiveTest is ReactiveFixture {
         assertEq(_relay(), 2);
     }
 
+    /// @dev The deploy order (scripts/lib/plan.py) then the demo's update: the committed model files go through the
+    ///      real registry and switch the reactive contract, with the hashes Python wrote next to the weights.
+    function test_committedModelsPublishAsV1ThenV2() public {
+        string memory v2 = vm.readFile(string.concat(vm.projectRoot(), "/config/model-v2.json"));
+        bytes[2] memory w = [_weights(), vm.parseJsonBytes(v2, ".canonical_hex")];
+        bytes32[2] memory h = [vm.parseJsonBytes32(modelCfg, ".sha256"), vm.parseJsonBytes32(v2, ".sha256")];
+        for (uint32 v = 1; v <= 2; ++v) {
+            uint256 n = sys.callbackCount();
+            vm.recordLogs();
+            registry.publish(w[v - 1]);
+            _relay();
+            assertEq(rx.modelVersion(), v);
+            assertEq(rx.modelHash(), h[v - 1]);
+            assertTrue(_deliver(n));
+            assertEq(registry.activeVersion(), v);
+            assertEq(registry.activeHash(), h[v - 1]);
+        }
+    }
+
     function test_badModelsAreRejectedAndTheOldOneKeepsRunning() public {
         bytes32 h0 = rx.modelHash();
         bytes memory w = _constantModel(2);
