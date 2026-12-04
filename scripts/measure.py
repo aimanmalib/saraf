@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 
 from common import ROOT, load_config, load_model, write_json  # noqa: E402
 from evidence import new, refresh, verdict  # noqa: E402
+from collect import settle  # noqa: E402
 from report import render  # noqa: E402
 from swapplan import schedule  # noqa: E402
 
@@ -40,7 +41,7 @@ def main(argv=None):
     json_path, md_path = ROOT / cfg["measure"]["evidence_json"], ROOT / cfg["measure"]["evidence_md"]
     if a.report:
         ev = json.loads(json_path.read_text(encoding="utf-8"))
-        save(ev, cfg, ev["records"])
+        save(ev, cfg, [settle(r) for r in ev["records"]])
         print(f"measure: rendered {md_path.relative_to(ROOT)}")
         return 0
     from live import connect

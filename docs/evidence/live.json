@@ -1,0 +1,2736 @@
+{
+  "generated_at": "2026-12-04 05:39:57 UTC",
+  "addresses": {
+    "token0": "0xaA66Ba95d98C4bbE7A28fF22BF3f86a7b36E0DFe",
+    "token1": "0x894854dD1F6fF207E4709c7a749b82FE6e16b407",
+    "pool": "0x1c4A5c7a062B4206a022E9F7E3120f4E06a3F00E",
+    "registry": "0x631E429aE477973DA7caD4712379A36B617F3d31",
+    "reactive": "0xcCddb12D20502D7a3353BbAD61e7F2C2845B251c"
+  },
+  "models": [
+    {
+      "version": 1,
+      "sha256": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211",
+      "train_seed": 5367,
+      "data": "synthetic"
+    },
+    {
+      "version": 2,
+      "sha256": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5",
+      "train_seed": 5368,
+      "data": "synthetic"
+    }
+  ],
+  "schedule": {
+    "cycles": 6,
+    "phases": [
+      {
+        "name": "calm",
+        "swaps": 8,
+        "size_ppm": 100,
+        "gap_s": 4,
+        "direction": "alternate"
+      },
+      {
+        "name": "toxic",
+        "swaps": 3,
+        "size_ppm": 10000,
+        "gap_s": 3,
+        "direction": "same"
+      }
+    ],
+    "switch_at_swap": 44
+  },
+  "records": [
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 0,
+      "zero_for_one": true,
+      "amount_in": "10303034209688021560",
+      "sent_ms": 1796362126216,
+      "origin": {
+        "tx": "0xc3f130a078594b400ac02f3c92893f30ec1a886ecb9a1d7372e88ef2db5e9ef2",
+        "block": 67201295,
+        "block_ts": 1796362127,
+        "seen_ms": 1796362128068
+      },
+      "rvm": {
+        "tx": "0xe02dfda2dfd810ee9cfb5976c93d2f330ec1ceb8399232b759e8b6f4722bf245",
+        "block": 9910073,
+        "block_ts": 1796362127,
+        "seen_ms": 1796362135753,
+        "event": "decision",
+        "swap": 20,
+        "features": [
+          -1310,
+          13861,
+          655,
+          65536,
+          16384
+        ],
+        "logits": [
+          233826,
+          15560,
+          -194826
+        ],
+        "tier": 0,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 0,
+      "zero_for_one": false,
+      "amount_in": "9706018149846350261",
+      "sent_ms": 1796362132352,
+      "origin": {
+        "tx": "0x202463c6fc1fc09ca609c56913d6f6dbee2394b99d26f5095b505317afa7ed9c",
+        "block": 67201326,
+        "block_ts": 1796362134,
+        "seen_ms": 1796362134343
+      },
+      "rvm": {
+        "tx": "0x9958cde38a164ae8104faa60a5ad4a0b8c98da55d614fd9af8a4fdeb370b4d51",
+        "block": 9910079,
+        "block_ts": 1796362134,
+        "seen_ms": 1796362142956,
+        "event": "decision",
+        "swap": 21,
+        "features": [
+          1310,
+          12292,
+          655,
+          7645,
+          -16384
+        ],
+        "logits": [
+          158718,
+          20518,
+          -126316
+        ],
+        "tier": 0,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 0,
+      "zero_for_one": true,
+      "amount_in": "10303034724788247777",
+      "sent_ms": 1796362139457,
+      "origin": {
+        "tx": "0x708f3825c662963179f708ccc2dbebbe662ed764d30c36d9407279206e271190",
+        "block": 67201362,
+        "block_ts": 1796362141,
+        "seen_ms": 1796362141537
+      },
+      "rvm": {
+        "tx": "0xf029138909767a907b0fbe922cc6e69e594afdf3493c35448f76b755667c8f3b",
+        "block": 9910085,
+        "block_ts": 1796362140,
+        "seen_ms": 1796362150460,
+        "event": "decision",
+        "swap": 22,
+        "features": [
+          -1310,
+          10919,
+          655,
+          7645,
+          16384
+        ],
+        "logits": [
+          178151,
+          5173,
+          -133022
+        ],
+        "tier": 0,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 0,
+      "zero_for_one": false,
+      "amount_in": "9706018635098756775",
+      "sent_ms": 1796362146884,
+      "origin": {
+        "tx": "0xca1f5b2921dc62f6f0429327a8209d2ed45d68c09b1aa30658bcd55b6617a399",
+        "block": 67201399,
+        "block_ts": 1796362148,
+        "seen_ms": 1796362149048
+      },
+      "rvm": {
+        "tx": "0x9ae4f4c51eed1444eeb5b03c511b93f74dc48ae0e0f80bd57315e466d8321f7b",
+        "block": 9910092,
+        "block_ts": 1796362148,
+        "seen_ms": 1796362158474,
+        "event": "decision",
+        "swap": 23,
+        "features": [
+          1310,
+          9717,
+          655,
+          7645,
+          -16384
+        ],
+        "logits": [
+          194379,
+          -7095,
+          -132146
+        ],
+        "tier": 0,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 0,
+      "zero_for_one": true,
+      "amount_in": "10303035239888499746",
+      "sent_ms": 1796362154454,
+      "origin": {
+        "tx": "0x599a683718078f5ac70201b0dba51bd5fc45c4c872446750eff71a8c8b853095",
+        "block": 67201438,
+        "block_ts": 1796362156,
+        "seen_ms": 1796362156849
+      },
+      "rvm": {
+        "tx": "0x39bb257649d4e934fa1c938cd213ba8f251290f4c30ced019bb31d2598a4f624",
+        "block": 9910100,
+        "block_ts": 1796362157,
+        "seen_ms": 1796362166769,
+        "event": "decision",
+        "swap": 24,
+        "features": [
+          -1310,
+          8666,
+          655,
+          8738,
+          16384
+        ],
+        "logits": [
+          210489,
+          -19692,
+          -138327
+        ],
+        "tier": 0,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 0,
+      "zero_for_one": false,
+      "amount_in": "9706019120351187550",
+      "sent_ms": 1796362162654,
+      "origin": {
+        "tx": "0x7f254dbf40e7f225dc0e0df6d1fa05e2bd30cac0f22e3540320e313e2b62c635",
+        "block": 67201479,
+        "block_ts": 1796362164,
+        "seen_ms": 1796362165151
+      },
+      "rvm": {
+        "tx": "0xc139663b2da1e742494fbee00dd450411133c26efbc6b9b2e9fc5c0f356f3a53",
+        "block": 9910107,
+        "block_ts": 1796362164,
+        "seen_ms": 1796362174567,
+        "event": "decision",
+        "swap": 25,
+        "features": [
+          1310,
+          7746,
+          655,
+          8738,
+          -16384
+        ],
+        "logits": [
+          220520,
+          -29966,
+          -133168
+        ],
+        "tier": 0,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 0,
+      "zero_for_one": true,
+      "amount_in": "10303035754988777468",
+      "sent_ms": 1796362170654,
+      "origin": {
+        "tx": "0xe4d516df17bfbdada9e22866ec5c9745d6f0402da94871540a95c723c3f3bd24",
+        "block": 67201519,
+        "block_ts": 1796362172,
+        "seen_ms": 1796362173048
+      },
+      "rvm": {
+        "tx": "0xa4191f5adc393225fe01125e0b1f989c73e79dbf8e9796c87ba7b328d221d19f",
+        "block": 9910114,
+        "block_ts": 1796362172,
+        "seen_ms": 1796362181849,
+        "event": "decision",
+        "swap": 26,
+        "features": [
+          -1310,
+          6941,
+          655,
+          8738,
+          16384
+        ],
+        "logits": [
+          226634,
+          -41665,
+          -129921
+        ],
+        "tier": 0,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 0,
+      "zero_for_one": false,
+      "amount_in": "9706019605603642584",
+      "sent_ms": 1796362178311,
+      "origin": {
+        "tx": "0xfab70233ab07a365693745c3188dd4166a9a189e837f965947f8b7f7b45ea299",
+        "block": 67201556,
+        "block_ts": 1796362180,
+        "seen_ms": 1796362180399
+      },
+      "rvm": {
+        "tx": "0xb6731579a905a79c0836789edd0dc502576168e45b8fb5d4f211c76bddf862bd",
+        "block": 9910121,
+        "block_ts": 1796362180,
+        "seen_ms": 1796362189171,
+        "event": "decision",
+        "swap": 27,
+        "features": [
+          1310,
+          6237,
+          655,
+          8738,
+          -16384
+        ],
+        "logits": [
+          234643,
+          -49186,
+          -125815
+        ],
+        "tier": 0,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "toxic",
+      "cycle": 0,
+      "zero_for_one": true,
+      "amount_in": "1030303627008908094269",
+      "sent_ms": 1796362185475,
+      "origin": {
+        "tx": "0x61565b7293d1debb109d7f3ce4a90bba90709749251321247232cba2851960ad",
+        "block": 67201592,
+        "block_ts": 1796362187,
+        "seen_ms": 1796362187650
+      },
+      "rvm": {
+        "tx": "0x92e5e6cb0f21a62150dc21a1a44a23b8ba73a6ab29405c189971e50b3d2073a5",
+        "block": 9910127,
+        "block_ts": 1796362186,
+        "seen_ms": 1796362189870,
+        "event": "decision",
+        "swap": 28,
+        "features": [
+          -129100,
+          21594,
+          64887,
+          7645,
+          16384
+        ],
+        "logits": [
+          -50152,
+          -15496,
+          111660
+        ],
+        "tier": 2,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "toxic",
+      "cycle": 0,
+      "zero_for_one": true,
+      "amount_in": "1040606663278997175211",
+      "sent_ms": 1796362193559,
+      "origin": {
+        "tx": "0x65deb14799b2d2dadfff2f08d3b05ec38110ed61e993ec94d421a3c2b23860db",
+        "block": 67201632,
+        "block_ts": 1796362195,
+        "seen_ms": 1796362195632
+      },
+      "rvm": {
+        "tx": "0x22689b1f7d38b31a4c749607bd8d0804bffe273831348243c92f8d21ce187cf1",
+        "block": 9910135,
+        "block_ts": 1796362195,
+        "seen_ms": 1796362197749,
+        "event": "decision",
+        "swap": 29,
+        "features": [
+          -129100,
+          35032,
+          64887,
+          8738,
+          32768
+        ],
+        "logits": [
+          -204300,
+          108461,
+          131731
+        ],
+        "tier": 2,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211",
+        "rpc_late_ms": 6300
+      },
+      "request": {
+        "tx": "0x22689b1f7d38b31a4c749607bd8d0804bffe273831348243c92f8d21ce187cf1",
+        "block": 9910135,
+        "block_ts": 1796362195,
+        "seen_ms": 1796362197749,
+        "event": "requested",
+        "decision": 29,
+        "tier": 2,
+        "rpc_late_ms": 7005
+      },
+      "callback": {
+        "tx": "0x2cf50d8de8dfa18df56ed7bc45cc75edc4a67242e66457f5425c99c97cfe2470",
+        "block": 67201642,
+        "block_ts": 1796362197,
+        "seen_ms": 1796362197749,
+        "tier": 2,
+        "fee_bps": 100,
+        "decision": 29
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "toxic",
+      "cycle": 0,
+      "zero_for_one": true,
+      "amount_in": "1051012729911787146964",
+      "sent_ms": 1796362200432,
+      "origin": {
+        "tx": "0xad658b5b503b65f7dd14dae57e0966442b2f464167b4ece636c28823e798186c",
+        "block": 67201667,
+        "block_ts": 1796362202,
+        "seen_ms": 1796362202650
+      },
+      "rvm": {
+        "tx": "0x8fd2005d9998b0cbea700cd160250ec444de2a7ebfc21715f31c73310dd2f1c2",
+        "block": 9910142,
+        "block_ts": 1796362202,
+        "seen_ms": 1796362211606,
+        "event": "decision",
+        "swap": 30,
+        "features": [
+          -128495,
+          46714,
+          64887,
+          7645,
+          49152
+        ],
+        "logits": [
+          -281848,
+          81820,
+          223130
+        ],
+        "tier": 2,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 1,
+      "zero_for_one": true,
+      "amount_in": "10615228572109050184",
+      "sent_ms": 1796362208015,
+      "origin": {
+        "tx": "0x847c30b50933da64bddcd2db6f4265a950738376a9be29153253b8b526516626",
+        "block": 67201705,
+        "block_ts": 1796362209,
+        "seen_ms": 1796362210160
+      },
+      "rvm": {
+        "tx": "0x92d787ba369ecb98564bc72d6e1e0656f108d7b2cc3e3bf3d004b3305869895f",
+        "block": 9910148,
+        "block_ts": 1796362209,
+        "seen_ms": 1796362219748,
+        "event": "decision",
+        "swap": 31,
+        "features": [
+          -1303,
+          41037,
+          655,
+          7645,
+          65536
+        ],
+        "logits": [
+          -4826,
+          -40756,
+          46844
+        ],
+        "tier": 2,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 1,
+      "zero_for_one": false,
+      "amount_in": "9421602530086120847",
+      "sent_ms": 1796362215657,
+      "origin": {
+        "tx": "0xf254b1121ee877b816b8c27b56944c3918c709d7cb8200bebcabb27774d34f31",
+        "block": 67201744,
+        "block_ts": 1796362217,
+        "seen_ms": 1796362218004
+      },
+      "rvm": {
+        "tx": "0x8dc3f818c76b037ba71542c7de128a8cdb6c7fb10c16739978d6910471cadf70",
+        "block": 9910155,
+        "block_ts": 1796362216,
+        "seen_ms": 1796362220555,
+        "event": "decision",
+        "swap": 32,
+        "features": [
+          1304,
+          36070,
+          655,
+          8738,
+          -16384
+        ],
+        "logits": [
+          -63914,
+          26463,
+          44015
+        ],
+        "tier": 2,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 1,
+      "zero_for_one": true,
+      "amount_in": "10615239186286818694",
+      "sent_ms": 1796362225251,
+      "origin": {
+        "tx": "0x96a49f0f0c7bddc4bcd838fe3e35ae3eeca619f978657cd96423bdd1cd635763",
+        "block": 67201794,
+        "block_ts": 1796362227,
+        "seen_ms": 1796362228310
+      },
+      "rvm": {
+        "tx": "0x1e4afc88962d80f84f73d9d20d0edf6103848a1a626ebce28aed1221fb8c4a7b",
+        "block": 9910165,
+        "block_ts": 1796362227,
+        "seen_ms": 1796362230172,
+        "event": "decision",
+        "swap": 33,
+        "features": [
+          -1303,
+          31724,
+          655,
+          10922,
+          16384
+        ],
+        "logits": [
+          -20661,
+          41616,
+          -8283
+        ],
+        "tier": 1,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 1,
+      "zero_for_one": false,
+      "amount_in": "9421611950756004615",
+      "sent_ms": 1796362234455,
+      "origin": {
+        "tx": "0xccd3e1d83b5c50146e57e68109783ac59df89963c90311bc758cb57339713c51",
+        "block": 67201839,
+        "block_ts": 1796362236,
+        "seen_ms": 1796362237049
+      },
+      "rvm": {
+        "tx": "0xaabc8b8f5d05c6117806c2a954c66d95b03ec22c11736c27946ecb465f17a177",
+        "block": 9910173,
+        "block_ts": 1796362236,
+        "seen_ms": 1796362238747,
+        "event": "decision",
+        "swap": 34,
+        "features": [
+          1304,
+          27921,
+          655,
+          9830,
+          -16384
+        ],
+        "logits": [
+          -4278,
+          61233,
+          -29354
+        ],
+        "tier": 1,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      },
+      "request": {
+        "tx": "0xaabc8b8f5d05c6117806c2a954c66d95b03ec22c11736c27946ecb465f17a177",
+        "block": 9910173,
+        "block_ts": 1796362236,
+        "seen_ms": 1796362239577,
+        "event": "requested",
+        "decision": 34,
+        "tier": 1
+      },
+      "callback": {
+        "tx": "0x779024a66c5c816d52c2029638d66345a39f74569354cb84e0e9dfcfe5e2dcbd",
+        "block": 67201846,
+        "block_ts": 1796362238,
+        "seen_ms": 1796362240247,
+        "tier": 1,
+        "fee_bps": 30,
+        "decision": 34
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 1,
+      "zero_for_one": true,
+      "amount_in": "10615249800475200331",
+      "sent_ms": 1796362243560,
+      "origin": {
+        "tx": "0x4e0143c3926343a51cacd5685d9b80259e6e3acf316d9c44f0bf3053600c6c51",
+        "block": 67201884,
+        "block_ts": 1796362245,
+        "seen_ms": 1796362246126
+      },
+      "rvm": {
+        "tx": "0x7a5eb3b399c669bff3116ca7720df33e697388757200bc2afb97e8bcd06d758e",
+        "block": 9910181,
+        "block_ts": 1796362245,
+        "seen_ms": 1796362255149,
+        "event": "decision",
+        "swap": 35,
+        "features": [
+          -1308,
+          24594,
+          655,
+          9830,
+          16384
+        ],
+        "logits": [
+          21791,
+          69846,
+          -59915
+        ],
+        "tier": 1,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 1,
+      "zero_for_one": false,
+      "amount_in": "9421614776957817521",
+      "sent_ms": 1796362251068,
+      "origin": {
+        "tx": "0xea070a7f1e2230b7c61babc68cf1d68069cfe70b02f779477df68b65a4593ae6",
+        "block": 67201922,
+        "block_ts": 1796362253,
+        "seen_ms": 1796362253527
+      },
+      "rvm": {
+        "tx": "0xc2f1e119837109680cf825010b59ec3ba888d0c5089a3f015917462de444b759",
+        "block": 9910189,
+        "block_ts": 1796362254,
+        "seen_ms": 1796362263635,
+        "event": "decision",
+        "swap": 36,
+        "features": [
+          1308,
+          21683,
+          655,
+          8738,
+          -16384
+        ],
+        "logits": [
+          34168,
+          84132,
+          -74440
+        ],
+        "tier": 1,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 1,
+      "zero_for_one": true,
+      "amount_in": "10615252984732670004",
+      "sent_ms": 1796362259554,
+      "origin": {
+        "tx": "0x7845a12364856dafb02087d4c0d2750887a409a83547604e325390b813b88070",
+        "block": 67201964,
+        "block_ts": 1796362261,
+        "seen_ms": 1796362262050
+      },
+      "rvm": {
+        "tx": "0xf332ae8e3cef5fc0097028ab86de9ee1b949ac9e77b11fe9b671ce351a78ad4a",
+        "block": 9910195,
+        "block_ts": 1796362261,
+        "seen_ms": 1796362264373,
+        "event": "decision",
+        "swap": 37,
+        "features": [
+          -1308,
+          19136,
+          655,
+          8738,
+          16384
+        ],
+        "logits": [
+          69733,
+          77121,
+          -104268
+        ],
+        "tier": 1,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 1,
+      "zero_for_one": false,
+      "amount_in": "9421617603160478203",
+      "sent_ms": 1796362268561,
+      "origin": {
+        "tx": "0x8f79a04903611027cee8075247ffd621252c6e4ea1b3ac63b50e6f830827625e",
+        "block": 67202009,
+        "block_ts": 1796362270,
+        "seen_ms": 1796362270949
+      },
+      "rvm": {
+        "tx": "0x4baedf811e4030a076eb165051b88a11eab9f6cce74972e86c6af52a42f4d2a9",
+        "block": 9910204,
+        "block_ts": 1796362271,
+        "seen_ms": 1796362279949,
+        "event": "decision",
+        "swap": 38,
+        "features": [
+          1308,
+          16907,
+          655,
+          9830,
+          -16384
+        ],
+        "logits": [
+          105344,
+          72303,
+          -129420
+        ],
+        "tier": 0,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "toxic",
+      "cycle": 1,
+      "zero_for_one": false,
+      "amount_in": "942255976492079425097",
+      "sent_ms": 1796362275954,
+      "origin": {
+        "tx": "0x9279751b136e924ef0636e03d298e26e317ad83303d4993e6dfbcc314403f0e9",
+        "block": 67202045,
+        "block_ts": 1796362277,
+        "seen_ms": 1796362278349
+      },
+      "rvm": {
+        "tx": "0x138033456914c8fd45c3d56c3a0d93111ca7b6e668c61d22c6f564b8b972620a",
+        "block": 9910210,
+        "block_ts": 1796362277,
+        "seen_ms": 1796362287852,
+        "event": "decision",
+        "swap": 39,
+        "features": [
+          131528,
+          31234,
+          64887,
+          7645,
+          -32768
+        ],
+        "logits": [
+          -93218,
+          131485,
+          11257
+        ],
+        "tier": 1,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "toxic",
+      "cycle": 1,
+      "zero_for_one": false,
+      "amount_in": "951678536257000219348",
+      "sent_ms": 1796362283961,
+      "origin": {
+        "tx": "0x61e3fe914e4396bba5e8fd0c7f908fd05b1e01691db7d7da300d1ac63feee523",
+        "block": 67202085,
+        "block_ts": 1796362285,
+        "seen_ms": 1796362286250
+      },
+      "rvm": {
+        "tx": "0x7cfb1dd70f5c8b27daef0d2062108f86a2861291fd016e89267c38cfabfec1f5",
+        "block": 9910217,
+        "block_ts": 1796362285,
+        "seen_ms": 1796362295895,
+        "event": "decision",
+        "swap": 40,
+        "features": [
+          131528,
+          43770,
+          64887,
+          8738,
+          -49152
+        ],
+        "logits": [
+          -177146,
+          107289,
+          122361
+        ],
+        "tier": 2,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "toxic",
+      "cycle": 1,
+      "zero_for_one": false,
+      "amount_in": "961195321619570221541",
+      "sent_ms": 1796362291650,
+      "origin": {
+        "tx": "0x25f1d220f698a7630b7bdb9424c43dafaec173ab53f1d2868fc3ff456227061d",
+        "block": 67202123,
+        "block_ts": 1796362293,
+        "seen_ms": 1796362294249
+      },
+      "rvm": {
+        "tx": "0x9a1c3e0119a88c9d32f76ebc6329bc8a0bd54eb9ab0a00e2b40a7ea72874cf79",
+        "block": 9910224,
+        "block_ts": 1796362293,
+        "seen_ms": 1796362297158,
+        "event": "decision",
+        "swap": 41,
+        "features": [
+          131528,
+          54739,
+          64887,
+          8738,
+          -65536
+        ],
+        "logits": [
+          -256495,
+          84517,
+          227231
+        ],
+        "tier": 2,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211",
+        "rpc_late_ms": 6710
+      },
+      "request": {
+        "tx": "0x9a1c3e0119a88c9d32f76ebc6329bc8a0bd54eb9ab0a00e2b40a7ea72874cf79",
+        "block": 9910224,
+        "block_ts": 1796362293,
+        "seen_ms": 1796362297158,
+        "event": "requested",
+        "decision": 41,
+        "tier": 2,
+        "rpc_late_ms": 7493
+      },
+      "callback": {
+        "tx": "0xde684d6b947bf2a3bca7b752067487d988ac9f70021c36e86e0140f39528db02",
+        "block": 67202133,
+        "block_ts": 1796362295,
+        "seen_ms": 1796362297158,
+        "tier": 2,
+        "fee_bps": 100,
+        "decision": 41
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 2,
+      "zero_for_one": true,
+      "amount_in": "10303981204621592549",
+      "sent_ms": 1796362300152,
+      "origin": {
+        "tx": "0xf0f042647cc1abb62d4acf53eb8d1a42c279c3e1a8b5ee2f7dba2b3669b5d942",
+        "block": 67202166,
+        "block_ts": 1796362302,
+        "seen_ms": 1796362302447
+      },
+      "rvm": {
+        "tx": "0xd6fec46a8a3673d94cc9cdba00e7bb20a784abe1d3e43810591481d4723146b7",
+        "block": 9910231,
+        "block_ts": 1796362301,
+        "seen_ms": 1796362311984,
+        "event": "decision",
+        "swap": 42,
+        "features": [
+          -1303,
+          48059,
+          655,
+          9830,
+          16384
+        ],
+        "logits": [
+          -70249,
+          -50743,
+          105503
+        ],
+        "tier": 2,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 2,
+      "zero_for_one": false,
+      "amount_in": "9707111744294974035",
+      "sent_ms": 1796362307956,
+      "origin": {
+        "tx": "0x33e7d4359148fc9283b30e25806ea1e6267978e999e3676633d72265ca708db7",
+        "block": 67202206,
+        "block_ts": 1796362310,
+        "seen_ms": 1796362310350
+      },
+      "rvm": {
+        "tx": "0x8f135d4eda679f8f67fec1731256f473913e9cb0bdf02ebb786ddea5e123456d",
+        "block": 9910239,
+        "block_ts": 1796362310,
+        "seen_ms": 1796362320168,
+        "event": "decision",
+        "swap": 43,
+        "features": [
+          1304,
+          42214,
+          655,
+          8738,
+          -16384
+        ],
+        "logits": [
+          -103140,
+          456,
+          93532
+        ],
+        "tier": 2,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 2,
+      "zero_for_one": true,
+      "amount_in": "10303991507582804011",
+      "sent_ms": 1796362316354,
+      "origin": {
+        "tx": "0x5b89ac8cdcc38f5155690fafd6d7e4bac1d73bb0a13e45fe67d239e592bb6ad2",
+        "block": 67202248,
+        "block_ts": 1796362318,
+        "seen_ms": 1796362318698
+      },
+      "rvm": {
+        "tx": "0x87638082fd6bfebb1b4b61a305f8350d1ab8a3d95a31e339836e6e2e49e75946",
+        "block": 9910247,
+        "block_ts": 1796362319,
+        "seen_ms": 1796362328382,
+        "event": "decision",
+        "swap": 44,
+        "features": [
+          -1303,
+          37100,
+          655,
+          8738,
+          16384
+        ],
+        "logits": [
+          -58955,
+          14166,
+          45817
+        ],
+        "tier": 2,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 2,
+      "zero_for_one": false,
+      "amount_in": "9707121450445809397",
+      "sent_ms": 1796362324355,
+      "origin": {
+        "tx": "0xb245afe7e2a1893616a28ebab421d15e7ca4008f05586887e62e0b5b4056ad8d",
+        "block": 67202287,
+        "block_ts": 1796362326,
+        "seen_ms": 1796362326849
+      },
+      "rvm": {
+        "tx": "0x67fae19f2e4a6504c6efe76c01ba38149709abe84984e52313b4ea21414ab285",
+        "block": 9910253,
+        "block_ts": 1796362325,
+        "seen_ms": 1796362329164,
+        "event": "decision",
+        "swap": 45,
+        "features": [
+          1304,
+          32625,
+          655,
+          8738,
+          -16384
+        ],
+        "logits": [
+          -40898,
+          40668,
+          15831
+        ],
+        "tier": 1,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 2,
+      "zero_for_one": true,
+      "amount_in": "10304001810554317414",
+      "sent_ms": 1796362333568,
+      "origin": {
+        "tx": "0x56423f9522cfc13283f7af285730bc3d96ca1f718460d7d976dd7375e42770e8",
+        "block": 67202334,
+        "block_ts": 1796362335,
+        "seen_ms": 1796362336024
+      },
+      "rvm": {
+        "tx": "0xf4ea122d309abbd07ee94e1575477de7aa04033837e972734987cf6189130020",
+        "block": 9910262,
+        "block_ts": 1796362335,
+        "seen_ms": 1796362337570,
+        "event": "decision",
+        "swap": 46,
+        "features": [
+          -1303,
+          28709,
+          655,
+          9830,
+          16384
+        ],
+        "logits": [
+          -5707,
+          52879,
+          -26248
+        ],
+        "tier": 1,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      },
+      "request": {
+        "tx": "0xf4ea122d309abbd07ee94e1575477de7aa04033837e972734987cf6189130020",
+        "block": 9910262,
+        "block_ts": 1796362335,
+        "seen_ms": 1796362338348,
+        "event": "requested",
+        "decision": 46,
+        "tier": 1
+      },
+      "callback": {
+        "tx": "0xea47403edc7479b5c19cf303b7b567bb19ac974fe067887f7df6e44fb20e6b70",
+        "block": 67202341,
+        "block_ts": 1796362337,
+        "seen_ms": 1796362338916,
+        "tier": 1,
+        "fee_bps": 30,
+        "decision": 46
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 2,
+      "zero_for_one": false,
+      "amount_in": "9707131156606349949",
+      "sent_ms": 1796362342056,
+      "origin": {
+        "tx": "0xabd8c47827782d2f12b5e5ca21c5293c418aaf86355bf47941410028a805451c",
+        "block": 67202377,
+        "block_ts": 1796362344,
+        "seen_ms": 1796362344749
+      },
+      "rvm": {
+        "tx": "0x1c5e761681d2173058a6640fbe0964c3224a9af61a9eff6e349fa33c98f5daa1",
+        "block": 9910271,
+        "block_ts": 1796362345,
+        "seen_ms": 1796362353672,
+        "event": "decision",
+        "swap": 47,
+        "features": [
+          1308,
+          25283,
+          655,
+          9830,
+          -16384
+        ],
+        "logits": [
+          13344,
+          72111,
+          -50934
+        ],
+        "tier": 1,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 2,
+      "zero_for_one": true,
+      "amount_in": "10304004901446698609",
+      "sent_ms": 1796362349760,
+      "origin": {
+        "tx": "0x5c7d4b1ea5aacd178f7f1324e6f06c81717b9832a2c7560066efaad4694da7ce",
+        "block": 67202414,
+        "block_ts": 1796362351,
+        "seen_ms": 1796362352049
+      },
+      "rvm": {
+        "tx": "0x823fbca653c26742355985750f0774f9838fb4d457ed12f65a4d9ca991d13d60",
+        "block": 9910277,
+        "block_ts": 1796362351,
+        "seen_ms": 1796362362348,
+        "event": "decision",
+        "swap": 48,
+        "features": [
+          -1308,
+          22286,
+          655,
+          7645,
+          16384
+        ],
+        "logits": [
+          26825,
+          77027,
+          -65391
+        ],
+        "tier": 1,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 2,
+      "zero_for_one": false,
+      "amount_in": "9707134068455385582",
+      "sent_ms": 1796362358060,
+      "origin": {
+        "tx": "0xec40ff58c59d7e1bdfce91fbc6d2727702354b50e0f06621d0a2d0bc5d7c0ac3",
+        "block": 67202457,
+        "block_ts": 1796362360,
+        "seen_ms": 1796362360650
+      },
+      "rvm": {
+        "tx": "0xe5094b5265071a07cb384229934393d61a551173097c93a8906797a96d63d7be",
+        "block": 9910285,
+        "block_ts": 1796362360,
+        "seen_ms": 1796362363048,
+        "event": "decision",
+        "swap": 49,
+        "features": [
+          1308,
+          19663,
+          655,
+          9830,
+          -16384
+        ],
+        "logits": [
+          67302,
+          81438,
+          -103214
+        ],
+        "tier": 1,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "toxic",
+      "cycle": 2,
+      "zero_for_one": true,
+      "amount_in": "1030400799234000698114",
+      "sent_ms": 1796362367253,
+      "origin": {
+        "tx": "0xd2b64d1acebcf6ccd75427d54b09dd868f38a70527d2364e2888ce34bba2a708",
+        "block": 67202502,
+        "block_ts": 1796362369,
+        "seen_ms": 1796362369526
+      },
+      "rvm": {
+        "tx": "0xa6de8e14da84d263290f18c72f2331a22a9ced4fc2f06cf4e220c204950c83fc",
+        "block": 9910293,
+        "block_ts": 1796362368,
+        "seen_ms": 1796362377748,
+        "event": "decision",
+        "swap": 50,
+        "features": [
+          -128940,
+          33322,
+          64887,
+          9830,
+          16384
+        ],
+        "logits": [
+          -157111,
+          90428,
+          107169
+        ],
+        "tier": 2,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "toxic",
+      "cycle": 2,
+      "zero_for_one": true,
+      "amount_in": "1040704807226340705095",
+      "sent_ms": 1796362373860,
+      "origin": {
+        "tx": "0xe8545717c0735d60a3bcc67ff3a26e85db852ba37e00524f7865ff90f9db1814",
+        "block": 67202535,
+        "block_ts": 1796362375,
+        "seen_ms": 1796362376115
+      },
+      "rvm": {
+        "tx": "0x960ea91d953b94dd1ff1dc0f215c23ac188557db3206126fc0c1dd26b97bf52e",
+        "block": 9910299,
+        "block_ts": 1796362375,
+        "seen_ms": 1796362378582,
+        "event": "decision",
+        "swap": 51,
+        "features": [
+          -128940,
+          45274,
+          64887,
+          6553,
+          32768
+        ],
+        "logits": [
+          -282837,
+          96921,
+          211206
+        ],
+        "tier": 2,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      },
+      "request": {
+        "tx": "0x960ea91d953b94dd1ff1dc0f215c23ac188557db3206126fc0c1dd26b97bf52e",
+        "block": 9910299,
+        "block_ts": 1796362375,
+        "seen_ms": 1796362379382,
+        "event": "requested",
+        "decision": 51,
+        "tier": 2
+      },
+      "callback": {
+        "tx": "0x0db6ccee060224750db6d9a96e4087d39c0f147d74151b9ca8e76dd868968d00",
+        "block": 67202540,
+        "block_ts": 1796362376,
+        "seen_ms": 1796362380048,
+        "tier": 2,
+        "fee_bps": 100,
+        "decision": 51
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "toxic",
+      "cycle": 2,
+      "zero_for_one": true,
+      "amount_in": "1051111855298604112146",
+      "sent_ms": 1796362382873,
+      "origin": {
+        "tx": "0x0820edae5e5bad97fadd798f4da3ec9a54608952655eb6afefc880901984d8b7",
+        "block": 67202579,
+        "block_ts": 1796362384,
+        "seen_ms": 1796362385153
+      },
+      "rvm": {
+        "tx": "0x218e01427aa7d80ce1467e784583da44a1eb1540ced46c33015ec31e97684b20",
+        "block": 9910308,
+        "block_ts": 1796362384,
+        "seen_ms": 1796362393348,
+        "event": "decision",
+        "swap": 52,
+        "features": [
+          -128495,
+          55676,
+          64887,
+          9830,
+          49152
+        ],
+        "logits": [
+          -251263,
+          13263,
+          251203
+        ],
+        "tier": 2,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 3,
+      "zero_for_one": true,
+      "amount_in": "10616229738515901532",
+      "sent_ms": 1796362389756,
+      "origin": {
+        "tx": "0x3eeb9cde201f7bc27b88eb7eb0d2f3a9b1fd1abdbf6f69da85c9ab77f4ec0d1d",
+        "block": 67202614,
+        "block_ts": 1796362391,
+        "seen_ms": 1796362391948
+      },
+      "rvm": {
+        "tx": "0x4778eb65512f369b407b9393f4832d29cae20d5941d1e2e1d3ca25245427f6eb",
+        "block": 9910314,
+        "block_ts": 1796362391,
+        "seen_ms": 1796362401018,
+        "event": "decision",
+        "swap": 53,
+        "features": [
+          -1303,
+          48879,
+          655,
+          7645,
+          65536
+        ],
+        "logits": [
+          -16444,
+          -88104,
+          94276
+        ],
+        "tier": 2,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 3,
+      "zero_for_one": false,
+      "amount_in": "9423150824802144021",
+      "sent_ms": 1796362397155,
+      "origin": {
+        "tx": "0xf0874761aa63f3340006e8d844591ae4022ce6a79bd5621e3944dc4cc143064f",
+        "block": 67202651,
+        "block_ts": 1796362399,
+        "seen_ms": 1796362399448
+      },
+      "rvm": {
+        "tx": "0xb11434b090ec4c1cc3462a9ee84d04f97022c6ec9412005ade9adf5ff0b81dfb",
+        "block": 9910322,
+        "block_ts": 1796362400,
+        "seen_ms": 1796362409572,
+        "event": "decision",
+        "swap": 54,
+        "features": [
+          1304,
+          42932,
+          655,
+          8738,
+          -16384
+        ],
+        "logits": [
+          -104204,
+          -3879,
+          97875
+        ],
+        "tier": 2,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 3,
+      "zero_for_one": true,
+      "amount_in": "10616240353694737343",
+      "sent_ms": 1796362405263,
+      "origin": {
+        "tx": "0xb9721584769edc0109c8275c1b570860ede0726a39569810ee86183c0d5ac84f",
+        "block": 67202693,
+        "block_ts": 1796362407,
+        "seen_ms": 1796362407951
+      },
+      "rvm": {
+        "tx": "0x41239c0373cdecdba9d34100552a6db73894dc131761f8dfb68dd9d338f9c355",
+        "block": 9910329,
+        "block_ts": 1796362407,
+        "seen_ms": 1796362417649,
+        "event": "decision",
+        "swap": 55,
+        "features": [
+          -1303,
+          37728,
+          655,
+          8738,
+          16384
+        ],
+        "logits": [
+          -59886,
+          10373,
+          49616
+        ],
+        "tier": 2,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 3,
+      "zero_for_one": false,
+      "amount_in": "9423160247020169239",
+      "sent_ms": 1796362413460,
+      "origin": {
+        "tx": "0x2f1e265fdb27b38342b734f5fe5f0bda39028b4fe048a1ec09d583c5edb137ec",
+        "block": 67202734,
+        "block_ts": 1796362415,
+        "seen_ms": 1796362416112
+      },
+      "rvm": {
+        "tx": "0x3a154aa47969795fbc69faf7ae1afc0118d5440f5929a01aa37980f2fcfc3184",
+        "block": 9910337,
+        "block_ts": 1796362416,
+        "seen_ms": 1796362425748,
+        "event": "decision",
+        "swap": 56,
+        "features": [
+          1304,
+          33175,
+          655,
+          8738,
+          -16384
+        ],
+        "logits": [
+          -44571,
+          38400,
+          20329
+        ],
+        "tier": 1,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 3,
+      "zero_for_one": true,
+      "amount_in": "10616250968884187283",
+      "sent_ms": 1796362421756,
+      "origin": {
+        "tx": "0x5e8d5e08de6036c2c232118d6571dd3978633f8ac7ea70843c4d71f2670dc5b1",
+        "block": 67202774,
+        "block_ts": 1796362423,
+        "seen_ms": 1796362424112
+      },
+      "rvm": {
+        "tx": "0xdab206fa88bb2355fe4c81c89a9f14e760ef0bd3e8cacf7282fa84e792c60882",
+        "block": 9910345,
+        "block_ts": 1796362424,
+        "seen_ms": 1796362427114,
+        "event": "decision",
+        "swap": 57,
+        "features": [
+          -1303,
+          29191,
+          655,
+          8738,
+          16384
+        ],
+        "logits": [
+          -14117,
+          49724,
+          -15605
+        ],
+        "tier": 1,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211",
+        "rpc_late_ms": 7640
+      },
+      "request": {
+        "tx": "0xdab206fa88bb2355fe4c81c89a9f14e760ef0bd3e8cacf7282fa84e792c60882",
+        "block": 9910345,
+        "block_ts": 1796362424,
+        "seen_ms": 1796362427114,
+        "event": "requested",
+        "decision": 57,
+        "tier": 1,
+        "rpc_late_ms": 8459
+      },
+      "callback": {
+        "tx": "0xfa7b17a6e3a2b63015cdbde769f88505bc8ad0fdba31527cd12c96a709a611bd",
+        "block": 67202788,
+        "block_ts": 1796362426,
+        "seen_ms": 1796362427114,
+        "tier": 1,
+        "fee_bps": 30,
+        "decision": 57
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 3,
+      "zero_for_one": false,
+      "amount_in": "9423169669247615742",
+      "sent_ms": 1796362430560,
+      "origin": {
+        "tx": "0x60cf71a9413ec24adc60f2f7ca4e36b39b39ee6b4cbe8a7ff66d5d122ae6004d",
+        "block": 67202820,
+        "block_ts": 1796362432,
+        "seen_ms": 1796362433248
+      },
+      "rvm": {
+        "tx": "0xfab8ada101ac772ad77bb3652e8164a12c87b401bc52b0c78b9fbd7a08feba54",
+        "block": 9910352,
+        "block_ts": 1796362432,
+        "seen_ms": 1796362435573,
+        "event": "decision",
+        "swap": 58,
+        "features": [
+          1308,
+          25705,
+          655,
+          9830,
+          -16384
+        ],
+        "logits": [
+          10526,
+          70370,
+          -47483
+        ],
+        "tier": 1,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 3,
+      "zero_for_one": true,
+      "amount_in": "10616254153441977536",
+      "sent_ms": 1796362439853,
+      "origin": {
+        "tx": "0x7b0d21e1068157213159b44a7b8cd85426011fe9ca2f234c37abf0d9b761e0df",
+        "block": 67202864,
+        "block_ts": 1796362441,
+        "seen_ms": 1796362442115
+      },
+      "rvm": {
+        "tx": "0x8b25be38a721e0678d1c3a6ae0cdea2356a3eba9dd75808a893a9ae33855c504",
+        "block": 9910360,
+        "block_ts": 1796362440,
+        "seen_ms": 1796362443651,
+        "event": "decision",
+        "swap": 59,
+        "features": [
+          -1308,
+          22655,
+          655,
+          9830,
+          16384
+        ],
+        "logits": [
+          34746,
+          77842,
+          -75779
+        ],
+        "tier": 1,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 3,
+      "zero_for_one": false,
+      "amount_in": "9423172495916697609",
+      "sent_ms": 1796362447657,
+      "origin": {
+        "tx": "0xbdf3e86e65ba7fbbb4bd46b67dfa536c168390271c7a053256996132c7a6e295",
+        "block": 67202905,
+        "block_ts": 1796362449,
+        "seen_ms": 1796362450348
+      },
+      "rvm": {
+        "tx": "0x6c476fd4b4a67dcfdb24173b103a9309544eeccd31b3c5c4b708f5926b131020",
+        "block": 9910368,
+        "block_ts": 1796362449,
+        "seen_ms": 1796362451950,
+        "event": "decision",
+        "swap": 60,
+        "features": [
+          1308,
+          19986,
+          655,
+          8738,
+          -16384
+        ],
+        "logits": [
+          57579,
+          80942,
+          -92959
+        ],
+        "tier": 1,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "toxic",
+      "cycle": 3,
+      "zero_for_one": false,
+      "amount_in": "942411481316628927903",
+      "sent_ms": 1796362455857,
+      "origin": {
+        "tx": "0x0d94b42877524b3c5074169b615309fb8e443c114e74a3074adc59a564b338ac",
+        "block": 67202945,
+        "block_ts": 1796362457,
+        "seen_ms": 1796362458188
+      },
+      "rvm": {
+        "tx": "0x7fdc779a198dd57ba15de8c8ebda352df7e6d39680d809f3db2bf2fcf1cc53be",
+        "block": 9910376,
+        "block_ts": 1796362457,
+        "seen_ms": 1796362467468,
+        "event": "decision",
+        "swap": 61,
+        "features": [
+          131528,
+          33928,
+          64887,
+          8738,
+          -32768
+        ],
+        "logits": [
+          -104053,
+          127781,
+          26562
+        ],
+        "tier": 1,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "toxic",
+      "cycle": 3,
+      "zero_for_one": false,
+      "amount_in": "951835596129795217182",
+      "sent_ms": 1796362463355,
+      "origin": {
+        "tx": "0xd5542d8a2975bc9789bf1a789d0aea7e369da7f1a4c1319af7a2a15b7b7fef13",
+        "block": 67202984,
+        "block_ts": 1796362465,
+        "seen_ms": 1796362466048
+      },
+      "rvm": {
+        "tx": "0xde093d5a1dd6fdf156011e25eeab7b941dc1e97f504ba4fd91be6ea9cb973212",
+        "block": 9910383,
+        "block_ts": 1796362465,
+        "seen_ms": 1796362475278,
+        "event": "decision",
+        "swap": 62,
+        "features": [
+          131528,
+          46128,
+          64887,
+          8738,
+          -49152
+        ],
+        "logits": [
+          -190237,
+          102520,
+          141343
+        ],
+        "tier": 2,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "toxic",
+      "cycle": 3,
+      "zero_for_one": false,
+      "amount_in": "961353952091093169354",
+      "sent_ms": 1796362471254,
+      "origin": {
+        "tx": "0xf2463dfcbec9f2a4fe2853fab7f07a1a0b7f8bc11cf9904a6219acb55ca68d05",
+        "block": 67203022,
+        "block_ts": 1796362473,
+        "seen_ms": 1796362473648
+      },
+      "rvm": {
+        "tx": "0xb59e689d8aa8e54f48b7606b803be281199f9d0c539a488718b9c75ec10b6c93",
+        "block": 9910390,
+        "block_ts": 1796362473,
+        "seen_ms": 1796362476344,
+        "event": "decision",
+        "swap": 63,
+        "features": [
+          131528,
+          56803,
+          64887,
+          8738,
+          -65536
+        ],
+        "logits": [
+          -263308,
+          76420,
+          242063
+        ],
+        "tier": 2,
+        "model": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+      },
+      "request": {
+        "tx": "0xb59e689d8aa8e54f48b7606b803be281199f9d0c539a488718b9c75ec10b6c93",
+        "block": 9910390,
+        "block_ts": 1796362473,
+        "seen_ms": 1796362477172,
+        "event": "requested",
+        "decision": 63,
+        "tier": 2
+      },
+      "callback": {
+        "tx": "0x9fa2ed47fa1de336c9b6175d5f83ae437c594be6ae892c65c5dda93e5ff0a12a",
+        "block": 67203030,
+        "block_ts": 1796362474,
+        "seen_ms": 1796362477891,
+        "tier": 2,
+        "fee_bps": 100,
+        "decision": 63
+      }
+    },
+    {
+      "kind": "model",
+      "version": 2,
+      "sha256": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5",
+      "sent_ms": 1796362478949,
+      "origin": {
+        "tx": "0xc34345831eb1861f6d0fae60974c7c00324fa56447f48188d85dee56ed9d9c2a",
+        "block": 67203060,
+        "block_ts": 1796362480,
+        "seen_ms": 1796362481225
+      },
+      "callback": {
+        "tx": "0x98f20e27d8bf6a6ac31028c12caad6a0297a44b0b5806e676ea7c17d004a451d",
+        "block": 67203069,
+        "block_ts": 1796362482,
+        "seen_ms": 1796362484149,
+        "version": 2,
+        "sha256": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      },
+      "rvm": {
+        "tx": "0x4fc62ff78347ee5bbfb19e14a1b9afef28b4bce162af6a4dca0df23af395722d",
+        "block": 9910397,
+        "block_ts": 1796362480,
+        "seen_ms": 1796362484149,
+        "event": "switched",
+        "version": 2,
+        "sha256": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5",
+        "rpc_late_ms": 2726
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 4,
+      "zero_for_one": true,
+      "amount_in": "10304953015993228914",
+      "sent_ms": 1796362491471,
+      "origin": {
+        "tx": "0x7d52c4571b354607e62b21a05560b6b036045f6b9bf0edfabdd237bd860f5c2d",
+        "block": 67203126,
+        "block_ts": 1796362494,
+        "seen_ms": 1796362494548
+      },
+      "rvm": {
+        "tx": "0x316f71bfd024aa0c49ff329592fe884926ff139c0a52f0181882e28b32052aef",
+        "block": 9910409,
+        "block_ts": 1796362493,
+        "seen_ms": 1796362504469,
+        "event": "decision",
+        "swap": 64,
+        "features": [
+          -1303,
+          49865,
+          655,
+          22937,
+          16384
+        ],
+        "logits": [
+          9651,
+          -50408,
+          -32970
+        ],
+        "tier": 0,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 4,
+      "zero_for_one": false,
+      "amount_in": "9708713753458448624",
+      "sent_ms": 1796362500073,
+      "origin": {
+        "tx": "0xdc9a58dbca03e0bbdfc89349a3f2ccf26db815944479a5e9594094f4fcab64bd",
+        "block": 67203168,
+        "block_ts": 1796362502,
+        "seen_ms": 1796362502948
+      },
+      "rvm": {
+        "tx": "0x9934dbce86c9ea955714e96caa4f39021a85704c408daae876457b8f28f1bfd4",
+        "block": 9910417,
+        "block_ts": 1796362502,
+        "seen_ms": 1796362513578,
+        "event": "decision",
+        "swap": 65,
+        "features": [
+          1304,
+          43794,
+          655,
+          8738,
+          -16384
+        ],
+        "logits": [
+          -58990,
+          -46952,
+          56082
+        ],
+        "tier": 2,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 4,
+      "zero_for_one": true,
+      "amount_in": "10304963319926155547",
+      "sent_ms": 1796362509073,
+      "origin": {
+        "tx": "0xc933bc0be0edb2478158a104d2302a6532acf7dd6b30d3c9fdfc2a7a286e1d11",
+        "block": 67203213,
+        "block_ts": 1796362511,
+        "seen_ms": 1796362511894
+      },
+      "rvm": {
+        "tx": "0x31308457428996e5cf720a11ed5778fcf97d183be09fc1c912dac0bd4a38fe38",
+        "block": 9910425,
+        "block_ts": 1796362511,
+        "seen_ms": 1796362521248,
+        "event": "decision",
+        "swap": 66,
+        "features": [
+          -1303,
+          38482,
+          655,
+          9830,
+          16384
+        ],
+        "logits": [
+          -41697,
+          -9697,
+          20193
+        ],
+        "tier": 2,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 4,
+      "zero_for_one": false,
+      "amount_in": "9708723461211134566",
+      "sent_ms": 1796362517643,
+      "origin": {
+        "tx": "0x93d65eec8ae9c4224ee9bc470bcabbc6a3bd55867833735b91c69e14cd445fd7",
+        "block": 67203253,
+        "block_ts": 1796362519,
+        "seen_ms": 1796362519749
+      },
+      "rvm": {
+        "tx": "0x984082d9e6e2658331f498c3a9bec3cd2e0cec8e691b6fcb1c3841e976d05d16",
+        "block": 9910433,
+        "block_ts": 1796362520,
+        "seen_ms": 1796362529188,
+        "event": "decision",
+        "swap": 67,
+        "features": [
+          1304,
+          33834,
+          655,
+          8738,
+          -16384
+        ],
+        "logits": [
+          -32934,
+          10584,
+          7609
+        ],
+        "tier": 1,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 4,
+      "zero_for_one": true,
+      "amount_in": "10304973623869385094",
+      "sent_ms": 1796362525173,
+      "origin": {
+        "tx": "0xf23a0d686731d5968503422b5e277ebde825f8a5541a1964ed7facc80a762423",
+        "block": 67203291,
+        "block_ts": 1796362527,
+        "seen_ms": 1796362527651
+      },
+      "rvm": {
+        "tx": "0x89405437e72be9985fc4735c8fcb233101e6869a39e624c1b852acb8a3f7f709",
+        "block": 9910439,
+        "block_ts": 1796362526,
+        "seen_ms": 1796362529948,
+        "event": "decision",
+        "swap": 68,
+        "features": [
+          -1303,
+          29767,
+          655,
+          8738,
+          16384
+        ],
+        "logits": [
+          -15258,
+          32410,
+          -22620
+        ],
+        "tier": 1,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      },
+      "request": {
+        "tx": "0x89405437e72be9985fc4735c8fcb233101e6869a39e624c1b852acb8a3f7f709",
+        "block": 9910439,
+        "block_ts": 1796362526,
+        "seen_ms": 1796362530750,
+        "event": "requested",
+        "decision": 68,
+        "tier": 1
+      },
+      "callback": {
+        "tx": "0x2dca69f08628b9e14047251ee2413cefc512036915f6badfcabeb4be0cfb827a",
+        "block": 67203298,
+        "block_ts": 1796362528,
+        "seen_ms": 1796362531450,
+        "tier": 1,
+        "fee_bps": 30,
+        "decision": 68
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 4,
+      "zero_for_one": false,
+      "amount_in": "9708733168973527300",
+      "sent_ms": 1796362534573,
+      "origin": {
+        "tx": "0x1d0e1bc154e8b574e32de84a6d20c7dcacada82eb1a03789ba21e868546d39fc",
+        "block": 67203339,
+        "block_ts": 1796362536,
+        "seen_ms": 1796362537249
+      },
+      "rvm": {
+        "tx": "0x1d10ed02dec8712a7402c72d9765f2e0aa15964d2fdd14e2597d2d6718864357",
+        "block": 9910449,
+        "block_ts": 1796362537,
+        "seen_ms": 1796362547451,
+        "event": "decision",
+        "swap": 69,
+        "features": [
+          1308,
+          26209,
+          655,
+          9830,
+          -16384
+        ],
+        "logits": [
+          8978,
+          55137,
+          -55451
+        ],
+        "tier": 1,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 4,
+      "zero_for_one": true,
+      "amount_in": "10304976715053281220",
+      "sent_ms": 1796362542872,
+      "origin": {
+        "tx": "0xf0c655fcf6d71cf5224492268ad35cfc60422dff6b5031525a1839e659631f25",
+        "block": 67203382,
+        "block_ts": 1796362545,
+        "seen_ms": 1796362545660
+      },
+      "rvm": {
+        "tx": "0x83024621d10d6a6d761e5f764c825b1b0e817e4745558e2c11c940fe5f4c2761",
+        "block": 9910456,
+        "block_ts": 1796362545,
+        "seen_ms": 1796362548250,
+        "event": "decision",
+        "swap": 70,
+        "features": [
+          -1308,
+          23096,
+          655,
+          9830,
+          16384
+        ],
+        "logits": [
+          29962,
+          66317,
+          -86093
+        ],
+        "tier": 1,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 4,
+      "zero_for_one": false,
+      "amount_in": "9708736081303118732",
+      "sent_ms": 1796362553159,
+      "origin": {
+        "tx": "0x649282af993fa95412a7b4e7bb63c49179b62138c81d03bd1c39927357b96b31",
+        "block": 67203433,
+        "block_ts": 1796362555,
+        "seen_ms": 1796362555825
+      },
+      "rvm": {
+        "tx": "0x34c249b876769fc98f8011b1d2bb811fe21e4bd5d7bf055364c2323dbc594657",
+        "block": 9910465,
+        "block_ts": 1796362554,
+        "seen_ms": 1796362557549,
+        "event": "decision",
+        "swap": 71,
+        "features": [
+          1308,
+          20372,
+          655,
+          10922,
+          -16384
+        ],
+        "logits": [
+          59705,
+          78102,
+          -117391
+        ],
+        "tier": 1,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "toxic",
+      "cycle": 4,
+      "zero_for_one": true,
+      "amount_in": "1030497980623810460978",
+      "sent_ms": 1796362561632,
+      "origin": {
+        "tx": "0xbef45f4880aad7a538649459506710dbf0498245799017500f0a7c9409b3a5c8",
+        "block": 67203474,
+        "block_ts": 1796362563,
+        "seen_ms": 1796362564152
+      },
+      "rvm": {
+        "tx": "0xd842b67e3f76f822d4b40d93a1081ebd2cc8fa21e9b6f5d930a71bee171f8c34",
+        "block": 9910473,
+        "block_ts": 1796362563,
+        "seen_ms": 1796362565859,
+        "event": "decision",
+        "swap": 72,
+        "features": [
+          -128940,
+          33943,
+          64887,
+          8738,
+          16384
+        ],
+        "logits": [
+          -186723,
+          138678,
+          79988
+        ],
+        "tier": 1,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "toxic",
+      "cycle": 4,
+      "zero_for_one": true,
+      "amount_in": "1040802960430048565588",
+      "sent_ms": 1796362569958,
+      "origin": {
+        "tx": "0x3944b6cc5758309f2630e429e4b9d09bc1d6cfc8a3d006457233dd01ecc744c4",
+        "block": 67203516,
+        "block_ts": 1796362572,
+        "seen_ms": 1796362572373
+      },
+      "rvm": {
+        "tx": "0x290bfbabf906d5ef3b8ab2f963404e3690179e3264b7bd1c5b67f504a7a7c954",
+        "block": 9910481,
+        "block_ts": 1796362572,
+        "seen_ms": 1796362581753,
+        "event": "decision",
+        "swap": 73,
+        "features": [
+          -128940,
+          45817,
+          64887,
+          9830,
+          32768
+        ],
+        "logits": [
+          -285360,
+          101527,
+          189895
+        ],
+        "tier": 2,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "toxic",
+      "cycle": 4,
+      "zero_for_one": true,
+      "amount_in": "1051210990034349051244",
+      "sent_ms": 1796362577678,
+      "origin": {
+        "tx": "0xe81c0e6c62f46d4907a8ac3af1a8bf614b2611db9ad6ac371952f02378e61b66",
+        "block": 67203554,
+        "block_ts": 1796362579,
+        "seen_ms": 1796362580111
+      },
+      "rvm": {
+        "tx": "0x7f5bb6e9e7321044ee87b64a2f674d0651d2c82aff1f694a1ef8b7880b523491",
+        "block": 9910488,
+        "block_ts": 1796362579,
+        "seen_ms": 1796362583148,
+        "event": "decision",
+        "swap": 74,
+        "features": [
+          -128940,
+          56207,
+          64887,
+          7645,
+          49152
+        ],
+        "logits": [
+          -316969,
+          29929,
+          270739
+        ],
+        "tier": 2,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5",
+        "rpc_late_ms": 7605
+      },
+      "request": {
+        "tx": "0x7f5bb6e9e7321044ee87b64a2f674d0651d2c82aff1f694a1ef8b7880b523491",
+        "block": 9910488,
+        "block_ts": 1796362579,
+        "seen_ms": 1796362583148,
+        "event": "requested",
+        "decision": 74,
+        "tier": 2,
+        "rpc_late_ms": 8501
+      },
+      "callback": {
+        "tx": "0x45cf203dce4a477460796b4b34b85234aa3966a0b30073fb5b924a78555f7943",
+        "block": 67203564,
+        "block_ts": 1796362581,
+        "seen_ms": 1796362583148,
+        "tier": 2,
+        "fee_bps": 100,
+        "decision": 74
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 5,
+      "zero_for_one": true,
+      "amount_in": "10617230999346925417",
+      "sent_ms": 1796362586262,
+      "origin": {
+        "tx": "0x39a77db51b43ae85243173e0a1d7fe235522636e41041d0fe6f8febb60097e28",
+        "block": 67203598,
+        "block_ts": 1796362588,
+        "seen_ms": 1796362589050
+      },
+      "rvm": {
+        "tx": "0x01b7fb5ad1ed7db0092e3abd79241159bbbc46a19d365e402f52fe817bca9aa2",
+        "block": 9910495,
+        "block_ts": 1796362587,
+        "seen_ms": 1796362591649,
+        "event": "decision",
+        "swap": 75,
+        "features": [
+          -1303,
+          49344,
+          655,
+          9830,
+          65536
+        ],
+        "logits": [
+          -9357,
+          -105182,
+          44487
+        ],
+        "tier": 2,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 5,
+      "zero_for_one": false,
+      "amount_in": "9424052753746974578",
+      "sent_ms": 1796362596355,
+      "origin": {
+        "tx": "0x91fd577c04cc527a2e70c9a1701b4f5d529a1e3711719aaeb24355fc9d864a96",
+        "block": 67203649,
+        "block_ts": 1796362598,
+        "seen_ms": 1796362599050
+      },
+      "rvm": {
+        "tx": "0xfc831c34b2c4e20430ececa487d092c32a660ccbd3581aebeca66f613dcd2d31",
+        "block": 9910505,
+        "block_ts": 1796362599,
+        "seen_ms": 1796362608168,
+        "event": "decision",
+        "swap": 76,
+        "features": [
+          1304,
+          43339,
+          655,
+          10922,
+          -16384
+        ],
+        "logits": [
+          -46301,
+          -39819,
+          37040
+        ],
+        "tier": 2,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 5,
+      "zero_for_one": true,
+      "amount_in": "10617241615526922944",
+      "sent_ms": 1796362604164,
+      "origin": {
+        "tx": "0xe8e4a2cf6963cfb291317259962d65b82f935eae88b6323d3c78d8e85c5d3d25",
+        "block": 67203687,
+        "block_ts": 1796362606,
+        "seen_ms": 1796362606748
+      },
+      "rvm": {
+        "tx": "0xad34e2c6efea3f5d0f7179bcf9b54c645ed0406e90f3ad42c432431a7b02dc57",
+        "block": 9910512,
+        "block_ts": 1796362606,
+        "seen_ms": 1796362616750,
+        "event": "decision",
+        "swap": 77,
+        "features": [
+          -1303,
+          38084,
+          655,
+          8738,
+          16384
+        ],
+        "logits": [
+          -46323,
+          -9503,
+          26540
+        ],
+        "tier": 2,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 5,
+      "zero_for_one": false,
+      "amount_in": "9424062176866839459",
+      "sent_ms": 1796362612463,
+      "origin": {
+        "tx": "0x9170262d6924874a4e94399a84c0847a41db9770198803c47f607acf0a031a74",
+        "block": 67203729,
+        "block_ts": 1796362614,
+        "seen_ms": 1796362615048
+      },
+      "rvm": {
+        "tx": "0xde581e094f0132861348011a3eb76ebee0a8184a65faae37c3d49363d0221480",
+        "block": 9910519,
+        "block_ts": 1796362614,
+        "seen_ms": 1796362617559,
+        "event": "decision",
+        "swap": 78,
+        "features": [
+          1304,
+          33486,
+          655,
+          8738,
+          -16384
+        ],
+        "logits": [
+          -32022,
+          12593,
+          5914
+        ],
+        "tier": 1,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 5,
+      "zero_for_one": true,
+      "amount_in": "10617252231717535601",
+      "sent_ms": 1796362621758,
+      "origin": {
+        "tx": "0x084abe91c308de232f4ce9a6569f255dd89f6eb62665af012cbe4862206ee3d1",
+        "block": 67203775,
+        "block_ts": 1796362623,
+        "seen_ms": 1796362624301
+      },
+      "rvm": {
+        "tx": "0x84ac83b8461bc46057d98bc553e4556e75b432546b49c6a38fdad41bca6b93fc",
+        "block": 9910528,
+        "block_ts": 1796362623,
+        "seen_ms": 1796362626647,
+        "event": "decision",
+        "swap": 79,
+        "features": [
+          -1303,
+          29463,
+          655,
+          9830,
+          16384
+        ],
+        "logits": [
+          -10467,
+          36019,
+          -30459
+        ],
+        "tier": 1,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5",
+        "rpc_late_ms": 7206
+      },
+      "request": {
+        "tx": "0x84ac83b8461bc46057d98bc553e4556e75b432546b49c6a38fdad41bca6b93fc",
+        "block": 9910528,
+        "block_ts": 1796362623,
+        "seen_ms": 1796362626647,
+        "event": "requested",
+        "decision": 79,
+        "tier": 1,
+        "rpc_late_ms": 7933
+      },
+      "callback": {
+        "tx": "0x15a17eb9e7a67a08ec182ffc7bb76980b9c0e892e4c7429ec412d617654f057c",
+        "block": 67203783,
+        "block_ts": 1796362625,
+        "seen_ms": 1796362626647,
+        "tier": 1,
+        "fee_bps": 30,
+        "decision": 79
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 5,
+      "zero_for_one": false,
+      "amount_in": "9424071599996126526",
+      "sent_ms": 1796362629853,
+      "origin": {
+        "tx": "0x343fcc1e96ee2a744bbf070756a1c82bfdb385e042824da914660c9f84a71153",
+        "block": 67203815,
+        "block_ts": 1796362631,
+        "seen_ms": 1796362632120
+      },
+      "rvm": {
+        "tx": "0x02b31f7570798a9d227eb91f09855395e4e063c2cdf88cabcba1bdebba0d789d",
+        "block": 9910535,
+        "block_ts": 1796362631,
+        "seen_ms": 1796362634581,
+        "event": "decision",
+        "swap": 80,
+        "features": [
+          1308,
+          25943,
+          655,
+          8738,
+          -16384
+        ],
+        "logits": [
+          7685,
+          54018,
+          -52397
+        ],
+        "tier": 1,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 5,
+      "zero_for_one": true,
+      "amount_in": "10617255416575674759",
+      "sent_ms": 1796362638970,
+      "origin": {
+        "tx": "0xe8586912b310f182da84a0df86e1dfb474277f0d88e1f3105a0e893cd458dc9b",
+        "block": 67203862,
+        "block_ts": 1796362641,
+        "seen_ms": 1796362641649
+      },
+      "rvm": {
+        "tx": "0x8f5939ccc633924b33562f5883432fbbb03aede7f97064bb95b8078281dc5021",
+        "block": 9910544,
+        "block_ts": 1796362640,
+        "seen_ms": 1796362643192,
+        "event": "decision",
+        "swap": 81,
+        "features": [
+          -1308,
+          22863,
+          655,
+          10922,
+          16384
+        ],
+        "logits": [
+          34303,
+          69588,
+          -93313
+        ],
+        "tier": 1,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "calm",
+      "cycle": 5,
+      "zero_for_one": false,
+      "amount_in": "9424074426935760643",
+      "sent_ms": 1796362647353,
+      "origin": {
+        "tx": "0x422f894dd14742020a1f4dc3fd74f583301f34121994f538239b01331488ea15",
+        "block": 67203903,
+        "block_ts": 1796362649,
+        "seen_ms": 1796362649849
+      },
+      "rvm": {
+        "tx": "0x391f5814d2c540d2fcf5bb702283ee7d70d2551c1b16d84a4b979b2789a2e2b9",
+        "block": 9910552,
+        "block_ts": 1796362649,
+        "seen_ms": 1796362658943,
+        "event": "decision",
+        "swap": 82,
+        "features": [
+          1308,
+          20168,
+          655,
+          8738,
+          -16384
+        ],
+        "logits": [
+          54035,
+          75212,
+          -107998
+        ],
+        "tier": 1,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "toxic",
+      "cycle": 5,
+      "zero_for_one": false,
+      "amount_in": "942501683437845422000",
+      "sent_ms": 1796362654871,
+      "origin": {
+        "tx": "0x60043d84e7bb0ac8286832ba88a86dd290ebaf1a0793e81a30599043a3a30e03",
+        "block": 67203940,
+        "block_ts": 1796362656,
+        "seen_ms": 1796362657248
+      },
+      "rvm": {
+        "tx": "0x91fbd9d889fd81b9fbcfb5ff8857a0429252f02bd34d2f46d19c9cce74cad302",
+        "block": 9910559,
+        "block_ts": 1796362657,
+        "seen_ms": 1796362667764,
+        "event": "decision",
+        "swap": 83,
+        "features": [
+          131528,
+          34088,
+          64887,
+          7645,
+          -32768
+        ],
+        "logits": [
+          -166191,
+          86967,
+          75366
+        ],
+        "tier": 1,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "toxic",
+      "cycle": 5,
+      "zero_for_one": false,
+      "amount_in": "951926700272223876220",
+      "sent_ms": 1796362663377,
+      "origin": {
+        "tx": "0x4738c02481a5ed7cc002484fb9036cf1f50076d51d26f23423ec6d733e65382f",
+        "block": 67203984,
+        "block_ts": 1796362665,
+        "seen_ms": 1796362666150
+      },
+      "rvm": {
+        "tx": "0x0b4954210d39103edb006b9517957fdfda73414af51685ccc08a7cc59ec65712",
+        "block": 9910567,
+        "block_ts": 1796362665,
+        "seen_ms": 1796362677567,
+        "event": "decision",
+        "swap": 84,
+        "features": [
+          131528,
+          46268,
+          64887,
+          9830,
+          -49152
+        ],
+        "logits": [
+          -243094,
+          57677,
+          173498
+        ],
+        "tier": 2,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5"
+      }
+    },
+    {
+      "kind": "swap",
+      "phase": "toxic",
+      "cycle": 5,
+      "zero_for_one": false,
+      "amount_in": "961445967274946114982",
+      "sent_ms": 1796362672898,
+      "origin": {
+        "tx": "0x6333a123d612e40804ef50a90dd4384bae912cc69ef144ebaeb0330cb2399a72",
+        "block": 67204031,
+        "block_ts": 1796362675,
+        "seen_ms": 1796362675748
+      },
+      "rvm": {
+        "tx": "0xfcc83fcc4bdf0d92e0ceeac530da2349627dda969980e961bcc0b6b4cf1e8c69",
+        "block": 9910577,
+        "block_ts": 1796362675,
+        "seen_ms": 1796362678849,
+        "event": "decision",
+        "swap": 85,
+        "features": [
+          131528,
+          56925,
+          64887,
+          10922,
+          -65536
+        ],
+        "logits": [
+          -280697,
+          -13368,
+          256230
+        ],
+        "tier": 2,
+        "model": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5",
+        "rpc_late_ms": 2354
+      },
+      "request": {
+        "tx": "0xfcc83fcc4bdf0d92e0ceeac530da2349627dda969980e961bcc0b6b4cf1e8c69",
+        "block": 9910577,
+        "block_ts": 1796362675,
+        "seen_ms": 1796362678849,
+        "event": "requested",
+        "decision": 85,
+        "tier": 2,
+        "rpc_late_ms": 3201
+      },
+      "callback": {
+        "tx": "0xf3acdf61664c817965af6f8039aa409c4e1652da04bc64885e80ab8104f19fb8",
+        "block": 67204043,
+        "block_ts": 1796362677,
+        "seen_ms": 1796362678849,
+        "tier": 2,
+        "fee_bps": 100,
+        "decision": 85
+      }
+    }
+  ],
+  "summary": {
+    "swaps": 66,
+    "decisions": 66,
+    "tiers_picked": [
+      0,
+      1,
+      2
+    ],
+    "fee_loops": 11,
+    "fee_loops_complete": 11,
+    "fee_tiers_applied": [
+      1,
+      2
+    ],
+    "model_switches": 1,
+    "model_switches_complete": 1,
+    "models_seen": [
+      "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5",
+      "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+    ],
+    "block_ms": {
+      "origin_to_rvm": {
+        "n": 12,
+        "min": -1000,
+        "max": 1000,
+        "p50": 0,
+        "p95": 1000
+      },
+      "rvm_to_callback": {
+        "n": 12,
+        "min": 1000,
+        "max": 2000,
+        "p50": 2000,
+        "p95": 2000
+      },
+      "origin_to_callback": {
+        "n": 12,
+        "min": 1000,
+        "max": 3000,
+        "p50": 2000,
+        "p95": 3000
+      }
+    },
+    "wall_ms": {
+      "send_to_origin": {
+        "n": 12,
+        "min": 2073,
+        "max": 2850,
+        "p50": 2433,
+        "p95": 2850
+      },
+      "origin_to_rvm": {
+        "n": 12,
+        "min": 1546,
+        "max": 3101,
+        "p50": 2467,
+        "p95": 3101
+      },
+      "rvm_to_callback": {
+        "n": 12,
+        "min": 0,
+        "max": 1547,
+        "p50": 0,
+        "p95": 1547
+      },
+      "send_to_callback": {
+        "n": 12,
+        "min": 4190,
+        "max": 6637,
+        "p50": 5470,
+        "p95": 6637
+      }
+    }
+  }
+}

@@ -83,6 +83,18 @@ def decision_rows(records, names, models):
     return out
 
 
+def early_note(records):
+    """Says how many callbacks the script saw before the Lasna log that caused them (collect.settle)."""
+    done = [r for r in records if r.get("callback") and r.get("rvm")]
+    early = [r["rvm"]["rpc_late_ms"] for r in done if r["rvm"].get("rpc_late_ms")]
+    if not early:
+        return []
+    return ["", f"{len(early)} of {len(done)} callbacks were served by the Base Sepolia RPC before the public Lasna "
+                f"RPC served the reactive transaction that caused them (up to {fmt_ms(max(early))} later). A cause is on "
+                "chain before its effect, so for those loops the reactive tx is counted as seen when its callback "
+                "was (`rpc_late_ms` in `live.json` keeps the difference). The chain-clock table is unaffected."]
+
+
 def render(evidence, cfg):
     s, pcts = evidence["summary"], cfg["measure"]["percentiles"]
     names = [t["name"] for t in cfg["fees"]["tiers"]]
@@ -108,7 +120,7 @@ def render(evidence, cfg):
         lines += stats_table(s["block_ms"], BLOCK_LEGS, pcts) + skew_note(s["block_ms"])
         lines += ["", "## Full loops: latency by wall clock (what a user waits)", "",
                   f"Polling every {cfg['measure']['poll_interval_s']} s, so a leg can read up to one poll long.", ""]
-        lines += stats_table(s["wall_ms"], WALL_LEGS, pcts)
+        lines += stats_table(s["wall_ms"], WALL_LEGS, pcts) + early_note(evidence["records"])
     lines += ["", "## Every full loop", ""] + loop_rows(evidence["records"], names, base_x, lasna_x)
     lines += ["", "## Every decision", ""] + decision_rows(evidence["records"], names, models) + [""]
     return "\n".join(lines)

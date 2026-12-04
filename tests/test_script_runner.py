@@ -80,16 +80,27 @@ class RunnerOnFakeChains(unittest.TestCase):
     def test_callback_seen_before_its_lagging_lasna_log_still_closes_the_loop(self):
         # live run 4 Dec: the Lasna RPC served FeeChangeRequested after Base Sepolia served the callback
         net, r = make(self.cfg, [0, 0, 2, 2, 1, 1], lasna_lag=4)
-        left = r.run(self.steps)
+        left = r.run(self.steps, switch_at=3, next_model=load_model(self.cfg, "next"))
         self.assertEqual(left, [])
         s = refresh({}, r.col.records, self.cfg)["summary"]
         self.assertGreaterEqual(s["fee_loops_complete"], 3)
         self.assertEqual(s["fee_loops"], s["fee_loops_complete"])
-        early = [rec for rec in r.col.records if rec.get("callback", {}).get("early_ms")]
+        early = [rec for rec in r.col.records if rec.get("rvm", {}).get("rpc_late_ms")]
         self.assertTrue(early)
+        self.assertIn("model", {rec["kind"] for rec in early})  # ModelActivated matched before ModelSwitched
         for rec in early:  # never observed before its cause on the wall clock
-            self.assertGreaterEqual(rec["callback"]["seen_ms"], rec["request"]["seen_ms"])
-            self.assertEqual(rec["callback"]["decision"], rec["request"]["decision"])
+            self.assertGreaterEqual(rec["callback"]["seen_ms"], rec["rvm"]["seen_ms"])
+            if rec["kind"] == "swap":
+                self.assertEqual(rec["callback"]["decision"], rec["request"]["decision"])
+        s = refresh({}, r.col.records, self.cfg)["summary"]
+        self.assertGreaterEqual(s["wall_ms"]["rvm_to_callback"]["min"], 0)
+
+    def test_settle_fixes_saved_records_once(self):
+        from collect import settle
+        rec = {"rvm": {"seen_ms": 100}, "request": {"seen_ms": 120}, "callback": {"seen_ms": 90}}
+        settle(settle(rec))
+        self.assertEqual(rec, {"rvm": {"seen_ms": 90, "rpc_late_ms": 10}, "request": {"seen_ms": 90, "rpc_late_ms": 30},
+                               "callback": {"seen_ms": 90}})
 
     def test_report_quotes_every_hash_of_every_loop(self):
         net, r = make(self.cfg, [0, 0, 2, 2])
