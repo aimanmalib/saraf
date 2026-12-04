@@ -24,6 +24,8 @@ Liquidity providers lose money to toxic flow: trades from someone who already kn
 
 - Demo video: {{video_url}}
 - Source: {{repo_url}}
+- Judge deck (PDF, 8 slides, every figure from the evidence): {{deck_url}}
+- CI that reruns the README commands on every push: {{ci_url}}
 
 ## Description
 

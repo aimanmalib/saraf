@@ -24,6 +24,8 @@ Liquidity providers lose money to toxic flow: trades from someone who already kn
 
 - Demo video: ⟨pending: the demo video is uploaded⟩
 - Source: https://github.com/aimanmalib/saraf
+- Judge deck (PDF, 8 slides, every figure from the evidence): https://github.com/aimanmalib/saraf/blob/main/docs/hantar/saraf-deck.pdf
+- CI that reruns the README commands on every push: https://github.com/aimanmalib/saraf/actions/workflows/ci.yml
 
 ## Description
 

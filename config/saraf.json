@@ -310,7 +310,12 @@
     "video_url": "",
     "template": "docs/hantar/buidl.template.md",
     "out": "docs/hantar/BUIDL.md",
-    "pending_mark": "⟨pending"
+    "pending_mark": "⟨pending",
+    "links": {
+      "_about": "Repo files the form links besides the video (scripts/buidl.py fails if one is missing): the judge deck and the CI that reruns the README commands.",
+      "deck": "docs/hantar/saraf-deck.pdf",
+      "ci": ".github/workflows/ci.yml"
+    }
   },
   "video": {
     "_about": "Inputs for scripts/video_script.py: the storyboard it reads, the files it writes, the length limit (the rules allow under 3 min; we keep margin), the speaking rate used to check each voice line fits, subtitle chunking for the shared pipeline, and the window of the recorded run the film replays at 1x (by swap index in docs/evidence/live.json).",

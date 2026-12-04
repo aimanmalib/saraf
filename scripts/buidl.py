@@ -16,12 +16,26 @@ from readmeblocks import contracts, judges  # noqa: E402
 from subvalues import pending_lines, render, values  # noqa: E402
 
 
+def links(cfg, root=ROOT):
+    """Deck PDF and CI run links. A configured file that is not in the repo is an error, not a dead link."""
+    sub, out = cfg["submission"], {}
+    for key in ("deck", "ci"):
+        rel = sub["links"][key]
+        if not (root / rel).is_file():
+            raise FileNotFoundError(f"submission.links.{key}: {rel} is not in the repository")
+        out[key + "_path"] = rel
+    out["deck_url"] = sub["repo_url"] + "/blob/main/" + sub["links"]["deck"]
+    out["ci_url"] = sub["repo_url"] + "/actions/workflows/" + Path(sub["links"]["ci"]).name
+    return out
+
+
 def build(cfg, root=ROOT):
     data = gather(cfg, root)
     vals = values(data, cfg)
     blob = cfg["submission"]["repo_url"] + "/blob/main/"
     table = "\n".join(contracts(data["deployments"], cfg)).replace("](src/", "](" + blob + "src/")
     vals.update(contracts_table=table, judge_loops="\n".join(judges(data["live"], cfg)[2:4]))
+    vals.update(links(cfg, root))
     return render((root / cfg["submission"]["template"]).read_text(encoding="utf-8"), vals)
 
 

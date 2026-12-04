@@ -60,6 +60,19 @@ class Values(unittest.TestCase):
         cfg["submission"]["video_url"] = "https://youtu.be/x"
         self.assertEqual(values(data(), cfg)["video_url"], "https://youtu.be/x")
 
+    def test_deck_and_ci_links_point_at_repo_files(self):
+        v = buidl.links(self.cfg)
+        repo = self.cfg["submission"]["repo_url"]
+        self.assertEqual(v["deck_url"], repo + "/blob/main/" + v["deck_path"])
+        self.assertTrue(v["ci_url"].startswith(repo + "/actions/workflows/"))
+        self.assertTrue((ROOT / v["deck_path"]).is_file() and (ROOT / v["ci_path"]).is_file())
+
+    def test_missing_linked_file_is_an_error_not_a_dead_link(self):
+        cfg = copy.deepcopy(self.cfg)
+        cfg["submission"]["links"]["deck"] = "docs/hantar/no-such-deck.pdf"
+        with self.assertRaises(FileNotFoundError):
+            buidl.links(cfg)
+
     def test_unknown_placeholder_is_an_error(self):
         with self.assertRaises(KeyError):
             render("{{nope}}", {})
