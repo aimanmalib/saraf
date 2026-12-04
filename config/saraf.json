@@ -1,0 +1,78 @@
+{
+  "_about": "Every address, RPC endpoint, fee tier, threshold and seed Saraf reads. Scripts read this file; contracts receive these values as constructor arguments. Testnets only.",
+  "_sources": {
+    "chains": "Reactive docs (system contract, callback proxy, lREACT faucet), the same values the author's earlier Sekejap and Pelita entries (MIT) confirmed on-chain; Lasna system contract = SYSTEM constant in lib/reactive-lib-omni/src/base/AbstractReactive.sol",
+    "funding": "Sekejap needed about 0.05 ETH on Base Sepolia for one full deployment"
+  },
+  "deployer": {
+    "account": "saraf",
+    "address": "0x8aE100FF7a7416A673570207bF871cE46366D0BE"
+  },
+  "chains": {
+    "lasna": {
+      "name": "Reactive Lasna",
+      "chain_id": 5318007,
+      "reactive": true,
+      "rpc": "https://lasna-rpc.rnk.dev/",
+      "system_contract": "0x8888888888888888888888888888888888888888",
+      "explorer_tx": "https://lasna.reactscan.net/tx/",
+      "native_symbol": "lREACT",
+      "get_logs_max_blocks": 1000
+    },
+    "base-sepolia": {
+      "name": "Base Sepolia",
+      "chain_id": 84532,
+      "reactive": false,
+      "rpc": "https://sepolia.base.org",
+      "rpc_fallback": ["https://base-sepolia-rpc.publicnode.com"],
+      "callback_proxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+      "callback_gas_limit": 900000,
+      "block_seconds": 0.2,
+      "get_logs_max_blocks": 201,
+      "explorer_tx": "https://base-sepolia.blockscout.com/tx/",
+      "lreact_faucet": "0x2afaFD298b23b62760711756088F75B7409f5967",
+      "lreact_per_eth": 100,
+      "native_symbol": "ETH"
+    }
+  },
+  "funding": {
+    "min_deployer_wei": "50000000000000000",
+    "lreact_swap_trial_eth": "0.01",
+    "lreact_swap_eth": "0.03",
+    "reactive_lreact": "2.5"
+  },
+  "pool": {
+    "token_supply": "1000000000000000000000000",
+    "initial_reserve0": "100000000000000000000000",
+    "initial_reserve1": "100000000000000000000000",
+    "tokens": [
+      {"name": "Saraf Test Alpha", "symbol": "SRA"},
+      {"name": "Saraf Test Beta", "symbol": "SRB"}
+    ]
+  },
+  "fees": {
+    "_about": "Tier index = model output class. The pool accepts only these fees; the reactive contract only ever sends a tier index.",
+    "tiers": [
+      {"name": "calm", "fee_bps": 5},
+      {"name": "normal", "fee_bps": 30},
+      {"name": "toxic", "fee_bps": 100}
+    ],
+    "initial_tier": 1
+  },
+  "hysteresis": {
+    "_about": "A tier change is sent only after the model picks the same new tier on confirm_events consecutive swaps.",
+    "confirm_events": 2
+  },
+  "model": {
+    "layers": [5, 8, 3],
+    "frac_bits": 16,
+    "train_seed": 5367,
+    "sim_seed": 243,
+    "max_gas": 400000
+  },
+  "measure": {
+    "loops": 10,
+    "min_distinct_tiers": 2,
+    "callback_timeout_s": 180
+  }
+}
