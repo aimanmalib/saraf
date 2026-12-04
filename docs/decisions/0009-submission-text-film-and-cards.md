@@ -44,3 +44,10 @@ system, so the film has to show the network deciding real swaps, not a mock-up.
 Delete the storyboard, the three scripts, their library modules and outputs, and the `submission`, `video` and `cards`
 blocks of the config; nothing else depends on them. A re-measured run needs `python3 scripts/readme.py`,
 `scripts/buidl.py`, `scripts/video_script.py` and `scripts/cards.py`, then `pakej video suara|bina|akhir`.
+
+## Result (4 Dec 2026)
+
+`video/demo.mp4` rendered by the shared pipeline: 113 s, 1920×1080, audio 112.98 s, −16.5 LUFS, true peak −3.3 dBTP
+(all three pipeline checks pass; sha256 in `video/JANA.json`). `scripts/subtitles.py` writes `video/demo.srt` from the
+built film's captions for the upload. The file, its subtitles and the thumbnail go to the owner's file drop; the
+upload and the form are the owner's side.

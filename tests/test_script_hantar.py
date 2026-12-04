@@ -157,5 +157,13 @@ class Cards(unittest.TestCase):
                 self.assertEqual(struct.unpack(">II", head[16:24]), (c["width"], c["height"]))
 
 
+class Subtitles(unittest.TestCase):
+    def test_captions_become_ordered_srt(self):
+        import subtitles
+        page = ('<div id="b" class="clip cap" data-start="2.5" data-duration="1.25" data-track-index="30"><span>b &amp; c</span>'
+                '<div id="a" class="clip cap" data-start="0.35" data-duration="1.6" data-track-index="30"><span>a</span>')
+        self.assertEqual(subtitles.srt(page), "1\n00:00:00,350 --> 00:00:01,950\na\n\n2\n00:00:02,500 --> 00:00:03,750\nb & c\n\n")
+
+
 if __name__ == "__main__":
     unittest.main()
