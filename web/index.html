@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saraf: live decisions</title>
+<meta name="description" content="Every swap in Saraf's recorded run and the fee tier a neural network picked for it inside a reactive contract; pool and model state read live from Base Sepolia.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../brand/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#top" aria-label="Saraf"><img src="../brand/logo.svg" width="40" height="40" alt=""></a>
+  <h1 id="top" data-t="title">Saraf: live decisions</h1>
+  <button type="button" class="lang" id="lang" data-t="lang_switch">Bahasa Melayu</button>
+</header>
+
+<main>
+  <p class="lede" data-t="lede"></p>
+
+  <section class="now" aria-labelledby="now-h">
+    <h2 id="now-h" data-t="now_heading"></h2>
+    <dl class="now-grid">
+      <div><dt data-t="now_tier"></dt><dd id="now-tier">…</dd></div>
+      <div><dt data-t="now_fee"></dt><dd id="now-fee">…</dd></div>
+      <div><dt data-t="now_decision"></dt><dd id="now-decision">…</dd></div>
+      <div><dt data-t="now_model"></dt><dd id="now-model">…</dd></div>
+    </dl>
+    <p class="status" id="now-status" role="status" data-t="now_reading"></p>
+  </section>
+
+  <section class="strip-wrap" aria-labelledby="strip-h">
+    <h2 id="strip-h"></h2>
+    <div class="strip" id="strip"></div>
+    <ul class="legend" id="legend"></ul>
+    <p class="note" data-t="strip_note"></p>
+  </section>
+
+  <section aria-labelledby="table-h">
+    <h2 id="table-h" data-t="table_heading"></h2>
+    <p class="note" id="table-note"></p>
+    <p class="status" id="load-status" role="status" data-t="loading"></p>
+    <table class="ledger" id="ledger">
+      <thead><tr>
+        <th scope="col" data-t="col_swap"></th>
+        <th scope="col" class="opt" data-t="col_phase"></th>
+        <th scope="col" data-t="col_tier"></th>
+        <th scope="col" class="opt" data-t="col_logits"></th>
+        <th scope="col" class="opt" data-t="col_model"></th>
+        <th scope="col" data-t="col_fee"></th>
+        <th scope="col" data-t="col_links"></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><span data-t="footer"></span> <a id="repo-link" href="https://github.com/aimanmalib/saraf">github.com/aimanmalib/saraf</a></p>
+  <p id="recorded"></p>
+</footer>
+</body>
+</html>

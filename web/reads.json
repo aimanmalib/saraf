@@ -1,0 +1,18 @@
+{
+  "_about": "What web/app.js loads and reads. Paths are relative to web/ (serve the repository root so they resolve). Calls are read-only eth_call on Base Sepolia against contracts named in deployments/base-sepolia.json; tests/test_web.py checks each selector against the compiled ABI (out/).",
+  "sources": {
+    "config": "../config/saraf.json",
+    "deployment": "../deployments/base-sepolia.json",
+    "live": "../docs/evidence/live.json",
+    "text": "text.json"
+  },
+  "chain": "base-sepolia",
+  "timeout_ms": 8000,
+  "calls": [
+    {"key": "tier", "contract": "pool", "sig": "tier()", "selector": "0x16f4d022"},
+    {"key": "fee", "contract": "pool", "sig": "feeBps()", "selector": "0x24a9d853"},
+    {"key": "decision", "contract": "pool", "sig": "lastDecision()", "selector": "0x435dd5ca"},
+    {"key": "version", "contract": "registry", "sig": "activeVersion()", "selector": "0xfccdcc3e"},
+    {"key": "hash", "contract": "registry", "sig": "activeHash()", "selector": "0xbd6a17a8"}
+  ]
+}

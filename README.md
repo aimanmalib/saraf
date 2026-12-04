@@ -7,7 +7,7 @@
 <p align="center"><b>A pool fee chosen by a neural network that lives inside a reactive contract.</b> · <i>Yuran kolam yang dipilih oleh rangkaian neural di dalam kontrak reaktif.</i><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-<p align="center"><a href="https://github.com/aimanmalib/saraf/releases/download/v1.0.0/saraf-demo.mp4">▶︎ Demo video, 113 s</a> · <a href="#judges-in-2-minutes">Judges in 2 minutes</a> · <a href="#how-it-works">How it works</a> · <a href="#measured-loop">Measured loop</a> · <a href="#model-results-synthetic-data">Model results</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a> · <a href="docs/decisions/">Decisions</a> · <a href="README.ms.md">Bahasa Melayu</a> · <a href="docs/hantar/saraf-deck.pdf">Judge deck (PDF)</a></p>
+<p align="center"><a href="https://github.com/aimanmalib/saraf/releases/download/v1.0.0/saraf-demo.mp4">▶︎ Demo video, 113 s</a> · <a href="#judges-in-2-minutes">Judges in 2 minutes</a> · <a href="#how-it-works">How it works</a> · <a href="#measured-loop">Measured loop</a> · <a href="#model-results-synthetic-data">Model results</a> · <a href="#run-it">Run it</a> · <a href="#live-decisions-page">Live decisions page</a> · <a href="#limits">Limits</a> · <a href="docs/decisions/">Decisions</a> · <a href="README.ms.md">Bahasa Melayu</a> · <a href="docs/hantar/saraf-deck.pdf">Judge deck (PDF)</a></p>
 
 <p align="center"><a href="https://github.com/aimanmalib/saraf/releases/download/v1.0.0/saraf-demo.mp4"><img src="docs/media/cards/youtube-thumbnail.jpg" width="560" alt="Saraf demo video, 113 seconds: a recorded run on Base Sepolia and Reactive Lasna"></a></p>
 
@@ -189,6 +189,13 @@ Every address, RPC endpoint, fee tier, threshold and seed is in [`config/saraf.j
 weights are in [`config/model.json`](config/model.json). Scripts read them; contracts receive their values as
 constructor arguments. A live deployment (`bash scripts/deploy.sh`) and run (`python3 scripts/measure.py`) need
 test ETH on Base Sepolia and a Foundry encrypted keystore (`--account`); no raw private key is ever used.
+
+### Live decisions page
+
+[`web/`](web/) is a static page with all 66 recorded decisions as one strip and one table, beside the pool's fee tier,
+last applied decision and active model read live from Base Sepolia (read-only calls, no wallet). From the repository
+root: `python3 -m http.server 8000`, then open <http://localhost:8000/web/>. English and Bahasa Melayu
+([ADR 0014](docs/decisions/0014-live-decisions-page.md)).
 
 ## Tests and evidence
 
