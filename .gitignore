@@ -1,0 +1,14 @@
+# build + local state (repo will be public at submission)
+out/
+cache/
+broadcast/
+node_modules/
+state/
+dalaman/
+.autopilot/
+.env
+.env.*
+!.env.example
+*.pass
+keystores/
+__pycache__/
