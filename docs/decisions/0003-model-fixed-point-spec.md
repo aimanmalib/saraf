@@ -44,9 +44,10 @@ the model id carried by `ModelPublished` and `modelActivated`; `config/model.jso
 **Hysteresis.** A fee callback fires only after `confirm_events` consecutive swaps pick the same new tier;
 picking the current tier clears the candidate (`model/policy.py`).
 
-**Parity.** `test/fixtures/parity.json` holds flat integer arrays (`x`, `logits`, `tier`) for at least 1000
-vectors — held-out simulator rows plus zero, ±clamp and random in-range vectors — and a few raw event
-streams with their expected features, tiers and callback tiers. The Solidity tests must reproduce all of it.
+**Parity.** `test/fixtures/parity.json` holds a `vectors` array of `{logits, tier, x}` records (keys in
+alphabetical order so Foundry decodes it into a struct array in one call) for at least 1000 vectors —
+held-out simulator rows plus zero, ±clamp and random in-range vectors — and a few raw event streams with
+their expected features, tiers and callback tiers. The Solidity tests must reproduce all of it.
 
 **Reproducibility.** `python3 -m model.build` writes `config/model.json`, `docs/evidence/model.{json,md}` and
 the fixture; `--check` rebuilds and fails on any difference. It takes minutes, so the fast test gate

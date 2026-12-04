@@ -70,13 +70,12 @@ class Parity(unittest.TestCase):
         fx = json.loads(PARITY.read_text())
         m = json.loads(MODEL.read_text())
         self.assertEqual(fx["model_sha256"], m["sha256"])
-        self.assertGreaterEqual(fx["count"], 1000)
-        n, k = fx["inputs"], fx["outputs"]
-        for i in range(fx["count"]):
-            logits, tier = mlp.infer_int(m["layers"], m["frac_bits"], m["params"], fx["x"][i * n : (i + 1) * n])
-            self.assertEqual(logits, fx["logits"][i * k : (i + 1) * k])
-            self.assertEqual(tier, fx["tier"][i])
-        self.assertGreaterEqual(len(set(fx["tier"])), 2)
+        self.assertGreaterEqual(len(fx["vectors"]), 1000)
+        self.assertEqual(fx["count"], len(fx["vectors"]))
+        for v in fx["vectors"]:
+            self.assertEqual(len(v["x"]), fx["inputs"])
+            self.assertEqual(mlp.infer_int(m["layers"], m["frac_bits"], m["params"], v["x"]), (v["logits"], v["tier"]))
+        self.assertGreaterEqual(len({v["tier"] for v in fx["vectors"]}), 2)
 
 
 if __name__ == "__main__":
