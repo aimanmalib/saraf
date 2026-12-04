@@ -53,6 +53,22 @@ class Values(unittest.TestCase):
         self.assertEqual((v["neural_lp"], v["static_normal_lp"], v["static_best_lp"]), ("+1.00 bps", "-2.50 bps", "+4.00 bps"))
         self.assertEqual(v["parity_count"], "13")
 
+    def test_early_callback_count_comes_from_the_records(self):
+        d = data()
+        late = {"rvm": {"seen_ms": 9, "rpc_late_ms": 4}, "callback": {"seen_ms": 9}}
+        d["live"]["records"] = [late, {"rvm": {"seen_ms": 5}, "callback": {"seen_ms": 8}}, {"rvm": {"seen_ms": 5}}]
+        v = values(d, self.cfg)
+        self.assertEqual((v["early_callbacks"], v["callback_loops"]), ("1", "2"))
+
+    def test_form_text_shape(self):
+        text = (ROOT / self.cfg["submission"]["out"]).read_text(encoding="utf-8")
+        vision = text.split("## Vision\n\n", 1)[1].split("\n\n## ", 1)[0]
+        self.assertLessEqual(len(vision), 256)
+        self.assertLess(text.index("## What already exists"), text.index("## Limits"))
+        form = text.split("## Form questions", 1)[1]
+        self.assertEqual(form.count("\n### "), 3)
+        self.assertNotIn("before I pressed Submit", text)
+
     def test_missing_video_link_is_a_pending_mark_not_a_guess(self):
         cfg = copy.deepcopy(self.cfg)
         cfg["submission"]["video_url"] = ""

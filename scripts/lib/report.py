@@ -83,10 +83,15 @@ def decision_rows(records, names, models):
     return out
 
 
+def early_callbacks(records):
+    """(rpc_late_ms of each callback served before its Lasna cause, all completed loops); see collect.settle."""
+    done = [r for r in records if r.get("callback") and r.get("rvm")]
+    return [r["rvm"]["rpc_late_ms"] for r in done if r["rvm"].get("rpc_late_ms")], done
+
+
 def early_note(records):
     """Says how many callbacks the script saw before the Lasna log that caused them (collect.settle)."""
-    done = [r for r in records if r.get("callback") and r.get("rvm")]
-    early = [r["rvm"]["rpc_late_ms"] for r in done if r["rvm"].get("rpc_late_ms")]
+    early, done = early_callbacks(records)
     if not early:
         return []
     return ["", f"{len(early)} of {len(done)} callbacks were served by the Base Sepolia RPC before the public Lasna "

@@ -18,7 +18,7 @@ Reactive Meets AI (Reactive Omni Buildathon)
 
 ## Vision
 
-Liquidity providers lose money to toxic flow: trades from someone who already knows the price has moved. A static fee is too high for harmless trades and too low for toxic bursts. Saraf runs a small neural network inside a reactive contract on Reactive Lasna: after every swap on a Base Sepolia pool it reads the market, picks a fee tier and sets it by callback. New model weights are published on-chain and switched the same way. No server, no inference API, no keeper key.
+A pool fee chosen by a neural network that runs inside a reactive contract. After every swap it reads the market, picks a fee tier and sets it by callback. New weights are switched on-chain the same way. No server, no inference API, no keeper key.
 
 ## Links
 
@@ -56,13 +56,17 @@ The network was trained on synthetic data from a seeded simulator in the reposit
 
 The decision has to follow every swap, made by code nobody can switch off, starve of gas or run from a private server. Reactive Network delivers the pool's own events to the model and the model's decisions back to the pool, both on-chain. Without it, the same design needs a bot that watches the pool, runs the model and holds a key that can change the fee.
 
+## What already exists
+
+Other entries in this buildathon also run a small network inside `react()`, and at least one also sets a pool fee with it. What it adds: the weights are published as an on-chain event, checked against their hash and switched by the reactive contract, with a second callback that records which model is live. The Solidity network and the Python reference agree bit for bit on 1200 of 1200 test vectors. And the back test is shown next to every static fee, including the one that beats it for providers.
+
 ## Limits
 
 Testnets only, not audited, synthetic training data. The model is small (fewer than a hundred integer weights, sized for one `react()` call); it shows the loop and the governance pattern, not a production market-making model. The fee changes after the callback lands, so a single toxic trade still pays the fee in force when it arrives.
 
 ## AI disclosure
 
-The neural network is the product and runs on-chain. Separately, an AI coding agent (Claude Code) wrote the contracts, tests, scripts and documents under rules I set; I reviewed them, and every number comes from scripts in the repository that read the chain.
+The neural network is the product and runs on-chain. Separately, an AI coding agent (Claude Code) wrote the contracts, tests, scripts and documents under rules I set. Tests and CI check them, and every number comes from scripts in the repository that read the chain or the evidence files. The demo film is narrated by an AI clone of my own voice.
 <!-- description end -->
 
 ## Deployed contracts
@@ -79,3 +83,17 @@ The neural network is the product and runs on-chain. Separately, an AI coding ag
 
 1. **One fee loop on the explorers** (30 s): a swap, the network's decision, and the pool fee set to toxic (100 bps): [swap on Base Sepolia](https://base-sepolia.blockscout.com/tx/0x65deb14799b2d2dadfff2f08d3b05ec38110ed61e993ec94d421a3c2b23860db) → [decision on Lasna](https://lasna.reactscan.net/tx/0x22689b1f7d38b31a4c749607bd8d0804bffe273831348243c92f8d21ce187cf1) → [fee set on Base Sepolia](https://base-sepolia.blockscout.com/tx/0x2cf50d8de8dfa18df56ed7bc45cc75edc4a67242e66457f5425c99c97cfe2470).
 2. **One model switch** (30 s): weights v2 published → checked and swapped in the reactive contract → confirmed: [publish on Base Sepolia](https://base-sepolia.blockscout.com/tx/0xc34345831eb1861f6d0fae60974c7c00324fa56447f48188d85dee56ed9d9c2a) → [switch on Lasna](https://lasna.reactscan.net/tx/0x4fc62ff78347ee5bbfb19e14a1b9afef28b4bce162af6a4dca0df23af395722d) → [confirmation on Base Sepolia](https://base-sepolia.blockscout.com/tx/0x98f20e27d8bf6a6ac31028c12caad6a0297a44b0b5806e676ea7c17d004a451d).
+
+## Form questions
+
+### Was this your first time building with Reactive? Your first smart contract?
+
+No. Pelita, my entry in Set It and Forget It, was my first reactive contract. I am not a developer. An AI agent writes my contracts.
+
+### What was the hardest part of building with Reactive?
+
+Seeing a callback before its cause. The public Lasna RPC served a reactive transaction's logs later than Base Sepolia served the callback that transaction caused. In the measured run this happened to 7 of 12 loops. The collector now keeps an unmatched callback and attaches it when its cause arrives, and a test with a fake Lasna that serves logs four blocks late holds that.
+
+### How did you hear about the buildathon?
+
+The DoraHacks listing.

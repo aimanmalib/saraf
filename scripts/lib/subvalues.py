@@ -8,7 +8,7 @@ does not. A value whose source is missing becomes a visible pending mark, never 
 import re
 
 from readmeblocks import first, tier_names, versions_seen
-from report import fmt_ms
+from report import early_callbacks, fmt_ms
 
 PLACEHOLDER = re.compile(r"\{\{(\w+)\}\}")
 
@@ -25,6 +25,7 @@ def live_values(live, cfg):
     s, names = live["summary"], tier_names(cfg)
     blk, wall = s["block_ms"]["origin_to_callback"], s["wall_ms"]["send_to_callback"]
     fee, model = first(live["loops"], "fee"), first(live["loops"], "model")
+    early, done = early_callbacks(live.get("records", []))
     return {
         "swaps": str(s["swaps"]), "decisions": str(s["decisions"]),
         "fee_loops": str(s["fee_loops"]), "fee_loops_complete": str(s["fee_loops_complete"]),
@@ -37,6 +38,7 @@ def live_values(live, cfg):
         "loop_wall_p50": fmt_ms(wall["p50"]), "loop_wall_max": fmt_ms(wall["max"]),
         "first_fee_tier": names[fee["tier"]] if fee else "", "first_fee_bps": str(fee["fee_bps"]) if fee else "",
         "switch_version": f"v{model['version']}" if model else "",
+        "early_callbacks": str(len(early)), "callback_loops": str(len(done)),
     }
 
 

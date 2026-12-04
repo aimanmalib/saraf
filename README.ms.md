@@ -14,7 +14,12 @@ berjalan **di dalam** kontrak reaktif di Reactive Lasna, bukan di pelayan.
   menukar model dan mengesahkannya dengan callback kedua.
 
 Data latihan ialah **sintetik** (simulator berbenih dalam repo ini), bukan data pasaran sebenar. Rangkaian ujian
-sahaja; tiada wang sebenar. Lesen MIT. Kod dan dokumen ditulis dengan bantuan AI (Claude Code) dan disemak serta
-diuji oleh penulis.
+sahaja; tiada wang sebenar. Lesen MIT. Kod dan dokumen ditulis oleh ejen AI (Claude Code) di bawah
+peraturan penulis dan disemak oleh suite ujian serta CI. Suara filem demo ialah klon AI suara penulis sendiri.
+
+Apa yang sudah wujud: beberapa penyertaan lain dalam buildathon ini juga menjalankan rangkaian kecil dalam
+`react()`, dan sekurang-kurangnya satu turut menetapkan yuran kolam. Tambahan Saraf: berat model diterbitkan sebagai
+peristiwa on-chain, disemak dengan cincangannya dan ditukar oleh kontrak reaktif, dengan callback kedua yang merekod
+model mana yang hidup; rangkaian Solidity dan rujukan Python sama bit demi bit pada setiap vektor ujian.
 
 Jalankan ujian luar talian: `bash scripts/gerbang-ujian.sh` (perlukan Foundry dan Python 3.10+).
