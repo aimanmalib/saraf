@@ -28,6 +28,7 @@ class ConfigShape(unittest.TestCase):
         self.assertGreaterEqual(len(fees), 2)
         self.assertEqual(fees, sorted(set(fees)), "tiers must be strictly ascending")
         self.assertTrue(all(0 < f < 10_000 for f in fees))
+        self.assertLessEqual(len(fees), 8, "SarafPool.MAX_TIERS")
         self.assertIn(self.cfg["fees"]["initial_tier"], range(len(fees)))
 
     def test_model_output_matches_tiers(self):
@@ -35,6 +36,8 @@ class ConfigShape(unittest.TestCase):
         self.assertEqual(layers[-1], len(self.cfg["fees"]["tiers"]), "one output class per fee tier")
         self.assertTrue(all(isinstance(n, int) and n > 0 for n in layers))
         self.assertGreater(self.cfg["model"]["max_gas"], 0)
+        params = sum(o * (i + 1) for i, o in zip(layers, layers[1:]))
+        self.assertGreaterEqual(self.cfg["model"]["max_params"], params, "ModelRegistry must accept the model")
 
     def test_hysteresis_and_measure_positive(self):
         self.assertGreaterEqual(self.cfg["hysteresis"]["confirm_events"], 1)

@@ -90,6 +90,7 @@
     "train_seed": 5367,
     "sim_seed": 243,
     "max_gas": 400000,
+    "max_params": 256,
     "training": {
       "epochs": 30,
       "learning_rate": 0.05,
