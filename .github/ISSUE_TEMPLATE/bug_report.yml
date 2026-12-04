@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in the contracts or the scripts doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [SarafPool or test token (Base Sepolia), ModelRegistry (Base Sepolia), SarafReactive (Lasna), model training or parity (model/), deploy.sh, demo.py or measure.py, README generator]
+    validations:
+      required: true
+  - type: input
+    id: chain
+    attributes:
+      label: Chain and contract address, if any
+  - type: input
+    id: tx
+    attributes:
+      label: Transaction hash, if any
+  - type: textarea
+    id: logs
+    attributes:
+      label: Command output (never paste a private key or keystore password)
+      render: text

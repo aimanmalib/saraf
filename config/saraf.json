@@ -29,7 +29,8 @@
       "system_contract": "0x8888888888888888888888888888888888888888",
       "explorer_tx": "https://lasna.reactscan.net/tx/",
       "native_symbol": "lREACT",
-      "get_logs_max_blocks": 1000
+      "get_logs_max_blocks": 1000,
+      "explorer_address": "https://lasna.reactscan.net/address/"
     },
     "base-sepolia": {
       "name": "Base Sepolia",
@@ -46,7 +47,8 @@
       "explorer_tx": "https://base-sepolia.blockscout.com/tx/",
       "lreact_faucet": "0x2afaFD298b23b62760711756088F75B7409f5967",
       "lreact_per_eth": 100,
-      "native_symbol": "ETH"
+      "native_symbol": "ETH",
+      "explorer_address": "https://base-sepolia.blockscout.com/address/"
     }
   },
   "funding": {
@@ -251,5 +253,53 @@
         }
       ]
     }
+  },
+  "readme": {
+    "_about": "scripts/readme.py rewrites the marked regions <!-- saraf:NAME --> ... <!-- /saraf:NAME --> of `out` from deployments/, the evidence files and this config. `--check` exits 1 when README.md is stale.",
+    "out": "README.md",
+    "live": "docs/evidence/live.json",
+    "model": "docs/evidence/model.json",
+    "parity": "test/fixtures/parity.json",
+    "deployments": {
+      "base-sepolia": "deployments/base-sepolia.json",
+      "lasna": "deployments/lasna.json"
+    },
+    "contracts": [
+      {
+        "key": "pool",
+        "chain": "base-sepolia",
+        "name": "SarafPool",
+        "role": "x\u00b7y=k test pool; emits `SwapObserved`, fee set only by callback",
+        "source": "src/SarafPool.sol"
+      },
+      {
+        "key": "registry",
+        "chain": "base-sepolia",
+        "name": "ModelRegistry",
+        "role": "publishes weights as `ModelPublished`; records the live model by callback",
+        "source": "src/ModelRegistry.sol"
+      },
+      {
+        "key": "reactive",
+        "chain": "lasna",
+        "name": "SarafReactive",
+        "role": "features + integer MLP inside `react()`; sends the fee and model callbacks",
+        "source": "src/SarafReactive.sol"
+      },
+      {
+        "key": "token0",
+        "chain": "base-sepolia",
+        "name": "Saraf Test Alpha (SRA)",
+        "role": "test token",
+        "source": "src/TestToken.sol"
+      },
+      {
+        "key": "token1",
+        "chain": "base-sepolia",
+        "name": "Saraf Test Beta (SRB)",
+        "role": "test token",
+        "source": "src/TestToken.sol"
+      }
+    ]
   }
 }
