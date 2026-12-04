@@ -1,0 +1,33 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readme-commands:
+    # Runs the README "Run it" block verbatim (tests/test_ci.py keeps the two in step), on the oldest Python
+    # the README promises and on a current one. Offline: no RPC, no keys.
+    name: README commands (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.8.7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: bash scripts/gerbang-ujian.sh
+      - run: python3 -m model.build --check
+      - run: bash scripts/deploy.sh --kering
+      - run: python3 scripts/readme.py --check

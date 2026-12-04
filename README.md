@@ -189,6 +189,8 @@ test ETH on Base Sepolia and a Foundry encrypted keystore (`--account`); no raw 
 - **Offline gate** (`scripts/gerbang-ujian.sh`): `forge fmt --check`, `forge build`, the Foundry tests (pool,
   registry, reactive contract, parity, gas) and the Python unit tests (simulator, features, training,
   quantisation, deploy plan, loop collector, latency statistics, this README's generated regions).
+- **CI** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)): runs the four commands of [Run it](#run-it)
+  verbatim on Python 3.10 and 3.12; a unit test fails if the README block and the workflow drift apart.
 - **Model**: [`docs/evidence/model.md`](docs/evidence/model.md), rebuilt by `python3 -m model.build`.
 - **Live run**: [`docs/evidence/live.md`](docs/evidence/live.md) and the raw
   [`live.json`](docs/evidence/live.json), re-rendered without network by `python3 scripts/measure.py --report`.
