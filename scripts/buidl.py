@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from common import ROOT, load_config  # noqa: E402
+from common import ROOT, load_config, load_json  # noqa: E402
 from readme import gather  # noqa: E402
 from readmeblocks import contracts, judges  # noqa: E402
 from subvalues import pending_lines, render, values  # noqa: E402
@@ -26,7 +26,13 @@ def links(cfg, root=ROOT):
         out[key + "_path"] = rel
     out["deck_url"] = sub["repo_url"] + "/blob/main/" + sub["links"]["deck"]
     out["ci_url"] = sub["repo_url"] + "/actions/workflows/" + Path(sub["links"]["ci"]).name
+    out["video_s"] = video_seconds(cfg, root)
     return out
+
+
+def video_seconds(cfg, root=ROOT):
+    """Film length in whole seconds, from the render record (video/JANA.json), so the form never states a guess."""
+    return str(round(load_json(root / cfg["submission"]["video_record"])["ukur"]["tempoh_video"]))
 
 
 def build(cfg, root=ROOT):

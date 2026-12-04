@@ -7,7 +7,9 @@
 <p align="center"><b>A pool fee chosen by a neural network that lives inside a reactive contract.</b> · <i>Yuran kolam yang dipilih oleh rangkaian neural di dalam kontrak reaktif.</i><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
-<p align="center"><a href="#judges-in-2-minutes">Judges in 2 minutes</a> · <a href="#how-it-works">How it works</a> · <a href="#measured-loop">Measured loop</a> · <a href="#model-results-synthetic-data">Model results</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a> · <a href="docs/decisions/">Decisions</a> · <a href="README.ms.md">Bahasa Melayu</a> · <a href="docs/hantar/saraf-deck.pdf">Judge deck (PDF)</a></p>
+<p align="center"><a href="https://github.com/aimanmalib/saraf/releases/download/v1.0.0/saraf-demo.mp4">▶︎ Demo video, 113 s</a> · <a href="#judges-in-2-minutes">Judges in 2 minutes</a> · <a href="#how-it-works">How it works</a> · <a href="#measured-loop">Measured loop</a> · <a href="#model-results-synthetic-data">Model results</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a> · <a href="docs/decisions/">Decisions</a> · <a href="README.ms.md">Bahasa Melayu</a> · <a href="docs/hantar/saraf-deck.pdf">Judge deck (PDF)</a></p>
+
+<p align="center"><a href="https://github.com/aimanmalib/saraf/releases/download/v1.0.0/saraf-demo.mp4"><img src="docs/media/cards/youtube-thumbnail.jpg" width="560" alt="Saraf demo video, 113 seconds: a recorded run on Base Sepolia and Reactive Lasna"></a></p>
 
 <p align="center"><img src="docs/media/loop.svg" width="840" alt="The two Saraf loops: swaps on Base Sepolia reach the reactive contract on Lasna, which runs the network and sets the pool fee by callback; publishing new weights swaps the model and is confirmed by a second callback"></p>
 

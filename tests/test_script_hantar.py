@@ -125,6 +125,22 @@ class RepoInSync(unittest.TestCase):
         self.assertEqual(rc, 1 if pending else 0)
         self.assertLessEqual(len(pending), 0 if cfg["submission"]["video_url"] else 1)
 
+    def test_readme_heads_open_with_the_film_link(self):
+        """PL-54: the first link under each README tagline is the configured film, with its recorded length."""
+        cfg = load_config()
+        url, secs = cfg["submission"]["video_url"], buidl.video_seconds(cfg)
+        if not url:
+            self.skipTest("video not uploaded yet")
+        for readme in ("README.md", "README.ms.md"):
+            head = (ROOT / readme).read_text(encoding="utf-8").splitlines()[:25]
+            first = next(ln for ln in head if "<a href=" in ln and "img.shields.io" not in ln and "brand/" not in ln
+                         and "aimanmalib.com" not in ln)
+            m = re.search(r'<a href="([^"]+)">\u25b6\ufe0e ([^<]+)</a>', first)
+            self.assertIsNotNone(m, f"{readme}: link row does not open with the film")
+            self.assertEqual(m.group(1), url, readme)
+            self.assertIn(f"{secs} s", m.group(2), readme)
+            self.assertEqual(first.find(m.group(0)), first.find("<a href="), f"{readme}: the film is not the first link")
+
     def test_film_script_matches_evidence_and_fits(self):
         rc, out = self.run_main(video_script.main, "--check")
         self.assertEqual(rc, 0, out)
