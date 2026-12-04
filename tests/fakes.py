@@ -20,6 +20,7 @@ class FakeChain:
     def __init__(self, name, ts0=1000):
         self.chain = {"name": name, "get_logs_max_blocks": 5}
         self.block, self.ts0, self.logs_ = 10, ts0, []
+        self.lag = 0  # blocks before an added log becomes readable (a lagging public RPC)
 
     def tip(self):
         self.block += 1
@@ -30,7 +31,7 @@ class FakeChain:
 
     def add(self, address, topics, data, tx):
         self.logs_.append({"address": address, "topics": topics, "data": data, "transactionHash": tx,
-                           "blockNumber": hex(self.block + 1), "logIndex": hex(len(self.logs_))})
+                           "blockNumber": hex(self.block + 1 + self.lag), "logIndex": hex(len(self.logs_))})
 
     def logs(self, address, topics, first, last):
         def match(lg):
@@ -46,9 +47,10 @@ class FakeNet:
     the last applied one, picked twice in a row, requests a fee change that lands on Base Sepolia. A publish is
     switched on Lasna and activated on Base Sepolia."""
 
-    def __init__(self, cfg, addrs, tiers, drop_callbacks=False):
+    def __init__(self, cfg, addrs, tiers, drop_callbacks=False, lasna_lag=0):
         self.cfg, self.a, self.tiers, self.drop = cfg, addrs, list(tiers), drop_callbacks
         self.base, self.lasna = FakeChain("Base Sepolia"), FakeChain("Lasna", ts0=999)
+        self.lasna.lag = lasna_lag
         self.n, self.swaps, self.decision, self.applied, self.cand = 0, 0, 0, cfg["fees"]["initial_tier"], None
         self.t = {k: v.lower() for k, v in cfg["topics"].items()}
         self.sent = []

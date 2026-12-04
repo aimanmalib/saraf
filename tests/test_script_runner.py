@@ -77,6 +77,20 @@ class RunnerOnFakeChains(unittest.TestCase):
         self.assertIn("incomplete (seen: origin, rvm)", md)
         self.assertNotIn("## Full loops: latency", md)
 
+    def test_callback_seen_before_its_lagging_lasna_log_still_closes_the_loop(self):
+        # live run 4 Dec: the Lasna RPC served FeeChangeRequested after Base Sepolia served the callback
+        net, r = make(self.cfg, [0, 0, 2, 2, 1, 1], lasna_lag=4)
+        left = r.run(self.steps)
+        self.assertEqual(left, [])
+        s = refresh({}, r.col.records, self.cfg)["summary"]
+        self.assertGreaterEqual(s["fee_loops_complete"], 3)
+        self.assertEqual(s["fee_loops"], s["fee_loops_complete"])
+        early = [rec for rec in r.col.records if rec.get("callback", {}).get("early_ms")]
+        self.assertTrue(early)
+        for rec in early:  # never observed before its cause on the wall clock
+            self.assertGreaterEqual(rec["callback"]["seen_ms"], rec["request"]["seen_ms"])
+            self.assertEqual(rec["callback"]["decision"], rec["request"]["decision"])
+
     def test_report_quotes_every_hash_of_every_loop(self):
         net, r = make(self.cfg, [0, 0, 2, 2])
         models = [load_model(self.cfg, "initial"), load_model(self.cfg, "next")]

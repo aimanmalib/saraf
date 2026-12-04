@@ -1,0 +1,72 @@
+{
+  "chain_id": 84532,
+  "contracts": {
+    "token0": {
+      "address": "0xaA66Ba95d98C4bbE7A28fF22BF3f86a7b36E0DFe",
+      "tx": "0x1b0030788c7a7f68c39c2963ddad2907c20732e40a4ef242fcc601de500194be",
+      "block": 67197477,
+      "kind": "token",
+      "args": [
+        "Saraf Test Alpha",
+        "SRA",
+        "1000000000000000000000000",
+        "0x8aE100FF7a7416A673570207bF871cE46366D0BE"
+      ],
+      "verified": true,
+      "source": "https://repo.sourcify.dev/84532/0xaA66Ba95d98C4bbE7A28fF22BF3f86a7b36E0DFe"
+    },
+    "token1": {
+      "address": "0x894854dD1F6fF207E4709c7a749b82FE6e16b407",
+      "tx": "0x45d4eff9f693eb029c3ffa590df3daa2d7bddef02c2ba6b8f19f75bc0b54f18e",
+      "block": 67197489,
+      "kind": "token",
+      "args": [
+        "Saraf Test Beta",
+        "SRB",
+        "1000000000000000000000000",
+        "0x8aE100FF7a7416A673570207bF871cE46366D0BE"
+      ],
+      "verified": true,
+      "source": "https://base-sepolia.blockscout.com/address/0x894854dD1F6fF207E4709c7a749b82FE6e16b407?tab=contract"
+    },
+    "pool": {
+      "address": "0x1c4A5c7a062B4206a022E9F7E3120f4E06a3F00E",
+      "tx": "0x27aa83d1d3f4e61210570e153ac31e2848309def0590a57e783198031622f4ec",
+      "block": 67197507,
+      "kind": "pool",
+      "args": [
+        "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+        "0xcCddb12D20502D7a3353BbAD61e7F2C2845B251c",
+        "0xaA66Ba95d98C4bbE7A28fF22BF3f86a7b36E0DFe",
+        "0x894854dD1F6fF207E4709c7a749b82FE6e16b407",
+        "[5,30,100]",
+        "1"
+      ],
+      "verified": true,
+      "source": "https://repo.sourcify.dev/84532/0x1c4A5c7a062B4206a022E9F7E3120f4E06a3F00E"
+    },
+    "registry": {
+      "address": "0x631E429aE477973DA7caD4712379A36B617F3d31",
+      "tx": "0x17b953b3349fc2ea41aa1bda023ef6814c18798ce97851c0d0584305796356ba",
+      "block": 67197522,
+      "kind": "registry",
+      "args": [
+        "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+        "0xcCddb12D20502D7a3353BbAD61e7F2C2845B251c",
+        "256"
+      ],
+      "verified": true,
+      "source": "https://repo.sourcify.dev/84532/0x631E429aE477973DA7caD4712379A36B617F3d31"
+    }
+  },
+  "token0": "0xaA66Ba95d98C4bbE7A28fF22BF3f86a7b36E0DFe",
+  "token1": "0x894854dD1F6fF207E4709c7a749b82FE6e16b407",
+  "pool": "0x1c4A5c7a062B4206a022E9F7E3120f4E06a3F00E",
+  "registry": "0x631E429aE477973DA7caD4712379A36B617F3d31",
+  "published": {
+    "1": {
+      "tx": "0x53f86f2ef996385fc1a8df45bff53c47d1d9c5bbfd4c892b4b2552a6d39f37ac",
+      "sha256": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211"
+    }
+  }
+}
