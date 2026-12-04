@@ -52,8 +52,8 @@
   "funding": {
     "min_deployer_wei": "50000000000000000",
     "lreact_swap_trial_eth": "0.01",
-    "lreact_swap_eth": "0.03",
-    "reactive_lreact": "2.5",
+    "lreact_swap_eth": "0.04",
+    "reactive_lreact": "3.5",
     "pool_eth": "0.002",
     "registry_eth": "0.002",
     "lasna_gas_lreact": "0.5",

@@ -1,6 +1,7 @@
 """deploy.sh logic offline: the plan's order and arguments, idempotence, nonce prediction, lREACT purchase, model
 publish. A fake Foundry keeps the chain state in memory; no network, no key."""
 import io
+from decimal import Decimal
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -146,7 +147,10 @@ class Deploy(unittest.TestCase):
         f = FakeFoundry()
         deploy(f, self.tmp.name)
         paid = [v for kind, sig, _, v in f.sent if sig == "request(address)"]
-        self.assertEqual(paid, [10**16, 2 * 10**16])
+        fund, rate = CFG["funding"], CFG["chains"]["base-sepolia"]["lreact_per_eth"]  # shape, not the owner's numbers: trial first, then the rest up to the cap
+        trial, cap = (int(Decimal(fund[k]) * 10**18) for k in ("lreact_swap_trial_eth", "lreact_swap_eth"))
+        need = int((Decimal(fund["reactive_lreact"]) + Decimal(fund["lasna_gas_lreact"])) * 10**18) // rate
+        self.assertEqual(paid, [trial, min(need, cap) - trial])
 
     def test_enough_lreact_buys_none(self):
         f = FakeFoundry(lasna_lreact=10**19)
