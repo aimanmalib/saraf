@@ -269,7 +269,7 @@
         "key": "pool",
         "chain": "base-sepolia",
         "name": "SarafPool",
-        "role": "x\u00b7y=k test pool; emits `SwapObserved`, fee set only by callback",
+        "role": "x·y=k test pool; emits `SwapObserved`, fee set only by callback",
         "source": "src/SarafPool.sol"
       },
       {
@@ -299,6 +299,69 @@
         "name": "Saraf Test Beta (SRB)",
         "role": "test token",
         "source": "src/TestToken.sol"
+      }
+    ]
+  },
+  "submission": {
+    "_about": "Inputs for docs/hantar/BUIDL.md (scripts/buidl.py). Empty video_url = still pending: the owner's delegate uploads the film. Figures come from the same evidence as the README.",
+    "track": "Reactive Meets AI",
+    "event": "Reactive Omni Buildathon",
+    "repo_url": "https://github.com/aimanmalib/saraf",
+    "video_url": "",
+    "template": "docs/hantar/buidl.template.md",
+    "out": "docs/hantar/BUIDL.md",
+    "pending_mark": "⟨pending"
+  },
+  "video": {
+    "_about": "Inputs for scripts/video_script.py: the storyboard it reads, the files it writes, the length limit (the rules allow under 3 min; we keep margin), the speaking rate used to check each voice line fits, subtitle chunking for the shared pipeline, and the window of the recorded run the film replays at 1x (by swap index in docs/evidence/live.json).",
+    "storyboard": "video/storyboard.json",
+    "skrip": "video/skrip.json",
+    "filem": "video/filem.json",
+    "doc": "docs/hantar/SKRIP-VIDEO.md",
+    "max_s": 175,
+    "speech_words_per_s": 2.6,
+    "subtitles": {
+      "maks_perkataan": 6,
+      "tanpa": [
+        "tutup"
+      ]
+    },
+    "take": {
+      "first_swap": 26,
+      "last_swap": 29,
+      "lead_s": 0.6,
+      "tail_s": 3.0
+    },
+    "switch_after_swaps": 3
+  },
+  "cards": {
+    "_about": "Inputs for scripts/cards.py: YouTube thumbnail and GitHub social preview, drawn from docs/evidence/live.json with the film's colours. {name} placeholders take the BUIDL values. tests/test_cards.py turns red when a card is stale.",
+    "dir": "docs/media/cards",
+    "record": "docs/media/cards/JANA.json",
+    "theme": "video/assets/theme.css",
+    "logo": "brand/logo.svg",
+    "text": {
+      "name": "Saraf",
+      "tagline": "The pool fee is chosen by a neural network running inside a reactive contract.",
+      "figure": "One cell per swap decided on-chain ({decisions} of {swaps}). Ringed: {fee_loops_complete} fee changes.",
+      "event": "Reactive Omni Buildathon",
+      "track": "Track: Reactive Meets AI"
+    },
+    "sizes": [
+      {
+        "name": "youtube-thumbnail",
+        "width": 1280,
+        "height": 720,
+        "type": "jpeg",
+        "quality": 90,
+        "max_bytes": 2000000
+      },
+      {
+        "name": "social-preview",
+        "width": 1280,
+        "height": 640,
+        "type": "png",
+        "max_bytes": 1000000
       }
     ]
   }

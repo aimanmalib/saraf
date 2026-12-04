@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!--TOKEN-->
+    <style>
+      @font-face { font-family: "Instrument Sans"; src: url("assets/instrument-sans.woff2") format("woff2"); font-weight: 400 700; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; }
+      :root { --ink: #0e1622; --panel: #131f2e; --rule: #2f4a5c; --mist: #c9d6e2; --bright: #eef3f7; --dim: #7d93a6;
+              --teal: #3fd6a3; --coral: #ff7a59;
+              --sans: "Instrument Sans", sans-serif; --mono: "JetBrains Mono", monospace; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); color: var(--bright); font-family: var(--sans); font-variant-numeric: tabular-nums; }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--ink); padding: 112px 160px 0; }
+      .mid { display: flex; flex-direction: column; justify-content: center; padding-bottom: 190px; }
+      h1 { font: 600 92px/1.04 var(--sans); letter-spacing: -0.03em; max-width: 1500px; text-wrap: balance; }
+      h2 { font: 600 72px/1.08 var(--sans); letter-spacing: -0.025em; max-width: 1500px; text-wrap: balance; }
+      .sub { font: 450 38px/1.32 var(--sans); color: var(--mist); margin-top: 26px; max-width: 1420px; }
+      .note { font: 450 26px/1.45 var(--sans); color: var(--dim); max-width: 1420px; }
+      .mono { font-family: var(--mono); }
+      .cap { position: absolute; left: 0; right: 0; bottom: 52px; text-align: center; z-index: 50; }
+      .cap span { display: inline-block; font: 550 37px/1.28 var(--sans); color: var(--bright); background: rgba(9,15,23,.9); padding: 8px 22px 10px; border-radius: 8px; max-width: 1600px; }
+      /* hook */
+      #hook-fee { font: 600 150px/1 var(--sans); letter-spacing: -0.04em; margin-top: 64px; }
+      .trow { display: grid; grid-template-columns: 720px 1fr; gap: 40px; padding: 30px 0; border-top: 2px solid var(--rule); font: 500 42px/1.2 var(--sans); }
+      .trow:first-of-type { margin-top: 70px; }
+      .trow span:last-child { color: var(--mist); }
+      .trow.bad span:last-child { color: var(--coral); }
+      /* loop */
+      .row { display: flex; gap: 0; margin-top: 84px; align-items: stretch; }
+      .node { width: 452px; padding: 34px 36px; border: 2px solid var(--rule); border-radius: 14px; background: var(--panel); }
+      .node b { display: block; font: 600 44px/1.05 var(--sans); letter-spacing: -0.02em; }
+      .node em { display: block; font: 500 26px/1 var(--sans); color: var(--dim); font-style: normal; margin-top: 14px; }
+      .node span { display: block; font: 450 31px/1.25 var(--sans); color: var(--mist); margin-top: 22px; }
+      .edge { flex: 1; align-self: center; text-align: center; font: 500 25px/1 var(--mono); color: var(--dim); border-bottom: 3px solid var(--rule); padding: 0 12px 14px; }
+      .lit { border-color: var(--teal) !important; }
+      .edge.lit { color: var(--teal); }
+      #idea-no { margin-top: 64px; font: 550 44px/1 var(--sans); color: var(--teal); opacity: 0; }
+      /* take */
+      #take-top { display: flex; justify-content: space-between; align-items: baseline; }
+      #take-label { font: 600 36px/1 var(--sans); color: var(--teal); }
+      #take-clock { font: 500 46px/1 var(--mono); letter-spacing: -0.02em; color: var(--mist); }
+      #take-clock small { font-size: 24px; color: var(--dim); margin-left: 12px; }
+      #take-body { display: grid; grid-template-columns: 700px 1fr; gap: 56px; margin-top: 44px; }
+      #log { height: 612px; background: var(--panel); border: 2px solid var(--rule); border-radius: 14px; padding: 26px 28px; font: 400 22px/1.62 var(--mono); color: var(--mist); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+      #log .ln { display: none; white-space: pre; }
+      #log .ln i { font-style: normal; color: var(--dim); display: inline-block; width: 92px; }
+      #log .ln.d { color: var(--bright); } #log .ln.d.t2 { color: var(--coral); } #log .ln.f { color: var(--coral); font-weight: 600; }
+      #net { width: 100%; height: 470px; }
+      #net .w { stroke: var(--rule); stroke-width: 2; }
+      #net .n { fill: var(--panel); stroke: var(--rule); stroke-width: 3; }
+      #net .lab { font: 500 21px var(--sans); fill: var(--mist); }
+      #net .val { font: 500 21px var(--mono); fill: var(--dim); }
+      #net .out { font: 600 26px var(--sans); fill: var(--mist); }
+      #net .logit { font: 500 22px var(--mono); fill: var(--dim); }
+      #take-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 18px; }
+      #fee { font: 600 104px/1 var(--sans); letter-spacing: -0.035em; color: var(--bright); }
+      #fee small { display: block; font: 500 28px/1 var(--sans); color: var(--dim); letter-spacing: 0; margin-bottom: 12px; }
+      #elapsed { font: 500 64px/1 var(--mono); color: var(--mist); text-align: right; }
+      #elapsed small { display: block; font: 450 24px/1 var(--sans); color: var(--dim); margin-top: 10px; }
+      /* hashes + switch */
+      .tx { display: grid; grid-template-columns: 610px 1fr; gap: 36px; padding: 30px 0; border-top: 2px solid var(--rule); opacity: 0; }
+      .tx b { font: 600 40px/1.15 var(--sans); }
+      .tx b small { display: block; font: 450 26px/1.3 var(--sans); color: var(--dim); margin-top: 8px; }
+      .tx code { font: 500 24px/1.4 var(--mono); color: var(--mist); word-break: break-all; align-self: center; }
+      .tx.on code { color: var(--teal); }
+      #hashes-list, #switch-list { margin-top: 56px; }
+      #swap-models { font: 500 34px/1 var(--mono); color: var(--mist); margin-top: 26px; }
+      #swap-models b { color: var(--teal); font-weight: 600; }
+      /* figures */
+      #bars { margin-top: 26px; display: flex; flex-direction: column; gap: 7px; width: 1600px; }
+      #axis { position: relative; width: 1600px; height: 40px; border-top: 2px solid var(--rule); margin-top: 10px; font: 500 22px/1 var(--mono); color: var(--dim); }
+      #axis span { position: absolute; top: 12px; transform: translateX(-50%); }
+      .bar { display: flex; height: 19px; transform-origin: left center; }
+      .bar i { display: block; height: 100%; }
+      .k0 { background: var(--rule); } .k1 { background: var(--teal); } .k2 { background: var(--coral); }
+      #legend { display: flex; gap: 40px; margin: 30px 0 12px; font: 500 26px/1 var(--sans); color: var(--mist); }
+      #legend i { display: inline-block; width: 26px; height: 14px; margin-right: 10px; vertical-align: middle; }
+      /* model */
+      .mrow { display: grid; grid-template-columns: 860px 1fr; gap: 40px; padding: 28px 0; border-top: 2px solid var(--rule); font: 500 40px/1.2 var(--sans); }
+      .mrow span:last-child { font: 600 44px/1.1 var(--mono); color: var(--teal); }
+      .mrow.neg span:last-child { color: var(--coral); }
+      #model-rows { margin-top: 52px; margin-bottom: 26px; }
+      /* end */
+      #end-logo { width: 150px; height: 150px; margin-bottom: 52px; }
+      .tajuk { font: 600 156px/1 var(--sans); letter-spacing: -0.04em; }
+      .url { font: 500 42px/1 var(--mono); color: var(--teal); margin-top: 44px; }
+      .fine { position: absolute; left: 160px; bottom: 72px; font: 450 28px/1.5 var(--sans); color: var(--mist); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{tempoh}}" data-width="1920" data-height="1080">
+      <div id="data" data-take="{{take}}" data-bars="{{bars}}" data-switch="{{switch}}" data-net="{{net}}" data-scenes="{{scenes}}" data-axis="{{fig_axis}}"
+           data-rows="{{hook_rows}}" data-nodes="{{loop_nodes}}" data-edges="{{loop_edges}}" data-hash-labels="{{hashes_labels}}"
+           data-switch-legs="{{switch_legs}}" data-legend="{{fig_legend}}" data-model="{{model_rows}}"></div>
+
+      <div id="s-hook" class="clip scene" data-start="{{at_hook}}" data-duration="{{len_hook}}" data-track-index="1" data-track-kind="graphics">
+        <h1>{{slogan}}</h1>
+        <div id="hook-fee">{{hook_fee}}</div>
+        <div id="hook-rows"></div>
+      </div>
+
+      <div id="s-idea" class="clip scene mid" data-start="{{at_idea}}" data-duration="{{len_idea}}" data-track-index="1" data-track-kind="graphics">
+        <h2>{{tajuk}}</h2><div id="loop-row" class="row"></div><div id="idea-no">{{idea_no}}</div>
+      </div>
+
+      <div id="s-take" class="clip scene" data-start="{{at_take}}" data-duration="{{len_take}}" data-track-index="1" data-track-kind="graphics" style="padding-top: 84px">
+        <div id="take-top"><div id="take-label">{{take_label}}</div><div id="take-clock"></div></div>
+        <div id="take-body"><div id="log"></div>
+          <div><svg id="net" viewBox="0 0 1060 470"></svg>
+            <div id="take-foot"><div id="fee"><small>{{take_fee}}</small><span id="fee-v"></span></div>
+              <div id="elapsed"><span id="el-v">0.0 s</span><small>{{take_since}}</small></div></div></div></div>
+      </div>
+
+      <div id="s-hashes" class="clip scene" data-start="{{at_hashes}}" data-duration="{{len_hashes}}" data-track-index="1" data-track-kind="graphics">
+        <h2>{{hashes_head}}</h2><div id="hashes-list"></div><div class="note" style="margin-top: 20px">{{hashes_note}}</div>
+      </div>
+
+      <div id="s-switch" class="clip scene" data-start="{{at_switch}}" data-duration="{{len_switch}}" data-track-index="1" data-track-kind="graphics">
+        <h2>{{switch_head}}</h2><div id="swap-models"></div><div id="switch-list"></div>
+      </div>
+
+      <div id="s-fig" class="clip scene" data-start="{{at_figures}}" data-duration="{{len_figures}}" data-track-index="1" data-track-kind="graphics">
+        <h2>{{fig_head}}</h2><div class="sub">{{fig_sub}}</div><div id="legend"></div><div id="bars"></div><div id="axis"></div>
+        <div class="note" style="margin-top: 4px">{{fig_note}}</div>
+      </div>
+
+      <div id="s-model" class="clip scene" data-start="{{at_model}}" data-duration="{{len_model}}" data-track-index="1" data-track-kind="graphics">
+        <h2>{{model_head}}</h2><div id="model-rows"></div><div class="note">{{model_note}}</div>
+      </div>
+
+      <div id="s-tutup" class="clip scene" data-start="{{at_tutup}}" data-duration="{{len_tutup}}" data-track-index="1" data-track-kind="graphics">
+        <img id="end-logo" src="assets/logo.svg" alt="" />
+        <div id="tutup-tajuk" class="tajuk">{{tajuk}}</div>
+        <div class="sub">{{slogan}}</div>
+        <div id="tutup-url" class="url">{{url}}</div>
+        <div class="fine">{{track}}<br />{{label_ai}}</div>
+      </div>
+
+      <div id="captions" data-track-kind="captions">
+        <!--SARI-->
+      </div>
+      <!--SUARA-->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const D = document.getElementById("data").dataset, J = (k) => JSON.parse(D[k]), P = (k) => D[k].split("|");
+      const el = (tag, cls, html, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; };
+      const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      const NS = "http://www.w3.org/2000/svg", svg = (tag, attrs, parent, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; parent.appendChild(e); return e; };
+      const tl = gsap.timeline({ paused: true }), out = "expo.out", S = J("scenes");
+      const TEAL = "#3fd6a3", CORAL = "#ff7a59", RULE = "#2f4a5c", PANEL = "#131f2e", MIST = "#c9d6e2";
+
+      // hook: one fee, two traders; frame 0 already carries the headline (thumbnail-safe)
+      const hr = P("rows"), hb = document.getElementById("hook-rows");
+      [0, 1].forEach((k) => { const r = el("div", "trow" + (k ? " bad" : ""), "<span>" + esc(hr[k * 2]) + "</span><span>" + esc(hr[k * 2 + 1]) + "</span>", hb);
+        tl.fromTo(r, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: out }, S.hook + 2.2 + k * 3.2); });
+
+      // loop: pool, reactive contract, setFee light up in order
+      const n = P("nodes"), ed = P("edges"), lr = document.getElementById("loop-row");
+      for (let i = 0; i < 3; i++) {
+        if (i) { const e = el("div", "edge", esc(ed[i - 1]), lr); tl.set(e, { className: "edge lit" }, S.idea + 1.6 + i * 2.4); }
+        const b = el("div", "node", "<b>" + esc(n[i * 3]) + "</b><em>" + esc(n[i * 3 + 1]) + "</em><span>" + esc(n[i * 3 + 2]) + "</span>", lr);
+        tl.set(b, { className: "node lit" }, S.idea + 1.2 + i * 2.5);
+      }
+      tl.to("#idea-no", { opacity: 1, duration: 0.5 }, S.idea + 8.2);
+
+      // take: the recorded window at 1x. Each event shows at the second the measuring script saw it.
+      const take = J("take"), net = J("net"), T0 = S.take, g = document.getElementById("net");
+      const L = net.layers, X = [250, 530, 790], H = 470, ys = (k) => Array.from({ length: k }, (_, i) => (H / (k + 1)) * (i + 1));
+      const pos = L.map((k, j) => ys(k).map((y) => [X[j], y])), wires = [];
+      for (let j = 0; j < 2; j++) pos[j].forEach((a) => pos[j + 1].forEach((b) => wires.push(svg("line", { class: "w", x1: a[0], y1: a[1], x2: b[0], y2: b[1] }, g))));
+      const nodes = pos.map((col, j) => col.map((p) => svg("circle", { class: "n", cx: p[0], cy: p[1], r: j === 1 ? 15 : 19 }, g)));
+      const fval = pos[0].map((p, i) => { svg("text", { class: "lab", x: p[0] - 32, y: p[1] - 4, "text-anchor": "end" }, g, net.inputs[i].replace(/_/g, " ")); return svg("text", { class: "val", x: p[0] - 32, y: p[1] + 22, "text-anchor": "end" }, g, ""); });
+      const outs = pos[2].map((p, i) => svg("text", { class: "out", x: p[0] + 36, y: p[1] - 2 }, g, net.tiers[i] + "  " + net.fees[i] + " bps"));
+      const lg = pos[2].map((p) => svg("text", { class: "logit", x: p[0] + 36, y: p[1] + 26 }, g, ""));
+      const logEl = document.getElementById("log");
+      const fmt = (v) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2);
+      take.events.forEach((e) => {
+        const at = T0 + e.t, line = el("div", "ln" + (e.k === "decided" ? " d t" + e.tier : e.k === "fee" ? " f" : ""), "<i>+" + e.t.toFixed(1) + "</i>" + esc(e.text), logEl);
+        tl.set(line, { display: "block" }, at);
+        if (e.k !== "decided") return;
+        const c = e.tier === 2 ? CORAL : TEAL;
+        tl.set(wires, { stroke: c, opacity: 0.9 }, at).to(wires, { stroke: RULE, opacity: 1, duration: 1.8, ease: "power2.out" }, at + 0.25);
+        tl.set(nodes[0].concat(nodes[1]), { fill: c, stroke: c }, at).to(nodes[0].concat(nodes[1]), { fill: PANEL, stroke: RULE, duration: 1.8, ease: "power2.out" }, at + 0.25);
+        e.features.forEach((v, i) => tl.set(fval[i], { textContent: fmt(v) }, at));
+        e.logits.forEach((v, i) => tl.set(lg[i], { textContent: "logit " + fmt(v) }, at));
+        nodes[2].forEach((nd, i) => tl.set(nd, { fill: i === e.tier ? c : PANEL, stroke: i === e.tier ? c : RULE }, at));
+        outs.forEach((o, i) => tl.set(o, { fill: i === e.tier ? c : MIST }, at));
+      });
+      const feeV = document.getElementById("fee-v"), elV = document.getElementById("el-v"), clock = document.getElementById("take-clock");
+      feeV.textContent = take.fee_before + " bps";
+      take.events.filter((e) => e.k === "fee").forEach((e) => { tl.set(feeV, { textContent: e.bps + " bps", color: CORAL }, T0 + e.t); tl.fromTo("#fee", { scale: 1.08, transformOrigin: "0% 100%" }, { scale: 1, duration: 0.6, ease: out }, T0 + e.t); });
+      const hms = (s) => { s = ((s % 86400) + 86400) % 86400; const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return [h, m].map((v) => String(v).padStart(2, "0")).join(":") + ":" + x.toFixed(1).padStart(4, "0"); };
+      for (let t = 0; t <= S.hashes - T0 + 0.001; t += 0.1) {
+        tl.set(clock, { innerHTML: hms(take.start_s + t) + "<small>UTC, recorded</small>" }, T0 + t);
+        tl.set(elV, { textContent: Math.min(t, take.end_t).toFixed(1) + " s" }, T0 + t);
+      }
+
+      // hashes: the take's three transactions in full
+      const txRows = (list, labels, box, at, step) => list.forEach((x, i) => {
+        const r = el("div", "tx", "<b>" + esc(labels[i]) + "<small>" + esc(x.chain) + ", block " + x.block + ", " + x.time + " UTC</small></b><code>" + esc(x.tx) + "</code>", box);
+        tl.to(r, { opacity: 1, duration: 0.5, ease: out }, at + i * step); tl.set(r, { className: "tx on" }, at + i * step + 0.4);
+      });
+      txRows(take.txs, P("hashLabels"), document.getElementById("hashes-list"), S.hashes + 0.8, 2.4);
+
+      // switch: model v1 to v2 on-chain
+      const sw = J("switch");
+      document.getElementById("swap-models").innerHTML = esc(sw.from) + " " + esc(sw.from_hash) + "  to  <b>" + esc(sw.to) + " " + esc(sw.to_hash) + "</b>";
+      txRows(sw.txs, P("switchLegs"), document.getElementById("switch-list"), S.switch + 1.6, 2.6);
+
+      // figures: one bar per loop, legs stacked, scaled to the slowest loop
+      const bars = J("bars"), mx = Math.max(...bars.map((b) => b.reduce((a, c) => a + c, 0))), bx = document.getElementById("bars"), ax = document.getElementById("axis");
+      for (let s = 0; s * 1000 <= mx; s++) el("span", "", s + (s ? "" : " " + D.axis), ax).style.left = (1600 * s * 1000 / mx).toFixed(1) + "px";
+      P("legend").forEach((s, i) => el("span", "", '<i class="k' + i + '"></i>' + esc(s), document.getElementById("legend")));
+      bars.forEach((b, j) => { const r = el("div", "bar", "", bx); b.forEach((v, i) => { el("i", "k" + i, "", r).style.width = (1600 * Math.max(v, 0) / mx).toFixed(1) + "px"; });
+        tl.fromTo(r, { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: out }, S.figures + 0.8 + j * 0.07); });
+
+      // model: parity, accuracy, back test
+      const mr = P("model"), mb = document.getElementById("model-rows");
+      for (let k = 0; k < mr.length / 2; k++) { const v = mr[k * 2 + 1], r = el("div", "mrow" + (v.trim().startsWith("-") ? " neg" : ""), "<span>" + esc(mr[k * 2]) + "</span><span>" + esc(v) + "</span>", mb);
+        tl.fromTo(r, { opacity: 0.15 }, { opacity: 1, duration: 0.5 }, S.model + 0.8 + k * 1.9); }
+
+      // end card
+      tl.fromTo("#tutup-tajuk", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, S.tutup + 0.3);
+      tl.fromTo("#tutup-url", { opacity: 0 }, { opacity: 1, duration: 0.3 }, S.tutup + 1);
+
+      document.querySelectorAll(".cap span").forEach((s) => {
+        const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);
+        tl.to(s, { opacity: 0, duration: 0.1, ease: "power2.in" }, st + du - 0.1);
+      });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

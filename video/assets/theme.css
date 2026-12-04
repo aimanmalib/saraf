@@ -1,0 +1,4 @@
+/* Saraf colour and type tokens: the film (video/index.tmpl repeats them, tests/test_cards.py checks) and the cards. */
+:root { --ink: #0e1622; --panel: #131f2e; --rule: #2f4a5c; --mist: #c9d6e2; --bright: #eef3f7; --dim: #7d93a6;
+        --teal: #3fd6a3; --coral: #ff7a59;
+        --sans: "Instrument Sans", sans-serif; --mono: "JetBrains Mono", monospace; }

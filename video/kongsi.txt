@@ -1,0 +1,3 @@
+Saraf: a test pool on Base Sepolia whose fee is chosen by a small neural network that runs inside a reactive contract on Reactive Lasna. The film replays a window of the recorded run at real speed (the network's real logits, the callback that raised the fee), shows the three transactions of that loop and of a model switch, and the measured run. Testnet only; the model was trained on synthetic data. Every figure is in docs/evidence/: https://github.com/aimanmalib/saraf
+Reactive Omni Buildathon, track Reactive Meets AI.
+Narration is an AI clone of the author's own voice (ElevenLabs): mark the video as altered or synthetic content when uploading.

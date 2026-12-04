@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Writes docs/hantar/BUIDL.md (the DoraHacks form text) from its template, config/saraf.json `submission`,
+deployments/ and docs/evidence/ (the same values as the README). No network. `--check` writes nothing and exits 1
+while any value is still pending (the video link before upload) or BUIDL.md is out of date."""
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from common import ROOT, load_config  # noqa: E402
+from readme import gather  # noqa: E402
+from readmeblocks import contracts, judges  # noqa: E402
+from subvalues import pending_lines, render, values  # noqa: E402
+
+
+def build(cfg, root=ROOT):
+    data = gather(cfg, root)
+    vals = values(data, cfg)
+    blob = cfg["submission"]["repo_url"] + "/blob/main/"
+    table = "\n".join(contracts(data["deployments"], cfg)).replace("](src/", "](" + blob + "src/")
+    vals.update(contracts_table=table, judge_loops="\n".join(judges(data["live"], cfg)[2:4]))
+    return render((root / cfg["submission"]["template"]).read_text(encoding="utf-8"), vals)
+
+
+def main(argv=None, root=ROOT, out=print):
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--check", action="store_true", help="exit 1 if anything is pending or BUIDL.md is stale")
+    args = ap.parse_args(argv)
+    cfg = load_config(root / "config" / "saraf.json")
+    text, path = build(cfg, root), root / cfg["submission"]["out"]
+    left = pending_lines(text, cfg)
+    if args.check:
+        stale = not path.exists() or path.read_text(encoding="utf-8") != text
+        for ln in left:
+            out(f"pending: {ln.strip()}")
+        if stale:
+            out(f"stale: {cfg['submission']['out']} differs from the template; run python3 scripts/buidl.py")
+        return 1 if left or stale else 0
+    path.write_text(text, encoding="utf-8")
+    out(f"buidl: wrote {cfg['submission']['out']} ({len(left)} line(s) still pending)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
