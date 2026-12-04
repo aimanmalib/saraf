@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 05:39:57 UTC",
+  "generated_at": "2026-12-04 05:51:16 UTC",
   "addresses": {
     "token0": "0xaA66Ba95d98C4bbE7A28fF22BF3f86a7b36E0DFe",
     "token1": "0x894854dD1F6fF207E4709c7a749b82FE6e16b407",
@@ -2732,5 +2732,246 @@
         "p95": 6637
       }
     }
-  }
+  },
+  "loops": [
+    {
+      "kind": "fee",
+      "origin_tx": "0x65deb14799b2d2dadfff2f08d3b05ec38110ed61e993ec94d421a3c2b23860db",
+      "rvm_tx": "0x22689b1f7d38b31a4c749607bd8d0804bffe273831348243c92f8d21ce187cf1",
+      "callback_tx": "0x2cf50d8de8dfa18df56ed7bc45cc75edc4a67242e66457f5425c99c97cfe2470",
+      "tier": 2,
+      "fee_bps": 100,
+      "decision": 29,
+      "block_ms": {
+        "origin_to_rvm": 0,
+        "rvm_to_callback": 2000,
+        "origin_to_callback": 2000
+      },
+      "wall_ms": {
+        "send_to_origin": 2073,
+        "origin_to_rvm": 2117,
+        "rvm_to_callback": 0,
+        "send_to_callback": 4190
+      }
+    },
+    {
+      "kind": "fee",
+      "origin_tx": "0xccd3e1d83b5c50146e57e68109783ac59df89963c90311bc758cb57339713c51",
+      "rvm_tx": "0xaabc8b8f5d05c6117806c2a954c66d95b03ec22c11736c27946ecb465f17a177",
+      "callback_tx": "0x779024a66c5c816d52c2029638d66345a39f74569354cb84e0e9dfcfe5e2dcbd",
+      "tier": 1,
+      "fee_bps": 30,
+      "decision": 34,
+      "block_ms": {
+        "origin_to_rvm": 0,
+        "rvm_to_callback": 2000,
+        "origin_to_callback": 2000
+      },
+      "wall_ms": {
+        "send_to_origin": 2594,
+        "origin_to_rvm": 1698,
+        "rvm_to_callback": 1500,
+        "send_to_callback": 5792
+      }
+    },
+    {
+      "kind": "fee",
+      "origin_tx": "0x25f1d220f698a7630b7bdb9424c43dafaec173ab53f1d2868fc3ff456227061d",
+      "rvm_tx": "0x9a1c3e0119a88c9d32f76ebc6329bc8a0bd54eb9ab0a00e2b40a7ea72874cf79",
+      "callback_tx": "0xde684d6b947bf2a3bca7b752067487d988ac9f70021c36e86e0140f39528db02",
+      "tier": 2,
+      "fee_bps": 100,
+      "decision": 41,
+      "block_ms": {
+        "origin_to_rvm": 0,
+        "rvm_to_callback": 2000,
+        "origin_to_callback": 2000
+      },
+      "wall_ms": {
+        "send_to_origin": 2599,
+        "origin_to_rvm": 2909,
+        "rvm_to_callback": 0,
+        "send_to_callback": 5508
+      }
+    },
+    {
+      "kind": "fee",
+      "origin_tx": "0x56423f9522cfc13283f7af285730bc3d96ca1f718460d7d976dd7375e42770e8",
+      "rvm_tx": "0xf4ea122d309abbd07ee94e1575477de7aa04033837e972734987cf6189130020",
+      "callback_tx": "0xea47403edc7479b5c19cf303b7b567bb19ac974fe067887f7df6e44fb20e6b70",
+      "tier": 1,
+      "fee_bps": 30,
+      "decision": 46,
+      "block_ms": {
+        "origin_to_rvm": 0,
+        "rvm_to_callback": 2000,
+        "origin_to_callback": 2000
+      },
+      "wall_ms": {
+        "send_to_origin": 2456,
+        "origin_to_rvm": 1546,
+        "rvm_to_callback": 1346,
+        "send_to_callback": 5348
+      }
+    },
+    {
+      "kind": "fee",
+      "origin_tx": "0xe8545717c0735d60a3bcc67ff3a26e85db852ba37e00524f7865ff90f9db1814",
+      "rvm_tx": "0x960ea91d953b94dd1ff1dc0f215c23ac188557db3206126fc0c1dd26b97bf52e",
+      "callback_tx": "0x0db6ccee060224750db6d9a96e4087d39c0f147d74151b9ca8e76dd868968d00",
+      "tier": 2,
+      "fee_bps": 100,
+      "decision": 51,
+      "block_ms": {
+        "origin_to_rvm": 0,
+        "rvm_to_callback": 1000,
+        "origin_to_callback": 1000
+      },
+      "wall_ms": {
+        "send_to_origin": 2255,
+        "origin_to_rvm": 2467,
+        "rvm_to_callback": 1466,
+        "send_to_callback": 6188
+      }
+    },
+    {
+      "kind": "fee",
+      "origin_tx": "0x5e8d5e08de6036c2c232118d6571dd3978633f8ac7ea70843c4d71f2670dc5b1",
+      "rvm_tx": "0xdab206fa88bb2355fe4c81c89a9f14e760ef0bd3e8cacf7282fa84e792c60882",
+      "callback_tx": "0xfa7b17a6e3a2b63015cdbde769f88505bc8ad0fdba31527cd12c96a709a611bd",
+      "tier": 1,
+      "fee_bps": 30,
+      "decision": 57,
+      "block_ms": {
+        "origin_to_rvm": 1000,
+        "rvm_to_callback": 2000,
+        "origin_to_callback": 3000
+      },
+      "wall_ms": {
+        "send_to_origin": 2356,
+        "origin_to_rvm": 3002,
+        "rvm_to_callback": 0,
+        "send_to_callback": 5358
+      }
+    },
+    {
+      "kind": "fee",
+      "origin_tx": "0xf2463dfcbec9f2a4fe2853fab7f07a1a0b7f8bc11cf9904a6219acb55ca68d05",
+      "rvm_tx": "0xb59e689d8aa8e54f48b7606b803be281199f9d0c539a488718b9c75ec10b6c93",
+      "callback_tx": "0x9fa2ed47fa1de336c9b6175d5f83ae437c594be6ae892c65c5dda93e5ff0a12a",
+      "tier": 2,
+      "fee_bps": 100,
+      "decision": 63,
+      "block_ms": {
+        "origin_to_rvm": 0,
+        "rvm_to_callback": 1000,
+        "origin_to_callback": 1000
+      },
+      "wall_ms": {
+        "send_to_origin": 2394,
+        "origin_to_rvm": 2696,
+        "rvm_to_callback": 1547,
+        "send_to_callback": 6637
+      }
+    },
+    {
+      "kind": "model",
+      "origin_tx": "0xc34345831eb1861f6d0fae60974c7c00324fa56447f48188d85dee56ed9d9c2a",
+      "rvm_tx": "0x4fc62ff78347ee5bbfb19e14a1b9afef28b4bce162af6a4dca0df23af395722d",
+      "callback_tx": "0x98f20e27d8bf6a6ac31028c12caad6a0297a44b0b5806e676ea7c17d004a451d",
+      "version": 2,
+      "sha256": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5",
+      "block_ms": {
+        "origin_to_rvm": 0,
+        "rvm_to_callback": 2000,
+        "origin_to_callback": 2000
+      },
+      "wall_ms": {
+        "send_to_origin": 2276,
+        "origin_to_rvm": 2924,
+        "rvm_to_callback": 0,
+        "send_to_callback": 5200
+      }
+    },
+    {
+      "kind": "fee",
+      "origin_tx": "0xf23a0d686731d5968503422b5e277ebde825f8a5541a1964ed7facc80a762423",
+      "rvm_tx": "0x89405437e72be9985fc4735c8fcb233101e6869a39e624c1b852acb8a3f7f709",
+      "callback_tx": "0x2dca69f08628b9e14047251ee2413cefc512036915f6badfcabeb4be0cfb827a",
+      "tier": 1,
+      "fee_bps": 30,
+      "decision": 68,
+      "block_ms": {
+        "origin_to_rvm": -1000,
+        "rvm_to_callback": 2000,
+        "origin_to_callback": 1000
+      },
+      "wall_ms": {
+        "send_to_origin": 2478,
+        "origin_to_rvm": 2297,
+        "rvm_to_callback": 1502,
+        "send_to_callback": 6277
+      }
+    },
+    {
+      "kind": "fee",
+      "origin_tx": "0xe81c0e6c62f46d4907a8ac3af1a8bf614b2611db9ad6ac371952f02378e61b66",
+      "rvm_tx": "0x7f5bb6e9e7321044ee87b64a2f674d0651d2c82aff1f694a1ef8b7880b523491",
+      "callback_tx": "0x45cf203dce4a477460796b4b34b85234aa3966a0b30073fb5b924a78555f7943",
+      "tier": 2,
+      "fee_bps": 100,
+      "decision": 74,
+      "block_ms": {
+        "origin_to_rvm": 0,
+        "rvm_to_callback": 2000,
+        "origin_to_callback": 2000
+      },
+      "wall_ms": {
+        "send_to_origin": 2433,
+        "origin_to_rvm": 3037,
+        "rvm_to_callback": 0,
+        "send_to_callback": 5470
+      }
+    },
+    {
+      "kind": "fee",
+      "origin_tx": "0x084abe91c308de232f4ce9a6569f255dd89f6eb62665af012cbe4862206ee3d1",
+      "rvm_tx": "0x84ac83b8461bc46057d98bc553e4556e75b432546b49c6a38fdad41bca6b93fc",
+      "callback_tx": "0x15a17eb9e7a67a08ec182ffc7bb76980b9c0e892e4c7429ec412d617654f057c",
+      "tier": 1,
+      "fee_bps": 30,
+      "decision": 79,
+      "block_ms": {
+        "origin_to_rvm": 0,
+        "rvm_to_callback": 2000,
+        "origin_to_callback": 2000
+      },
+      "wall_ms": {
+        "send_to_origin": 2543,
+        "origin_to_rvm": 2346,
+        "rvm_to_callback": 0,
+        "send_to_callback": 4889
+      }
+    },
+    {
+      "kind": "fee",
+      "origin_tx": "0x6333a123d612e40804ef50a90dd4384bae912cc69ef144ebaeb0330cb2399a72",
+      "rvm_tx": "0xfcc83fcc4bdf0d92e0ceeac530da2349627dda969980e961bcc0b6b4cf1e8c69",
+      "callback_tx": "0xf3acdf61664c817965af6f8039aa409c4e1652da04bc64885e80ab8104f19fb8",
+      "tier": 2,
+      "fee_bps": 100,
+      "decision": 85,
+      "block_ms": {
+        "origin_to_rvm": 0,
+        "rvm_to_callback": 2000,
+        "origin_to_callback": 2000
+      },
+      "wall_ms": {
+        "send_to_origin": 2850,
+        "origin_to_rvm": 3101,
+        "rvm_to_callback": 0,
+        "send_to_callback": 5951
+      }
+    }
+  ]
 }

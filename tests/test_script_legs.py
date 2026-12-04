@@ -76,6 +76,20 @@ class Summarise(unittest.TestCase):
         self.assertIn("| Full loop: origin tx → callback | 5 | 1.0 s | 3.0 s | 100.0 s | 100.0 s |", md)
         self.assertIn("| Full loop: origin tx sent → callback seen | 5 | 10 ms | 30 ms | 1.0 s | 1.0 s |", md)
 
+    def test_refresh_writes_flat_loop_index(self):
+        recs = records()
+        recs.append({"kind": "model", "version": 2, "sha256": "0x" + "c" * 64, "sent_ms": 1,
+                     "origin": {"block": 50, "block_ts": 9, "seen_ms": 3, "tx": "0x" + "1" * 64},
+                     "rvm": {"block_ts": 10, "seen_ms": 4, "tx": "0x" + "2" * 64},
+                     "callback": {"block_ts": 12, "seen_ms": 6, "tx": "0x" + "3" * 64}})
+        rows = refresh({"models": [], "records": []}, recs, self.cfg)["loops"]
+        self.assertEqual([r["kind"] for r in rows], ["model"] + ["fee"] * 5)  # incomplete loop dropped, by block
+        self.assertEqual(rows[0]["version"], 2)
+        self.assertEqual(rows[0]["block_ms"]["origin_to_callback"], 3000)
+        self.assertEqual(sorted(r["tier"] for r in rows[1:]), [0, 0, 1, 1, 2])
+        self.assertEqual(rows[1]["wall_ms"]["send_to_callback"], 1000)
+        self.assertEqual({k for k in rows[0] if k.endswith("_tx")}, {"origin_tx", "rvm_tx", "callback_tx"})
+
 
 if __name__ == "__main__":
     unittest.main()

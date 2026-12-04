@@ -2,7 +2,8 @@
 
 import time
 
-from legs import summarise
+from collect import loop_complete
+from legs import fee_loops, legs, summarise
 
 MODEL_KEYS = ("version", "sha256", "train_seed", "data")
 
@@ -17,8 +18,25 @@ def new(cfg, addresses, models, switch_at):
             "records": []}
 
 
+def loop_index(records):
+    """One flat row per complete loop (fee change or model switch), oldest origin block first: the three tx hashes,
+    the tier applied (fee loops) or model version (switches), and both clocks. Derived from `records`; never edited."""
+    done = [r for r in fee_loops(records) + [r for r in records if r["kind"] == "model"] if loop_complete(r)]
+    out = []
+    for r in sorted(done, key=lambda r: r["origin"]["block"]):
+        row = {"kind": "fee" if r["kind"] == "swap" else "model",
+               **{f"{k}_tx": r[k]["tx"] for k in ("origin", "rvm", "callback")}}
+        if r["kind"] == "swap":
+            row.update(tier=r["callback"]["tier"], fee_bps=r["callback"].get("fee_bps"), decision=r["request"].get("decision"))
+        else:
+            row.update(version=r["version"], sha256=r["sha256"])
+        out.append({**row, **legs(r)})
+    return out
+
+
 def refresh(evidence, records, cfg, clock=time.gmtime):
     evidence["records"] = records
+    evidence["loops"] = loop_index(records)
     evidence["generated_at"] = time.strftime("%Y-%m-%d %H:%M:%S UTC", clock())
     evidence["summary"] = summarise(records, cfg["measure"]["percentiles"])
     return evidence
