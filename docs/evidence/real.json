@@ -1,0 +1,180 @@
+{
+  "source": {
+    "chain": "Ethereum mainnet",
+    "chain_id": 1,
+    "pair": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+    "pair_name": "USDC/WETH Uniswap V2",
+    "pair_link": "https://etherscan.io/address/0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+    "from_block": 26516001,
+    "to_block": 26530000
+  },
+  "swaps": 1297,
+  "evaluated_swaps": 1287,
+  "skipped": {
+    "no_sync": 0,
+    "ambiguous": 0
+  },
+  "first_block": 26516028,
+  "last_block": 26529967,
+  "seconds": 167736,
+  "volume_token0": 1799084.82,
+  "vw_markout_bps": 8.01,
+  "settings": {
+    "horizon_swaps": 10,
+    "latency_blocks": 1,
+    "informed_markout_bps": 10,
+    "confirm_events": 2,
+    "initial_tier": "normal"
+  },
+  "informed_share": 0.4926,
+  "policies": {
+    "static_calm_5bps": {
+      "fee_bps": 5.0,
+      "lp_net_bps": -3.01,
+      "fee_informed_bps": 5.0,
+      "fee_other_bps": 5.0
+    },
+    "static_normal_30bps": {
+      "fee_bps": 30.0,
+      "lp_net_bps": 21.99,
+      "fee_informed_bps": 30.0,
+      "fee_other_bps": 30.0
+    },
+    "static_toxic_100bps": {
+      "fee_bps": 100.0,
+      "lp_net_bps": 91.99,
+      "fee_informed_bps": 100.0,
+      "fee_other_bps": 100.0
+    },
+    "neural_v1": {
+      "fee_bps": 5.093,
+      "lp_net_bps": -2.917,
+      "fee_informed_bps": 5.059,
+      "fee_other_bps": 5.136
+    },
+    "neural_v2": {
+      "fee_bps": 5.093,
+      "lp_net_bps": -2.917,
+      "fee_informed_bps": 5.059,
+      "fee_other_bps": 5.136
+    }
+  },
+  "models": [
+    {
+      "label": "v1",
+      "version": 1,
+      "sha256": "0xff6194db530bc49354803d0125c820b4669b9494d4a759ec125ccc2e27bf0211",
+      "raw_tiers": [
+        {
+          "tier": "calm",
+          "swaps": 1276,
+          "share": 0.9915,
+          "mean_abs_move_bps": 24.889,
+          "median_abs_move_bps": 17.387,
+          "vw_markout_bps": 12.803
+        },
+        {
+          "tier": "normal",
+          "swaps": 9,
+          "share": 0.007,
+          "mean_abs_move_bps": 36.785,
+          "median_abs_move_bps": 26.296,
+          "vw_markout_bps": -31.327
+        },
+        {
+          "tier": "toxic",
+          "swaps": 2,
+          "share": 0.0016,
+          "mean_abs_move_bps": 27.212,
+          "median_abs_move_bps": 54.016,
+          "vw_markout_bps": 21.055
+        }
+      ],
+      "applied_tiers": [
+        {
+          "tier": "calm",
+          "swaps": 1280,
+          "share": 0.9946,
+          "mean_abs_move_bps": 25.028,
+          "median_abs_move_bps": 17.467,
+          "vw_markout_bps": 8.033
+        },
+        {
+          "tier": "normal",
+          "swaps": 7,
+          "share": 0.0054,
+          "mean_abs_move_bps": 15.471,
+          "median_abs_move_bps": 14.795,
+          "vw_markout_bps": 1.847
+        },
+        {
+          "tier": "toxic",
+          "swaps": 0,
+          "share": 0.0,
+          "mean_abs_move_bps": null,
+          "median_abs_move_bps": null,
+          "vw_markout_bps": null
+        }
+      ],
+      "fee_changes": 7
+    },
+    {
+      "label": "v2",
+      "version": 2,
+      "sha256": "0x3e69ee310d05f8ef3ce3515c6d78e62a67346ff962a45be6620e41e52abbd3c5",
+      "raw_tiers": [
+        {
+          "tier": "calm",
+          "swaps": 1279,
+          "share": 0.9938,
+          "mean_abs_move_bps": 24.979,
+          "median_abs_move_bps": 17.387,
+          "vw_markout_bps": 7.585
+        },
+        {
+          "tier": "normal",
+          "swaps": 7,
+          "share": 0.0054,
+          "mean_abs_move_bps": 24.209,
+          "median_abs_move_bps": 18.024,
+          "vw_markout_bps": 7.338
+        },
+        {
+          "tier": "toxic",
+          "swaps": 1,
+          "share": 0.0008,
+          "mean_abs_move_bps": 26.296,
+          "median_abs_move_bps": 26.296,
+          "vw_markout_bps": 26.296
+        }
+      ],
+      "applied_tiers": [
+        {
+          "tier": "calm",
+          "swaps": 1282,
+          "share": 0.9961,
+          "mean_abs_move_bps": 25.008,
+          "median_abs_move_bps": 17.467,
+          "vw_markout_bps": 8.033
+        },
+        {
+          "tier": "normal",
+          "swaps": 5,
+          "share": 0.0039,
+          "mean_abs_move_bps": 16.688,
+          "median_abs_move_bps": 17.233,
+          "vw_markout_bps": 1.84
+        },
+        {
+          "tier": "toxic",
+          "swaps": 0,
+          "share": 0.0,
+          "mean_abs_move_bps": null,
+          "median_abs_move_bps": null,
+          "vw_markout_bps": null
+        }
+      ],
+      "fee_changes": 5
+    }
+  ]
+}

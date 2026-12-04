@@ -7,6 +7,7 @@ JSON and config, so a number in the README can always be traced to a file and re
 
 import re
 
+from realreport import facts
 from report import fmt_ms, skew_note, stats_table
 from legs import BLOCK_LEGS, WALL_LEGS
 
@@ -145,12 +146,33 @@ def model_block(ev, parity, cfg):
     return rows
 
 
+def real_block(real, cfg):
+    """One paragraph on the read-only replay of real swaps; every figure from real.json (realreport.facts)."""
+    f = facts(real, cfg)
+    if f["real_separates"] == "yes":
+        verdict = "On this pool informed swaps paid more than the rest."
+    else:
+        verdict = ("So on real flow the network does not separate informed swaps: the synthetic training does not "
+                   "carry over to this pool, and training on real swaps is the next step.")
+    return [
+        f"**Replay on real swaps (read-only; the model is not retrained).** {f['real_swaps']} swaps from the "
+        f"{f['real_pair']} pool on {f['real_chain']} ({f['real_hours']} hours) went through the same features, "
+        f"weights and hysteresis the contract runs. Model {f['real_model']} picked `{f['real_top_tier']}` on "
+        f"{f['real_top_share']} of them (most-picked tier share per model: {f['real_models_top']}), so it charged "
+        f"{f['real_fee']} on average, close to the {f['real_near_static']} static fee. Swaps whose price moved in the "
+        f"trader's favour by more than {f['real_informed_bps']} bps over the next {f['real_horizon']} swaps paid "
+        f"{f['real_informed_fee']}; the rest paid {f['real_other_fee']}. {verdict} Every figure, per tier and per "
+        f"policy: [`{f['real_md']}`]({f['real_md']}).",
+    ]
+
+
 def render(data, cfg):
     return {
         "judges": judges(data["live"], cfg),
         "contracts": contracts(data["deployments"], cfg),
         "measured": measured(data["live"], cfg),
         "model": model_block(data["model"], data["parity"], cfg),
+        "real": real_block(data["real"], cfg),
     }
 
 

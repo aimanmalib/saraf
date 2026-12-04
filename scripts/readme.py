@@ -19,6 +19,7 @@ def gather(cfg, root=ROOT):
         "live": load_json(root / r["live"]),
         "model": load_json(root / r["model"]),
         "parity": load_json(root / r["parity"]),
+        "real": load_json(root / r["real"]),
         "deployments": {chain: load_json(root / p) for chain, p in r["deployments"].items()},
     }
 

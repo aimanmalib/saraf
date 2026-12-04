@@ -1,15 +1,27 @@
 """README generated regions: rendered from evidence-shaped fixtures (not the live numbers), region filling, and the
 repo's README in sync with its evidence (the same check `scripts/readme.py --check` runs)."""
 import copy
+import json
 import unittest
 
 import tests.fakes  # noqa: F401  (puts scripts/ and scripts/lib on sys.path)
 
 import readme
+import realdata
 from common import ROOT, load_config
 from readmeblocks import MissingRegion, fill, render
 
 H = ["0x" + c * 64 for c in "abcdef"]
+REAL_LOGS = json.loads((ROOT / "tests" / "fixtures" / "real_logs.json").read_text())
+
+
+def real_fixture():
+    """Replay evidence from the 60-log fixture with a short horizon (not the repo's real.json)."""
+    cfg = load_config()
+    cfg["real_replay"]["horizon_swaps"] = 3
+    events, skipped = realdata.swap_events(REAL_LOGS, cfg["real_replay"]["topics"])
+    models = [("v1", json.loads((ROOT / cfg["demo"]["models"]["initial"]).read_text()))]
+    return realdata.evaluate(cfg, models, events, skipped)
 STAT = {"n": 3, "min": 1000, "max": 9000, "p50": 4000, "p95": 9000}
 
 
@@ -35,7 +47,7 @@ def fixture():
     }
     dep = {"address": "0x" + "1" * 40, "verified": True, "source": "https://src.example/1"}
     base = {"contracts": {k: dict(dep) for k in ("pool", "registry", "token0", "token1")}}
-    return {"live": live, "model": model, "parity": {"count": 13, "streams": [1, 2]},
+    return {"live": live, "model": model, "parity": {"count": 13, "streams": [1, 2]}, "real": real_fixture(),
             "deployments": {"base-sepolia": base, "lasna": {"contracts": {"reactive": dict(dep, verified=False)}}}}
 
 
@@ -77,6 +89,11 @@ class Render(unittest.TestCase):
         self.assertIn("13 of 13 vectors, 2 swap streams", m)
         self.assertIn("| **neural (Saraf)** | 5.00 |", m)
         self.assertIn("| `static_x` | 1.23 | 12.0 | 1,234 |", m)
+
+    def test_real_block_says_not_retrained_and_links_the_page(self):
+        r = self.blocks["real"]
+        self.assertIn("the model is not retrained", r)
+        self.assertIn(f"]({self.cfg['real_replay']['evidence_md']})", r)
 
     def test_tier_mismatch_between_evidence_and_config_fails(self):
         data = fixture()

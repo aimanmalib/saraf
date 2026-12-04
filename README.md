@@ -168,6 +168,10 @@ while charging uninformed traders far less and keeping most of their volume. The
 to informed flow. `regime_labels` follows the simulator's hidden regime, which the contract cannot see, as a
 reference. These are simulator results; they show the mechanism works, not what a real market would pay.
 
+<!-- saraf:real -->
+**Replay on real swaps (read-only; the model is not retrained).** 1,297 swaps from the USDC/WETH Uniswap V2 pool on Ethereum mainnet (47 hours) went through the same features, weights and hysteresis the contract runs. Model v1 picked `calm` on 99% of them (most-picked tier share per model: v1 99%, v2 99%), so it charged 5.1 bps on average, close to the 5 bps static fee. Swaps whose price moved in the trader's favour by more than 10 bps over the next 10 swaps paid 5.06 bps; the rest paid 5.14 bps. So on real flow the network does not separate informed swaps: the synthetic training does not carry over to this pool, and training on real swaps is the next step. Every figure, per tier and per policy: [`docs/evidence/real.md`](docs/evidence/real.md).
+<!-- /saraf:real -->
+
 ## Run it
 
 You need [Foundry](https://getfoundry.sh) and Python 3.10 or newer; Python uses the standard library only.
@@ -194,6 +198,8 @@ test ETH on Base Sepolia and a Foundry encrypted keystore (`--account`); no raw 
 - **CI** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)): runs the four commands of [Run it](#run-it)
   verbatim on Python 3.10 and 3.12; a unit test fails if the README block and the workflow drift apart.
 - **Model**: [`docs/evidence/model.md`](docs/evidence/model.md), rebuilt by `python3 -m model.build`.
+- **Real swaps**: [`docs/evidence/real.md`](docs/evidence/real.md) and [`real.json`](docs/evidence/real.json),
+  rebuilt by `python3 scripts/replay_real.py` (read-only mainnet logs, cached; `--check` re-renders from the cache).
 - **Live run**: [`docs/evidence/live.md`](docs/evidence/live.md) and the raw
   [`live.json`](docs/evidence/live.json), re-rendered without network by `python3 scripts/measure.py --report`.
 - **Decisions**: one short record per technical choice in [`docs/decisions/`](docs/decisions/).
@@ -208,8 +214,10 @@ is shown next to every static fee, including the one that beats it for providers
 
 ## Limits
 
-- **Synthetic data.** The network has never seen real market data. Its accuracy and the back test describe the
-  simulator, and the README says so wherever they appear.
+- **Synthetic training data.** The network was trained only on simulator data. Its accuracy and the back test
+  describe the simulator, and the README says so wherever they appear. Replayed read-only on real swaps
+  ([`docs/evidence/real.md`](docs/evidence/real.md)), it reads almost every swap as calm and does not separate
+  informed flow, so it does not yet carry over to a real pool.
 - **Testnets only.** Base Sepolia and Reactive Lasna, with test tokens. No mainnet, no real money.
 - **Small model.** Fewer than a hundred integer weights, sized to fit one `react()` call. It shows the loop and the
   governance pattern; it is not a production market-making model.

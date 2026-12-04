@@ -8,6 +8,7 @@ does not. A value whose source is missing becomes a visible pending mark, never 
 import re
 
 from readmeblocks import first, tier_names, versions_seen
+from realreport import facts
 from report import early_callbacks, fmt_ms
 
 PLACEHOLDER = re.compile(r"\{\{(\w+)\}\}")
@@ -68,6 +69,7 @@ def values(data, cfg):
          "video_url": sub["video_url"] or pending(cfg, "the demo video is uploaded")}
     v.update(live_values(data["live"], cfg))
     v.update(model_values(data["model"], data["parity"]))
+    v.update(facts(data["real"], cfg))
     return v
 
 

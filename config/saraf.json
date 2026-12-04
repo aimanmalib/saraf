@@ -211,6 +211,40 @@
     "test_episodes": 20,
     "backtest_latency_events": 1
   },
+  "real_replay": {
+    "_about": "Read-only replay of REAL swaps through the existing features, model weights and hysteresis (scripts/replay_real.py, ADR 0013). Reads public Ethereum mainnet logs only: no transaction, no key, no retraining. Raw logs are cached under cache_dir (ignored by git) so a rerun renders byte-identical evidence.",
+    "chain": "Ethereum mainnet",
+    "chain_id": 1,
+    "rpc": [
+      "https://rpc.flashbots.net",
+      "https://ethereum-rpc.publicnode.com"
+    ],
+    "pair": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+    "pair_name": "USDC/WETH Uniswap V2",
+    "pair_link": "https://etherscan.io/address/0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+    "token0": {
+      "symbol": "USDC",
+      "decimals": 6
+    },
+    "token1": {
+      "symbol": "WETH",
+      "decimals": 18
+    },
+    "from_block": 26516001,
+    "to_block": 26530000,
+    "chunk_blocks": 2000,
+    "topics": {
+      "Sync(uint112,uint112)": "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1",
+      "Swap(address,uint256,uint256,uint256,uint256,address)": "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822"
+    },
+    "latency_blocks": 1,
+    "horizon_swaps": 10,
+    "informed_markout_bps": 10,
+    "min_swaps": 500,
+    "cache_dir": "state/real",
+    "evidence_json": "docs/evidence/real.json",
+    "evidence_md": "docs/evidence/real.md"
+  },
   "demo": {
     "_about": "Live demo schedule (scripts/demo.py, scripts/measure.py). size_ppm = millionths of the input reserve. A tiny two-sided flow reads as calm to model v1; a run of 1 % one-way trades reads as toxic. tests/test_swapplan.py rehearses this schedule through the reference model.",
     "models": {
@@ -260,6 +294,7 @@
     "live": "docs/evidence/live.json",
     "model": "docs/evidence/model.json",
     "parity": "test/fixtures/parity.json",
+    "real": "docs/evidence/real.json",
     "deployments": {
       "base-sepolia": "deployments/base-sepolia.json",
       "lasna": "deployments/lasna.json"
@@ -269,7 +304,7 @@
         "key": "pool",
         "chain": "base-sepolia",
         "name": "SarafPool",
-        "role": "x·y=k test pool; emits `SwapObserved`, fee set only by callback",
+        "role": "x\u00b7y=k test pool; emits `SwapObserved`, fee set only by callback",
         "source": "src/SarafPool.sol"
       },
       {
@@ -311,7 +346,7 @@
     "video_record": "video/JANA.json",
     "template": "docs/hantar/buidl.template.md",
     "out": "docs/hantar/BUIDL.md",
-    "pending_mark": "⟨pending",
+    "pending_mark": "\u27e8pending",
     "links": {
       "_about": "Repo files the form links besides the video (scripts/buidl.py fails if one is missing): the judge deck and the CI that reruns the README commands.",
       "deck": "docs/hantar/saraf-deck.pdf",

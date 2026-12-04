@@ -39,4 +39,14 @@ contract ConfigTopicsTest is Test {
         assertEq(_topic("ModelSwitched(uint32,bytes32,uint256)"), SarafReactive.ModelSwitched.selector);
         assertEq(_topic("ModelRejected(uint32,uint8,uint256)"), SarafReactive.ModelRejected.selector);
     }
+
+    /// The read-only real-swap replay (scripts/replay_real.py) filters Uniswap V2 logs by these two topics.
+    function test_replayTopicsAreTheEventSignatures() public view {
+        string[] memory keys = vm.parseJsonKeys(json, ".real_replay.topics");
+        assertEq(keys.length, 2);
+        for (uint256 i; i < keys.length; ++i) {
+            bytes32 got = vm.parseJsonBytes32(json, string.concat(".real_replay.topics['", keys[i], "']"));
+            assertEq(got, keccak256(bytes(keys[i])), keys[i]);
+        }
+    }
 }

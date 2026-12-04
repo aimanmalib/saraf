@@ -13,7 +13,10 @@ berjalan **di dalam** kontrak reaktif di Reactive Lasna, bukan di pelayan.
 - Model baharu diterbitkan sebagai peristiwa on-chain (`ModelPublished`); kontrak reaktif menyemak cincangan,
   menukar model dan mengesahkannya dengan callback kedua.
 
-Data latihan ialah **sintetik** (simulator berbenih dalam repo ini), bukan data pasaran sebenar. Rangkaian ujian
+Data latihan ialah **sintetik** (simulator berbenih dalam repo ini), bukan data pasaran sebenar. Bila berat yang sama
+dimainkan semula (baca sahaja, tanpa latihan semula) atas swap sebenar sebuah kolam Uniswap V2 di Ethereum mainnet,
+model membaca hampir setiap swap sebagai tenang dan belum memisahkan aliran bermaklumat; angka penuh dalam
+[`docs/evidence/real.md`](docs/evidence/real.md) (Bahasa Inggeris). Rangkaian ujian
 sahaja; tiada wang sebenar. Lesen MIT. Kod dan dokumen ditulis oleh ejen AI (Claude Code) di bawah
 peraturan penulis dan disemak oleh suite ujian serta CI. Suara filem demo ialah klon AI suara penulis sendiri.
 

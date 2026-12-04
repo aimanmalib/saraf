@@ -52,6 +52,8 @@ New weights are published to a `ModelRegistry` on Base Sepolia as an event. The 
 
 The network was trained on synthetic data from a seeded simulator in the repository ({{train_rows}} rows), never on real market data. On {{test_rows}} held-out rows from different seeds it picks the right tier {{accuracy}} of the time (majority-class baseline {{baseline}}). In the simulator's back test, providers end {{neural_lp}} against holding with Saraf, against {{static_normal_lp}} with a static 30 bps fee. A static 100 bps fee protects providers more ({{static_best_lp}}) but charges every honest trade {{static_best_fee}} and keeps less of their volume ({{static_best_volume}} against {{neural_volume}} per episode).
 
+Replayed read-only on {{real_swaps}} real swaps from the {{real_pair}} pool on {{real_chain}}, with the same weights and no retraining, model {{real_model}} picked `{{real_top_tier}}` on {{real_top_share}} of them and charged {{real_fee}} on average; informed swaps paid {{real_informed_fee}} against {{real_other_fee}} for the rest. {{real_verdict}}, and the repository says so: `{{real_md}}`.
+
 ## Why it needs Reactive
 
 The decision has to follow every swap, made by code nobody can switch off, starve of gas or run from a private server. Reactive Network delivers the pool's own events to the model and the model's decisions back to the pool, both on-chain. Without it, the same design needs a bot that watches the pool, runs the model and holds a key that can change the fee.
@@ -62,7 +64,7 @@ Other entries in this buildathon also run a small network inside `react()`, and 
 
 ## Limits
 
-Testnets only, not audited, synthetic training data. The model is small (fewer than a hundred integer weights, sized for one `react()` call); it shows the loop and the governance pattern, not a production market-making model. The fee changes after the callback lands, so a single toxic trade still pays the fee in force when it arrives.
+Testnets only, not audited, synthetic training data that does not yet carry over to real swaps. The model is small (fewer than a hundred integer weights, sized for one `react()` call); it shows the loop and the governance pattern, not a production market-making model. The fee changes after the callback lands, so a single toxic trade still pays the fee in force when it arrives.
 
 ## AI disclosure
 
