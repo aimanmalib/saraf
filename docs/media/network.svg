@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img" aria-labelledby="t d" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
+  <title id="t">The Saraf network</title>
+  <desc id="d">Five market features feed eight hidden ReLU units, which feed three outputs, one per fee tier: calm, normal and toxic. The largest output wins. All arithmetic is integer fixed point so Python and Solidity agree bit for bit.</desc>
+  <rect width="840" height="340" rx="20" fill="#0e1622"/>
+  <g stroke="#2a3e4f" stroke-width="1.5" id="e1">
+    <path d="M220 60L420 40M220 60L420 77M220 60L420 114M220 60L420 151M220 60L420 188M220 60L420 225M220 60L420 262M220 60L420 299M220 115L420 40M220 115L420 77M220 115L420 114M220 115L420 151M220 115L420 188M220 115L420 225M220 115L420 262M220 115L420 299M220 170L420 40M220 170L420 77M220 170L420 114M220 170L420 151M220 170L420 188M220 170L420 225M220 170L420 262M220 170L420 299M220 225L420 40M220 225L420 77M220 225L420 114M220 225L420 151M220 225L420 188M220 225L420 225M220 225L420 262M220 225L420 299M220 280L420 40M220 280L420 77M220 280L420 114M220 280L420 151M220 280L420 188M220 280L420 225M220 280L420 262M220 280L420 299"/>
+  </g>
+  <g stroke="#2f5a4c" stroke-width="1.5">
+    <path d="M420 40L620 100M420 77L620 100M420 114L620 100M420 151L620 100M420 188L620 100M420 225L620 100M420 262L620 100M420 299L620 100M420 40L620 170M420 77L620 170M420 114L620 170M420 151L620 170M420 188L620 170M420 225L620 170M420 262L620 170M420 299L620 170M420 40L620 240M420 77L620 240M420 114L620 240M420 151L620 240M420 188L620 240M420 225L620 240M420 262L620 240M420 299L620 240"/>
+  </g>
+  <g fill="#c9d6e2"><circle cx="220" cy="60" r="11"/><circle cx="220" cy="115" r="11"/><circle cx="220" cy="170" r="11"/><circle cx="220" cy="225" r="11"/><circle cx="220" cy="280" r="11"/></g>
+  <g fill="#3fd6a3"><circle cx="420" cy="40" r="10"/><circle cx="420" cy="77" r="10"/><circle cx="420" cy="114" r="10"/><circle cx="420" cy="151" r="10"/><circle cx="420" cy="188" r="10"/><circle cx="420" cy="225" r="10"/><circle cx="420" cy="262" r="10"/><circle cx="420" cy="299" r="10"/></g>
+  <circle cx="620" cy="100" r="14" fill="#6fb7ff"/><circle cx="620" cy="170" r="14" fill="#c9d6e2"/><circle cx="620" cy="240" r="14" fill="#ff7a59"/>
+  <g font-size="14" fill="#a9bccb" text-anchor="end">
+    <text x="198" y="65">price return</text><text x="198" y="120">volatility EMA</text><text x="198" y="175">trade size / reserve</text>
+    <text x="198" y="230">seconds since last</text><text x="198" y="285">direction streak</text>
+  </g>
+  <g font-size="15" fill="#e8eef4">
+    <text x="644" y="105">calm · low fee</text><text x="644" y="175">normal fee</text><text x="644" y="245">toxic · high fee</text>
+  </g>
+  <text x="420" y="332" fill="#8aa1b4" font-size="13" text-anchor="middle">8 hidden ReLU units · integer fixed point · argmax picks the tier</text>
+</svg>
