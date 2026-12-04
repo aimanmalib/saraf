@@ -41,6 +41,16 @@ class ConfigShape(unittest.TestCase):
         self.assertGreaterEqual(self.cfg["measure"]["loops"], 6)
         self.assertGreaterEqual(self.cfg["measure"]["min_distinct_tiers"], 2)
 
+    def test_features_and_simulator_match_model(self):
+        names = self.cfg["features"]["names"]
+        self.assertEqual(len(names), self.cfg["model"]["layers"][0], "one input per feature")
+        sim = self.cfg["simulator"]
+        regimes = len(self.cfg["fees"]["tiers"])
+        self.assertEqual(len(sim["regimes"]), regimes, "one simulator regime per fee tier")
+        for key in ("mean_gap_s", "ext_sigma", "jump_prob", "arb_share", "noise_size", "next_regime"):
+            self.assertEqual(len(sim[key]), regimes, key)
+        self.assertGreaterEqual(self.cfg["model"]["parity_vectors"], 1000)
+
 
 if __name__ == "__main__":
     unittest.main()

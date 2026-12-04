@@ -24,7 +24,9 @@
       "chain_id": 84532,
       "reactive": false,
       "rpc": "https://sepolia.base.org",
-      "rpc_fallback": ["https://base-sepolia-rpc.publicnode.com"],
+      "rpc_fallback": [
+        "https://base-sepolia-rpc.publicnode.com"
+      ],
       "callback_proxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
       "callback_gas_limit": 900000,
       "block_seconds": 0.2,
@@ -46,16 +48,31 @@
     "initial_reserve0": "100000000000000000000000",
     "initial_reserve1": "100000000000000000000000",
     "tokens": [
-      {"name": "Saraf Test Alpha", "symbol": "SRA"},
-      {"name": "Saraf Test Beta", "symbol": "SRB"}
+      {
+        "name": "Saraf Test Alpha",
+        "symbol": "SRA"
+      },
+      {
+        "name": "Saraf Test Beta",
+        "symbol": "SRB"
+      }
     ]
   },
   "fees": {
     "_about": "Tier index = model output class. The pool accepts only these fees; the reactive contract only ever sends a tier index.",
     "tiers": [
-      {"name": "calm", "fee_bps": 5},
-      {"name": "normal", "fee_bps": 30},
-      {"name": "toxic", "fee_bps": 100}
+      {
+        "name": "calm",
+        "fee_bps": 5
+      },
+      {
+        "name": "normal",
+        "fee_bps": 30
+      },
+      {
+        "name": "toxic",
+        "fee_bps": 100
+      }
     ],
     "initial_tier": 1
   },
@@ -64,15 +81,102 @@
     "confirm_events": 2
   },
   "model": {
-    "layers": [5, 8, 3],
+    "layers": [
+      5,
+      8,
+      3
+    ],
     "frac_bits": 16,
     "train_seed": 5367,
     "sim_seed": 243,
-    "max_gas": 400000
+    "max_gas": 400000,
+    "training": {
+      "epochs": 30,
+      "learning_rate": 0.05,
+      "lr_decay": 0.93,
+      "hidden_init_scale": 0.5,
+      "weight_clip": 4.0
+    },
+    "parity_vectors": 1200,
+    "parity_streams": 4
   },
   "measure": {
     "loops": 10,
     "min_distinct_tiers": 2,
     "callback_timeout_s": 180
+  },
+  "features": {
+    "_about": "Fixed-point feature spec shared by model/features.py and the reactive contract (ADR 0003). ONE = 2^frac_bits. Every feature is clamped to [-clamp, clamp] in units of ONE.",
+    "names": [
+      "price_return",
+      "volatility_ema",
+      "trade_size",
+      "seconds_since_last",
+      "direction_streak"
+    ],
+    "price_shift": 64,
+    "return_mult": 100,
+    "ema_shift": 3,
+    "size_mult": 100,
+    "dt_cap_s": 60,
+    "streak_cap": 4,
+    "clamp": 4
+  },
+  "simulator": {
+    "_about": "Seeded synthetic market used to train and back-test the model. Synthetic: no real trade data is used. Regime index = fee tier index.",
+    "regimes": [
+      "calm",
+      "normal",
+      "toxic"
+    ],
+    "stay_prob": 0.985,
+    "next_regime": [
+      [
+        0,
+        0.7,
+        0.3
+      ],
+      [
+        0.5,
+        0,
+        0.5
+      ],
+      [
+        0.4,
+        0.6,
+        0
+      ]
+    ],
+    "mean_gap_s": [
+      30,
+      12,
+      4
+    ],
+    "ext_sigma": [
+      0.0006,
+      0.002,
+      0.006
+    ],
+    "jump_prob": [
+      0.0,
+      0.02,
+      0.15
+    ],
+    "jump_size": 0.02,
+    "arb_share": [
+      0.1,
+      0.3,
+      0.7
+    ],
+    "noise_size": [
+      0.0005,
+      0.0015,
+      0.002
+    ],
+    "noise_fee_cap_bps": 200,
+    "events_per_episode": 400,
+    "train_episodes": 60,
+    "test_episodes": 20,
+    "backtest_latency_events": 1
   }
 }

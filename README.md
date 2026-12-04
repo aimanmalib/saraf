@@ -67,14 +67,18 @@ read it; contracts receive its values as constructor arguments. Deployment uses 
 ## Tests and evidence
 
 The offline gate runs `forge fmt --check`, `forge build`, the Foundry tests and the Python unit tests without
-touching any network. Model quality, the back test of static against neural fees, the parity fixture and the
-measured live loop will be published under `docs/evidence/` as they are produced; every figure in
-this README will come from those files, with the transaction hashes needed to check it on an explorer.
+touching any network. Model quality and the back test of static against neural fees are in
+[`docs/evidence/model.md`](docs/evidence/model.md) (synthetic data; rebuild with `python3 -m model.build`, verify
+with `python3 -m model.build --check`). The fixed-point spec the contract must match is
+[ADR 0003](docs/decisions/0003-model-fixed-point-spec.md), and the parity fixture is
+[`test/fixtures/parity.json`](test/fixtures/parity.json). The measured live loop will be published under
+`docs/evidence/` once it runs; every figure in this README will come from those files, with the transaction
+hashes needed to check it on an explorer.
 
 ## Limits
 
-- **Synthetic data.** The network is trained on a seeded simulator of noise traders, informed arbitrage after an
-  outside price jump and manipulation patterns. It is not trained on real market data, and the README says so
+- **Synthetic data.** The network is trained on a seeded simulator of noise traders and informed arbitrage that
+  follows outside price moves and jumps, under three hidden market regimes. It is not trained on real market data, and the README says so
   wherever model quality is reported.
 - **Testnets only.** Base Sepolia and Reactive Lasna, with test tokens. No mainnet, no real money.
 - **Small model.** Fewer than a hundred integer weights, sized to fit the gas budget of one `react()` call. It shows the
