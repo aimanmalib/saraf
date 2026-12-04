@@ -1,0 +1,14 @@
+/* Saraf deck theme: the tokens the shared deck engine reads. Same palette and type as the logo, the film and the cards
+   (video/assets/theme.css): night-blue field, teal for the network's decision, coral reserved for the toxic tier. */
+@font-face { font-family: "Instrument Sans"; src: url("../video/assets/instrument-sans.woff2") format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "JetBrains Mono"; src: url("../video/assets/jetbrains-mono.woff2") format("woff2"); font-weight: 400 700; }
+:root {
+  --bg: #0e1622;          /* night field, logo ground */
+  --ink: #eef3f7;         /* bright text */
+  --accent: #3fd6a3;      /* teal, the network's decision */
+  --muted: #c9d6e2;       /* mist */
+  --line: #2f4a5c;        /* rule */
+  --font-body: "Instrument Sans", sans-serif;
+  --font-display: "Instrument Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}

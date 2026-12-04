@@ -1,0 +1,36 @@
+{
+  "enjin": "pakej-juri",
+  "versi": "ccbb90b49c8b",
+  "masa": "2026-12-04T08:43:23Z",
+  "pdf": "docs/hantar/saraf-deck.pdf",
+  "sha256_pdf": "6fcddc8d4389f1e52d19c509a2717eb2d95896782659b9d370f6c0d9b97ba3bd",
+  "bait_pdf": 131545,
+  "html": "docs/hantar/deck/index.html",
+  "slaid": 8,
+  "pptx": null,
+  "kandungan": {
+    "fail": "docs/hantar/deck/kandungan.json",
+    "sha256": "3f1517a15d9e89d1e5e275f6557f11b036a5ba1a7e0056cc9a3c43826c50ad2a"
+  },
+  "sumber": [
+    "README.md",
+    "docs/evidence/live.md",
+    "docs/evidence/model.md"
+  ],
+  "tema": {
+    "fail": [
+      "brand/deck.css"
+    ],
+    "token": {
+      "latar": "--bg",
+      "dakwat": "--ink",
+      "aksen": "--accent",
+      "lembut": "--muted",
+      "garis": "--line",
+      "fon_teks": "--font-body",
+      "fon_paparan": "--font-display",
+      "fon_mono": "--font-mono"
+    },
+    "fon_dibuang": []
+  }
+}

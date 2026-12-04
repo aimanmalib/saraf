@@ -1,6 +1,6 @@
 # Saraf — ringkasan Bahasa Melayu
 
-[English README](README.md)
+[English README](README.md) · <a href="docs/hantar/saraf-deck.pdf">Dek juri (PDF, Bahasa Inggeris)</a>
 
 Saraf ialah kolam DEX ujian di Base Sepolia yang yuran dagangannya dipilih oleh rangkaian neural kecil. Rangkaian itu
 berjalan **di dalam** kontrak reaktif di Reactive Lasna, bukan di pelayan.

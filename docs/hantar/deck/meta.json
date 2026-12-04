@@ -1,0 +1,50 @@
+[
+ {
+  "text": "Saraf · Reactive Omni Buildathon\nSaraf\n\nA pool fee chosen by a neural network that runs inside a reactive contract. No server, no inference API, no keeper key.\n\nhttps://github.com/aimanmalib/saraf\n\nTrack: Reactive Meets AI. Aiman Malib, Malaysia. Solo.",
+  "links": [
+   {
+    "href": "https://github.com/aimanmalib/saraf",
+    "x": 128,
+    "y": 890.8125,
+    "w": 411,
+    "h": 31
+   }
+  ]
+ },
+ {
+  "text": "Saraf · Reactive Omni Buildathon\nProblem\nOne fee for two kinds of flow\nA constant-product pool pays liquidity providers one fixed fee on every trade.\nSome flow just wants the other token. Some is arbitrage on a quote that is already stale: providers lose more to it than the fee earns back.\nA static fee is too high for calm, harmless flow and too low for toxic bursts.",
+  "links": []
+ },
+ {
+  "text": "Saraf · Reactive Omni Buildathon\nHow it works\nThe model is the running system\nEvery swap on SarafPool (Base Sepolia) emits SwapObserved with reserves, size, direction and block time.\nSarafReactive on Lasna updates five market features and runs an integer MLP inside react().\nA confirmed tier change becomes a callback to setFee. New weights are an on-chain event, verified and switched the same way.\nFee loop and model loop: Base Sepolia → Lasna → Base Sepolia",
+  "links": []
+ },
+ {
+  "text": "Saraf · Reactive Omni Buildathon\nAI on-chain\nSmall enough for one react() call\n5→8→3 integer MLP, 16 fractional bits, three outputs: calm, normal, toxic.\nPython reference and Solidity produce the same logits bit for bit: 1200 of 1200 vectors, 4 swap streams.\nEvery Decision event carries the features, logits, tier and model hash, so anyone can audit why the fee moved.\nFive features, eight hidden ReLU units, one output per fee tier",
+  "links": []
+ },
+ {
+  "text": "Saraf · Reactive Omni Buildathon\nEvidence\nMeasured on live testnets\n66/66\nswaps decided on Lasna by the on-chain network\n11/11\nfee changes applied on Base Sepolia by callback\n1/1\nmodel switch (v1 → v2) confirmed back by callback\n2.0 s\nmedian full loop, Base Sepolia block timestamps\n\n5.5 s median as a user waits it, swap sent to callback seen. Source: docs/evidence/live.md, three hashes per loop.",
+  "links": []
+ },
+ {
+  "text": "Saraf · Reactive Omni Buildathon\nSynthetic back test\nWhat the network buys providers\n0.8129\nheld-out accuracy of the integer model the contract runs (baseline 0.4236)\n0.62 bps\nLP vs hold with the neural fee; static 30 bps fee: -17.63\n44.5 bps\nfee paid by uninformed traders, against 100.0 for always-toxic\n\nAll model data is synthetic: a seeded simulator, no real trades. Source: docs/evidence/model.md.",
+  "links": []
+ },
+ {
+  "text": "Saraf · Reactive Omni Buildathon\nJudges in 2 minutes\nCheck one loop yourself\nSwap 0x65deb147… on Base Sepolia → decision 0x22689b1f… on Lasna → fee set to toxic (100 bps) by 0x2cf50d8d… on Base Sepolia.\nModel switch: publish 0xc3434583… → switch on Lasna 0x4fc62ff7… → confirmation 0x98f20e27….\nEvery contract is verified on Sourcify or Blockscout. Offline: bash scripts/gerbang-ujian.sh, no keys, no network.\n\nEvery loop with its three transactions: https://github.com/aimanmalib/saraf/blob/main/docs/evidence/live.md",
+  "links": [
+   {
+    "href": "https://github.com/aimanmalib/saraf/blob/main/docs/evidence/live.md",
+    "x": 549,
+    "y": 930.40625,
+    "w": 800,
+    "h": 31
+   }
+  ]
+ },
+ {
+  "text": "Saraf · Reactive Omni Buildathon\nHonesty\nLimits, said plainly\nSynthetic data: accuracy and back test describe the simulator, not a real market.\nTestnets only, test tokens, not audited. Fewer than a hundred weights; no on-chain training.\nThe fee changes once a tier is confirmed on consecutive swaps, so a single toxic trade pays the fee already in force.\nWhy Reactive: without it, the same design needs a bot that runs the model and holds a key that can change the fee.",
+  "links": []
+ }
+]

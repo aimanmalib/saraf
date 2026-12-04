@@ -1,0 +1,131 @@
+{
+ "_about": "Judge deck content for the shared deck engine. Every number on a slide must appear in a `sumber` file; images are local files relative to this folder.",
+ "tajuk": "Saraf",
+ "bahasa": "en",
+ "label": "Saraf · Reactive Omni Buildathon",
+ "sumber": [
+  "README.md",
+  "docs/evidence/live.md",
+  "docs/evidence/model.md"
+ ],
+ "tema": [
+  "brand/deck.css"
+ ],
+ "slaid": [
+  {
+   "jenis": "kulit",
+   "tajuk": "Saraf",
+   "lead": "A pool fee chosen by a neural network that runs inside a reactive contract. No server, no inference API, no keeper key.",
+   "kaki": [
+    "https://github.com/aimanmalib/saraf",
+    "Track: Reactive Meets AI. Aiman Malib, Malaysia. Solo."
+   ]
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "One fee for two kinds of flow",
+   "kriteria": "Problem",
+   "poin": [
+    "A constant-product pool pays liquidity providers one fixed fee on every trade.",
+    "Some flow just wants the other token. Some is arbitrage on a quote that is already stale: providers lose more to it than the fee earns back.",
+    "A static fee is too high for calm, harmless flow and too low for toxic bursts."
+   ]
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "The model is the running system",
+   "kriteria": "How it works",
+   "poin": [
+    "Every swap on SarafPool (Base Sepolia) emits SwapObserved with reserves, size, direction and block time.",
+    "SarafReactive on Lasna updates five market features and runs an integer MLP inside react().",
+    "A confirmed tier change becomes a callback to setFee. New weights are an on-chain event, verified and switched the same way."
+   ],
+   "gambar": "../../media/loop.svg",
+   "kapsyen": "Fee loop and model loop: Base Sepolia → Lasna → Base Sepolia"
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "Small enough for one react() call",
+   "kriteria": "AI on-chain",
+   "poin": [
+    "5→8→3 integer MLP, 16 fractional bits, three outputs: calm, normal, toxic.",
+    "Python reference and Solidity produce the same logits bit for bit: 1200 of 1200 vectors, 4 swap streams.",
+    "Every Decision event carries the features, logits, tier and model hash, so anyone can audit why the fee moved."
+   ],
+   "gambar": "../../media/network.svg",
+   "kapsyen": "Five features, eight hidden ReLU units, one output per fee tier"
+  },
+  {
+   "jenis": "angka",
+   "tajuk": "Measured on live testnets",
+   "kriteria": "Evidence",
+   "angka": [
+    {
+     "nilai": "66/66",
+     "label": "swaps decided on Lasna by the on-chain network"
+    },
+    {
+     "nilai": "11/11",
+     "label": "fee changes applied on Base Sepolia by callback"
+    },
+    {
+     "nilai": "1/1",
+     "label": "model switch (v1 → v2) confirmed back by callback"
+    },
+    {
+     "nilai": "2.0 s",
+     "label": "median full loop, Base Sepolia block timestamps"
+    }
+   ],
+   "kaki": [
+    "5.5 s median as a user waits it, swap sent to callback seen. Source: docs/evidence/live.md, three hashes per loop."
+   ]
+  },
+  {
+   "jenis": "angka",
+   "tajuk": "What the network buys providers",
+   "kriteria": "Synthetic back test",
+   "angka": [
+    {
+     "nilai": "0.8129",
+     "label": "held-out accuracy of the integer model the contract runs (baseline 0.4236)"
+    },
+    {
+     "nilai": "0.62 bps",
+     "label": "LP vs hold with the neural fee; static 30 bps fee: -17.63"
+    },
+    {
+     "nilai": "44.5 bps",
+     "label": "fee paid by uninformed traders, against 100.0 for always-toxic"
+    }
+   ],
+   "kaki": [
+    "All model data is synthetic: a seeded simulator, no real trades. Source: docs/evidence/model.md."
+   ]
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "Check one loop yourself",
+   "kriteria": "Judges in 2 minutes",
+   "poin": [
+    "Swap 0x65deb147… on Base Sepolia → decision 0x22689b1f… on Lasna → fee set to toxic (100 bps) by 0x2cf50d8d… on Base Sepolia.",
+    "Model switch: publish 0xc3434583… → switch on Lasna 0x4fc62ff7… → confirmation 0x98f20e27….",
+    "Every contract is verified on Sourcify or Blockscout. Offline: bash scripts/gerbang-ujian.sh, no keys, no network."
+   ],
+   "kaki": [
+    "Every loop with its three transactions: https://github.com/aimanmalib/saraf/blob/main/docs/evidence/live.md"
+   ]
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "Limits, said plainly",
+   "kriteria": "Honesty",
+   "poin": [
+    "Synthetic data: accuracy and back test describe the simulator, not a real market.",
+    "Testnets only, test tokens, not audited. Fewer than a hundred weights; no on-chain training.",
+    "The fee changes once a tier is confirmed on consecutive swaps, so a single toxic trade pays the fee already in force.",
+    "Why Reactive: without it, the same design needs a bot that runs the model and holds a key that can change the fee."
+   ]
+  }
+ ]
+}
