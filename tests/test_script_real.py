@@ -173,3 +173,13 @@ class Repo(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTestnetOnlyConfig(unittest.TestCase):
+    """The replay reads mainnet logs by RPC only. It must not carry a mainnet chain id that a signing script could
+    pick up: the repo's rule is that scripts/ and config/ name testnet chain ids only (ADR 0013)."""
+
+    def test_no_chain_id_in_replay_config_or_evidence(self):
+        self.assertNotIn("chain_id", load_config()["real_replay"])
+        real = json.loads((ROOT / "docs" / "evidence" / "real.json").read_text())
+        self.assertNotIn("chain_id", real["source"])

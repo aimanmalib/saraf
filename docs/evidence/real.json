@@ -1,7 +1,6 @@
 {
   "source": {
     "chain": "Ethereum mainnet",
-    "chain_id": 1,
     "pair": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
     "pair_name": "USDC/WETH Uniswap V2",
     "pair_link": "https://etherscan.io/address/0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",

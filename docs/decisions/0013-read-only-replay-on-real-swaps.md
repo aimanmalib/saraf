@@ -24,6 +24,9 @@ unchanged, on real swaps?
   same bytes; `--check` re-renders from the cache and exits 1 on any difference.
 - The README paragraph (`<!-- saraf:real -->`), the BUIDL sentence and the verdict wording are computed from
   `real.json` (`scripts/lib/realreport.py` `facts`), so they say whatever the numbers say.
+- The replay config names the chain in words only (`"chain": "Ethereum mainnet"`) and carries no chain id: `scripts/`
+  and `config/` name testnet chain ids only, so no signing path can pick up a mainnet one
+  (`tests/test_script_real.py` `TestTestnetOnlyConfig`).
 - The two topics are checked against their signatures in `test/ConfigTopics.t.sol` (Python's stdlib has no keccak).
 
 ## Consequences

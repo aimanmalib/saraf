@@ -214,7 +214,6 @@
   "real_replay": {
     "_about": "Read-only replay of REAL swaps through the existing features, model weights and hysteresis (scripts/replay_real.py, ADR 0013). Reads public Ethereum mainnet logs only: no transaction, no key, no retraining. Raw logs are cached under cache_dir (ignored by git) so a rerun renders byte-identical evidence.",
     "chain": "Ethereum mainnet",
-    "chain_id": 1,
     "rpc": [
       "https://rpc.flashbots.net",
       "https://ethereum-rpc.publicnode.com"

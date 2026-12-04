@@ -122,7 +122,7 @@ def evaluate(cfg, models, events, skipped):
     h, rows = rr["horizon_swaps"], outcomes(events, rr["horizon_swaps"], rr["token0"]["decimals"])
     n = len(rows)
     result = {
-        "source": {k: rr[k] for k in ("chain", "chain_id", "pair", "pair_name", "pair_link", "from_block", "to_block")},
+        "source": {k: rr[k] for k in ("chain", "pair", "pair_name", "pair_link", "from_block", "to_block")},
         "swaps": len(events), "evaluated_swaps": n, "skipped": skipped,
         "first_block": events[0]["block"] if events else None, "last_block": events[-1]["block"] if events else None,
         "seconds": events[-1]["ts"] - events[0]["ts"] if events else 0,
