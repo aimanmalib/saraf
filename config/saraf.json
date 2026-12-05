@@ -337,12 +337,13 @@
     ]
   },
   "submission": {
-    "_about": "Inputs for docs/hantar/BUIDL.md (scripts/buidl.py). video_url = the demo film as a GitHub release asset (v1.0.0; it resolves once the repo is public); youtube_url = the same film on YouTube (first link in both README heads and the form; the release asset stays as the fallback, ADR 0012). Empty = still pending. The film length comes from video_record. Figures come from the same evidence as the README.",
+    "_about": "Inputs for docs/hantar/BUIDL.md (scripts/buidl.py). video_url = the demo film as a GitHub release asset (v1.0.0; it resolves once the repo is public); youtube_url = the same film on YouTube (first link in both README heads and the form; the release asset stays as the fallback, ADR 0012); pages_url = the live decisions page web/ on GitHub Pages served from the repository root (it resolves once the repo is public; scripts/buidl.py checks it is this repo's Pages web/ folder, ADR 0014). Empty = still pending. The film length comes from video_record. Figures come from the same evidence as the README.",
     "track": "Reactive Meets AI",
     "event": "Reactive Omni Buildathon",
     "repo_url": "https://github.com/aimanmalib/saraf",
     "video_url": "https://github.com/aimanmalib/saraf/releases/download/v1.0.0/saraf-demo.mp4",
     "youtube_url": "https://youtu.be/YMeE5X6aZBI",
+    "pages_url": "https://aimanmalib.github.io/saraf/web/",
     "video_record": "video/JANA.json",
     "template": "docs/hantar/buidl.template.md",
     "out": "docs/hantar/BUIDL.md",

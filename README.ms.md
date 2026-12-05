@@ -1,6 +1,6 @@
 # Saraf — ringkasan Bahasa Melayu
 
-<a href="https://youtu.be/YMeE5X6aZBI">▶︎ Video demo, 113 s (Bahasa Inggeris)</a> · <a href="https://github.com/aimanmalib/saraf/releases/download/v1.0.0/saraf-demo.mp4">fail MP4</a> · [English README](README.md) · <a href="docs/hantar/saraf-deck.pdf">Dek juri (PDF, Bahasa Inggeris)</a> · [Halaman keputusan hidup](README.md#live-decisions-page) (`python3 -m http.server 8000` dari akar repo, buka `/web/`; BM + EN)
+<a href="https://youtu.be/YMeE5X6aZBI">▶︎ Video demo, 113 s (Bahasa Inggeris)</a> · <a href="https://github.com/aimanmalib/saraf/releases/download/v1.0.0/saraf-demo.mp4">fail MP4</a> · [English README](README.md) · <a href="docs/hantar/saraf-deck.pdf">Dek juri (PDF, Bahasa Inggeris)</a> · <a href="https://aimanmalib.github.io/saraf/web/">Halaman keputusan hidup</a> (BM + EN; setempat: `python3 -m http.server 8000` dari akar repo, buka `/web/`)
 
 Saraf ialah kolam DEX ujian di Base Sepolia yang yuran dagangannya dipilih oleh rangkaian neural kecil. Rangkaian itu
 berjalan **di dalam** kontrak reaktif di Reactive Lasna, bukan di pelayan.

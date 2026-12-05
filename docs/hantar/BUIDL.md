@@ -24,6 +24,7 @@ A pool fee chosen by a neural network that runs inside a reactive contract. Afte
 
 - Demo video (113 s), YouTube: https://youtu.be/YMeE5X6aZBI
 - Same film as an MP4 file (fallback): https://github.com/aimanmalib/saraf/releases/download/v1.0.0/saraf-demo.mp4
+- Live decisions page (66 recorded decisions + pool and model state read from Base Sepolia, EN/BM): https://aimanmalib.github.io/saraf/web/
 - Source: https://github.com/aimanmalib/saraf
 - Judge deck (PDF, 8 slides, every figure from the evidence): https://github.com/aimanmalib/saraf/blob/main/docs/hantar/saraf-deck.pdf
 - CI that reruns the README commands on every push: https://github.com/aimanmalib/saraf/actions/workflows/ci.yml

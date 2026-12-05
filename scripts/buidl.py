@@ -27,7 +27,17 @@ def links(cfg, root=ROOT):
     out["deck_url"] = sub["repo_url"] + "/blob/main/" + sub["links"]["deck"]
     out["ci_url"] = sub["repo_url"] + "/actions/workflows/" + Path(sub["links"]["ci"]).name
     out["video_s"] = video_seconds(cfg, root)
+    out["pages_url"] = pages_url(sub)
     return out
+
+
+def pages_url(sub):
+    """The live decisions page on GitHub Pages: https://<owner>.github.io/<repo>/web/ for this repository (ADR 0014)."""
+    owner, name = sub["repo_url"].rstrip("/").split("/")[-2:]
+    want = f"https://{owner.lower()}.github.io/{name}/web/"
+    if sub.get("pages_url") != want:
+        raise ValueError(f"submission.pages_url must be {want} (GitHub Pages of {sub['repo_url']}, folder web/)")
+    return want
 
 
 def video_seconds(cfg, root=ROOT):

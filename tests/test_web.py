@@ -69,6 +69,54 @@ class TestWebSources(unittest.TestCase):
             self.assertEqual(c["selector"], "0x" + ids[c["sig"]], c)
 
 
+class TestPagesReady(unittest.TestCase):
+    """GitHub Pages serves the repository root at https://<owner>.github.io/<repo>/, so the page must load every file by a
+    path relative to web/ that stays inside the repo, and every such file must be one git ships (ADR 0014)."""
+
+    LOCAL = re.compile(r"localhost|127\.0\.0\.1")
+
+    def setUp(self):
+        self.reads = load(WEB / "reads.json")
+        self.html = (WEB / "index.html").read_text(encoding="utf-8")
+
+    def test_root_has_nojekyll(self):
+        self.assertTrue((ROOT / ".nojekyll").is_file(), "Pages would run Jekyll and drop files without .nojekyll")
+
+    def page_paths(self):
+        attrs = re.findall(r'\b(?:src|href)="([^"#][^"]*)"', self.html)
+        return [a for a in attrs if not a.startswith("https://")] + list(self.reads["sources"].values())
+
+    def test_every_loaded_path_is_relative_and_inside_the_repo(self):
+        paths = self.page_paths()
+        self.assertTrue(paths)
+        for rel in paths:
+            self.assertFalse(rel.startswith("/") or "://" in rel or self.LOCAL.search(rel), rel)
+            self.assertTrue((WEB / rel).resolve().is_file(), rel)
+            self.assertTrue((WEB / rel).resolve().is_relative_to(ROOT), rel)
+
+    def test_loaded_files_are_not_git_ignored(self):
+        ignored = {ln.strip().rstrip("/") for ln in (ROOT / ".gitignore").read_text().splitlines()
+                   if ln.strip().endswith("/") and not ln.startswith("#")}
+        for rel in self.page_paths():
+            parts = (WEB / rel).resolve().relative_to(ROOT).parts
+            self.assertFalse(ignored & set(parts[:-1]), rel)
+
+    def test_no_local_host_in_the_page(self):
+        for f in WEB.iterdir():
+            self.assertIsNone(self.LOCAL.search(f.read_text(encoding="utf-8")), f.name)
+        self.assertFalse(re.search(r'fetch\(\s*["\'`]/', (WEB / "app.js").read_text(encoding="utf-8")))
+
+    def test_readmes_and_form_link_the_pages_url(self):
+        sub = load(ROOT / "config" / "saraf.json")["submission"]
+        url = sub["pages_url"]
+        owner, name = sub["repo_url"].rstrip("/").split("/")[-2:]
+        self.assertEqual(url, f"https://{owner.lower()}.github.io/{name}/web/")
+        for doc in ("README.md", "README.ms.md"):
+            head = "\n".join((ROOT / doc).read_text(encoding="utf-8").splitlines()[:25])
+            self.assertIn(f'<a href="{url}">', head, doc)
+        self.assertIn(url, (ROOT / sub["out"]).read_text(encoding="utf-8"))
+
+
 class TestWebFiles(unittest.TestCase):
     def test_no_address_is_written_into_the_page(self):
         for f in WEB.iterdir():

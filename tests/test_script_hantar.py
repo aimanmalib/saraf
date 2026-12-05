@@ -130,6 +130,17 @@ class Take(unittest.TestCase):
         self.assertEqual(cells(live), [(0, False), (2, True)])
 
 
+class PagesUrl(unittest.TestCase):
+    def test_pages_url_must_be_this_repos_web_folder(self):
+        sub = copy.deepcopy(load_config()["submission"])
+        self.assertTrue(buidl.pages_url(sub).endswith(".github.io/saraf/web/"))
+        for bad in ("", "https://aimanmalib.github.io/saraf/", "http://localhost:8000/web/",
+                    "https://aimanmalib.github.io/other/web/"):
+            sub["pages_url"] = bad
+            with self.assertRaises(ValueError, msg=bad):
+                buidl.pages_url(sub)
+
+
 class RepoInSync(unittest.TestCase):
     def run_main(self, fn, *argv):
         buf = io.StringIO()

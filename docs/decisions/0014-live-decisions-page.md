@@ -39,9 +39,17 @@ recorded state and labels it.
 
 ## Alternatives
 
-- GitHub Pages: not available while the repo is private, and a new public URL is not this builder's call.
+- GitHub Pages: not available while the repo is private. Revised 5 Dec: the public address is GitHub Pages served from
+  the repository root, `https://aimanmalib.github.io/saraf/web/` (config `submission.pages_url`), switched on only
+  after the repo is public; no new domain or server. `.nojekyll` at the root keeps Pages from running Jekyll. The
+  page already loads everything relative to `web/`, so the `/saraf/` prefix needs no change; `tests/test_web.py`
+  (`TestPagesReady`) fails on a root-absolute path, a `localhost` URL, a git-ignored source or a missing
+  `.nojekyll`, and `scripts/buidl.py` refuses a `pages_url` that is not this repo's `web/` folder. Until Pages is
+  on, the URL returns 404; the local `python3 -m http.server` route stays in the README as the fallback.
 - Copying `live.json` and addresses into `web/`: a second copy that can drift; rejected.
 
 ## Undo
 
-Delete `web/`, this ADR, `tests/test_web.py` and the README links. Nothing else reads them.
+Delete `web/`, this ADR, `tests/test_web.py` and the README links. Nothing else reads them. To drop only the Pages
+link: remove `submission.pages_url` and the `{{pages_url}}` line in `docs/hantar/buidl.template.md`, point the README
+head links back to `#live-decisions-page`, and turn Pages off in the repo settings.
