@@ -46,6 +46,10 @@ recorded state and labels it.
   (`TestPagesReady`) fails on a root-absolute path, a `localhost` URL, a git-ignored source or a missing
   `.nojekyll`, and `scripts/buidl.py` refuses a `pages_url` that is not this repo's `web/` folder. Until Pages is
   on, the URL returns 404; the local `python3 -m http.server` route stays in the README as the fallback.
+  Done 5 Dec 2026 14:31 UTC, once the repo was public: Pages source `main` at `/`; the page, `config/saraf.json` and
+  `docs/evidence/live.json` all answered HTTP 200 at 14:32 UTC. A WebKit smoke on the public URL (iPhone 13, 320 px,
+  1280 px) showed no console errors, no failed requests, 66 decisions plus the model switch, no sideways scroll and a
+  live Base Sepolia read.
 - Copying `live.json` and addresses into `web/`: a second copy that can drift; rejected.
 
 ## Undo
