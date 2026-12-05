@@ -75,6 +75,10 @@ class Values(unittest.TestCase):
         self.assertIn(cfg["submission"]["pending_mark"], values(data(), cfg)["video_url"])
         cfg["submission"]["video_url"] = "https://youtu.be/x"
         self.assertEqual(values(data(), cfg)["video_url"], "https://youtu.be/x")
+        cfg["submission"]["youtube_url"] = ""
+        self.assertIn(cfg["submission"]["pending_mark"], values(data(), cfg)["youtube_url"])
+        del cfg["submission"]["youtube_url"]
+        self.assertIn(cfg["submission"]["pending_mark"], values(data(), cfg)["youtube_url"])
 
     def test_deck_and_ci_links_point_at_repo_files(self):
         v = buidl.links(self.cfg)
@@ -139,12 +143,14 @@ class RepoInSync(unittest.TestCase):
         self.assertNotIn("stale", out)
         pending = [ln for ln in out.splitlines() if ln.startswith("pending")]
         self.assertEqual(rc, 1 if pending else 0)
-        self.assertLessEqual(len(pending), 0 if cfg["submission"]["video_url"] else 1)
+        sub = cfg["submission"]
+        self.assertLessEqual(len(pending), int(not sub["video_url"]) + int(not sub.get("youtube_url")))
 
     def test_readme_heads_open_with_the_film_link(self):
-        """PL-54: the first link under each README tagline is the configured film, with its recorded length."""
+        """PL-54: the first link under each README tagline is the YouTube film, with its recorded length; the MP4
+        release asset stays in the same row as the fallback (ADR 0012)."""
         cfg = load_config()
-        url, secs = cfg["submission"]["video_url"], buidl.video_seconds(cfg)
+        url, mp4, secs = cfg["submission"]["youtube_url"], cfg["submission"]["video_url"], buidl.video_seconds(cfg)
         if not url:
             self.skipTest("video not uploaded yet")
         for readme in ("README.md", "README.ms.md"):
@@ -156,6 +162,7 @@ class RepoInSync(unittest.TestCase):
             self.assertEqual(m.group(1), url, readme)
             self.assertIn(f"{secs} s", m.group(2), readme)
             self.assertEqual(first.find(m.group(0)), first.find("<a href="), f"{readme}: the film is not the first link")
+            self.assertIn(f'<a href="{mp4}">', first, f"{readme}: the MP4 fallback left the link row")
 
     def test_film_script_matches_evidence_and_fits(self):
         rc, out = self.run_main(video_script.main, "--check")

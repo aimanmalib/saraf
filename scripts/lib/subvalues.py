@@ -66,7 +66,8 @@ def values(data, cfg):
     sub = cfg["submission"]
     v = {"track": sub["track"], "event": sub["event"], "repo_url": sub["repo_url"],
          "repo_short": sub["repo_url"].split("://", 1)[-1],
-         "video_url": sub["video_url"] or pending(cfg, "the demo video is uploaded")}
+         "video_url": sub["video_url"] or pending(cfg, "the demo video is uploaded"),
+         "youtube_url": sub.get("youtube_url") or pending(cfg, "the demo video is on YouTube")}
     v.update(live_values(data["live"], cfg))
     v.update(model_values(data["model"], data["parity"]))
     v.update(facts(data["real"], cfg))

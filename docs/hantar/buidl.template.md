@@ -22,7 +22,8 @@ A pool fee chosen by a neural network that runs inside a reactive contract. Afte
 
 ## Links
 
-- Demo video ({{video_s}} s): {{video_url}}
+- Demo video ({{video_s}} s), YouTube: {{youtube_url}}
+- Same film as an MP4 file (fallback): {{video_url}}
 - Source: {{repo_url}}
 - Judge deck (PDF, 8 slides, every figure from the evidence): {{deck_url}}
 - CI that reruns the README commands on every push: {{ci_url}}
